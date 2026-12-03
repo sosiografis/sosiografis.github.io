@@ -28,9 +28,6 @@ jobs:
         with:
           node-version: 22
 
-      - name: Bangun situs
-        run: node build.js
-
       - name: Cek status GitHub Pages
         id: pages
         env:
@@ -48,6 +45,13 @@ jobs:
       - name: Siapkan GitHub Pages
         if: steps.pages.outputs.enabled == 'true'
         uses: actions/configure-pages@v5
+
+      - name: Bangun situs
+        if: steps.pages.outputs.enabled == 'true'
+        env:
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}/
+          SITE_URL: ${{ steps.pages.outputs.origin }}${{ steps.pages.outputs.base_path }}
+        run: node build.js
 
       - name: Unggah hasil build
         if: steps.pages.outputs.enabled == 'true'

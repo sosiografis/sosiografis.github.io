@@ -7,7 +7,7 @@ import { getRubric } from '../shared/model.js';
 export function renderTentang(ctx) {
   const a = ctx.site.about;
   const fig = a.image
-    ? figure(a.image, { alt: a.imageAlt, caption: a.imageCaption, className: 'page-head__figure', eager: true })
+    ? figure(a.image, { alt: a.imageAlt, caption: a.imageCaption, className: 'page-head__figure', eager: true, base: ctx.base })
     : '';
 
   const missions = (a.missions ?? [])

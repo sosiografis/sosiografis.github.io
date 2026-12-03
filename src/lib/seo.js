@@ -55,11 +55,12 @@ ${urls}
 `;
 }
 
-export function robotsTxt(siteUrl) {
+export function robotsTxt(siteUrl, basePath = '/') {
   const base = siteUrl.replace(/\/$/, '');
+  const path = basePath.endsWith('/') ? basePath : `${basePath}/`;
   return `User-agent: *
 Allow: /
-Disallow: /admin/
+Disallow: ${path}admin/
 
 Sitemap: ${base}/sitemap.xml
 `;

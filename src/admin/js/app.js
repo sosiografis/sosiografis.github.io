@@ -19,6 +19,7 @@ import { letterListView, letterEditorView } from './views/surat.js';
 import { rubricView } from './views/rubrik.js';
 import { siteView } from './views/situs.js';
 import { card, emptyState } from './views/common.js';
+import { BASE } from './base.js';
 
 const app = document.getElementById('adm-app');
 
@@ -208,7 +209,7 @@ function renderShell() {
         })
       : null,
     h('span', { class: 'adm-user__name' }, store.user?.login || ''),
-    h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: '/', target: '_blank', rel: 'noopener' }, 'Lihat situs', icon('external', 14)),
+    h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: BASE, target: '_blank', rel: 'noopener' }, 'Lihat situs', icon('external', 14)),
     h('button', { type: 'button', class: 'adm-icon-btn', title: 'Muat ulang konten dari GitHub', 'aria-label': 'Muat ulang konten dari GitHub', onclick: reload }, icon('refresh', 16)),
     h('button', { type: 'button', class: 'adm-icon-btn', title: 'Keluar', 'aria-label': 'Keluar', onclick: logout }, icon('logout', 16)),
   );

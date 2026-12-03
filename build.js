@@ -19,6 +19,16 @@ import { esc } from './src/shared/text.js';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const OUT = process.env.SITE_OUT ? path.resolve(process.env.SITE_OUT) : path.join(ROOT, '_site');
 
+// Basis path: "/" untuk domain sendiri, "/nama-repo/" untuk GitHub Pages proyek.
+const BASE = (() => {
+  let b = process.env.SITE_BASE || '/';
+  if (!b.startsWith('/')) b = `/${b}`;
+  if (!b.endsWith('/')) b += '/';
+  return b;
+})();
+// URL publik yang sebenarnya (opsional): menimpa site.url di content/site.json.
+const SITE_URL = (process.env.SITE_URL || '').trim().replace(/\/+$/, '');
+
 function homeJsonLd(ctx) {
   const { site } = ctx;
   const base = site.url.replace(/\/$/, '');
@@ -91,6 +101,7 @@ function notFound(ctx) {
 async function main() {
   const started = Date.now();
   const content = await loadContent(ROOT);
+  if (SITE_URL) content.site = { ...content.site, url: SITE_URL };
   const { errors, warnings } = validateContent(content);
   const images = await checkImages(ROOT, content);
   for (const src of images.missing) errors.push(`Gambar tidak ditemukan di assets/: ${src}`);
@@ -105,7 +116,7 @@ async function main() {
     process.exit(1);
   }
 
-  const ctx = { ...content, base: '/' };
+  const ctx = { ...content, base: BASE };
   const { site } = ctx;
   const published = publishedEditions(ctx.editions);
   const latestEdition = latestEditionNumber(published);
@@ -224,7 +235,7 @@ async function main() {
     ...published.map((ed) => ({ loc: `${base}/edisi/${ed.slug}/`, lastmod: ed.date, priority: '0.8', changefreq: 'monthly' })),
   ];
   await writeText(path.join(OUT, 'sitemap.xml'), sitemapXml(entries));
-  await writeText(path.join(OUT, 'robots.txt'), robotsTxt(site.url));
+  await writeText(path.join(OUT, 'robots.txt'), robotsTxt(site.url, BASE));
   await writeText(path.join(OUT, '.nojekyll'), '');
 
   const ms = Date.now() - started;

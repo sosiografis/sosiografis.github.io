@@ -30,12 +30,12 @@ export function band(ctx) {
   </div>`;
 }
 
-export function figure(src, { alt = '', caption = '', number = 1, className = '', eager = false } = {}) {
+export function figure(src, { alt = '', caption = '', number = 1, className = '', eager = false, base = '/' } = {}) {
   const cap = caption
     ? `<figcaption><span class="fig-num">Gbr. ${number}</span> — ${inline(caption)}</figcaption>`
     : '';
   return `<figure class="figure${className ? ` ${className}` : ''}">
-    <img src="${esc(url({ base: '/' }, src))}" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">
+    <img src="${esc(url({ base }, src))}" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">
     ${cap}
   </figure>`;
 }
@@ -75,6 +75,7 @@ export function coverSlide(ed, ctx, { headingTag = 'h1' } = {}) {
         caption: ed.cover.caption,
         className: 'slide__figure',
         eager: true,
+        base: ctx.base,
       })
     : band(ctx);
   return `<article class="slide slide--cover" data-slide="1" aria-roledescription="slide" aria-label="Slide 1 dari ${total}">
