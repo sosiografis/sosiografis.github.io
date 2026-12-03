@@ -98,6 +98,10 @@ import { initLessonIndex, initLessonPage } from '../shared/lesson-ui.js';
 
   let saved = loadSaved();
   let archive = null;
+  let lessonList = null;
+
+  // Simpanan edisi memakai slug apa adanya; materi Pelajaran memakai awalan "pelajaran:".
+  const isLessonKey = (key) => key.startsWith('pelajaran:');
 
   function refreshSaveUi() {
     $$('[data-save]').forEach((btn) => {
@@ -106,26 +110,29 @@ import { initLessonIndex, initLessonPage } from '../shared/lesson-ui.js';
       const icon = $('.save-icon, .card__save-icon', btn);
       if (icon) icon.textContent = on ? '★' : '☆';
       const label = $('[data-save-label]', btn);
-      if (label) label.textContent = on ? 'Tersimpan' : 'Simpan edisi';
+      if (label) label.textContent = on ? label.dataset.on || 'Tersimpan' : label.dataset.off || 'Simpan edisi';
       if (btn.classList.contains('slide__hint--button')) btn.textContent = on ? 'TERSIMPAN ✓' : 'SIMPAN ↓';
     });
     $$('[data-saved-count]').forEach((el) => {
-      el.textContent = String(saved.length);
+      const scope = el.getAttribute('data-saved-count');
+      el.textContent = String(scope ? saved.filter((key) => key.startsWith(`${scope}:`)).length : saved.filter((key) => !isLessonKey(key)).length);
     });
   }
 
-  function toggleSave(slug) {
-    if (!slug) return;
-    if (saved.includes(slug)) {
-      saved = saved.filter((s) => s !== slug);
-      toast('Edisi dihapus dari simpanan.');
+  function toggleSave(key) {
+    if (!key) return;
+    const noun = isLessonKey(key) ? 'Materi' : 'Edisi';
+    if (saved.includes(key)) {
+      saved = saved.filter((s) => s !== key);
+      toast(`${noun} dihapus dari simpanan.`);
     } else {
-      saved = [...saved, slug];
-      toast('Edisi disimpan di perangkat ini.');
+      saved = [...saved, key];
+      toast(`${noun} disimpan di perangkat ini.`);
     }
     persistSaved(saved);
     refreshSaveUi();
     if (archive) archive.apply();
+    if (lessonList) lessonList.apply();
   }
 
   document.addEventListener('click', (e) => {
@@ -446,7 +453,13 @@ import { initLessonIndex, initLessonPage } from '../shared/lesson-ui.js';
     if (form) initLetterForm(form);
     // Rubrik Pelajaran: progres membaca, tanda selesai, kuis, dan filter kategori.
     const storage = safeStorage();
-    initLessonIndex({ root: document, storage, win: window, siteRoot: new URL('../', import.meta.url) });
+    lessonList = initLessonIndex({
+      root: document,
+      storage,
+      win: window,
+      siteRoot: new URL('../', import.meta.url),
+      isSaved: (key) => saved.includes(key),
+    });
     initLessonPage({ root: document, storage, win: window, toast });
     refreshSaveUi();
     initReveal();

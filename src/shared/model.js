@@ -505,11 +505,16 @@ export function groupLessonsByCategory(list = []) {
   return [...groups.values()];
 }
 
-/** Materi sebelum dan sesudah dalam keseluruhan urutan kurikulum. */
-export function lessonNeighbors(lesson, list = []) {
+/** Materi berikutnya dalam urutan kurikulum untuk "Baca juga" (berputar ke awal bila habis). */
+export function relatedLessons(lesson, list = [], count = 3) {
   const sorted = publishedLessons(list);
   const i = sorted.findIndex((l) => l.slug === lesson.slug);
-  return { prev: i > 0 ? sorted[i - 1] : null, next: i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : null };
+  if (i < 0) return sorted.slice(0, count);
+  const out = [];
+  for (let step = 1; out.length < count && step < sorted.length; step += 1) {
+    out.push(sorted[(i + step) % sorted.length]);
+  }
+  return out;
 }
 
 /** Posisi materi di dalam kategorinya (1-based). */

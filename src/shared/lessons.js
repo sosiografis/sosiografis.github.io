@@ -1,8 +1,12 @@
 // Komponen HTML untuk rubrik Pelajaran — dipakai build (Node) dan dashboard admin (pratinjau).
+//
+// Penyajiannya mengikuti rubrik lain: kartu arsip di daftar, dan kerangka halaman edisi
+// (remah roti, kepala halaman, aksi, rujukan, "Baca juga") di halaman materi. Yang berbeda
+// hanya fitur tambahannya: progres membaca, tag kategori, dan kuis ringan.
 
 import { esc, inline, paragraphs, pad, formatDateShort } from './text.js';
-import { url, referenceList } from './cards.js';
-import { categoryInfo, lessonReadingTime } from './model.js';
+import { url, monogram, referenceList } from './cards.js';
+import { LESSON_RUBRIC_ID, categoryInfo, getRubric, lessonReadingTime } from './model.js';
 
 /** Keterangan ringkas sebuah materi: jenjang, waktu baca, jumlah bagian, jumlah soal. */
 export function lessonMeta(lesson) {
@@ -19,12 +23,23 @@ export function lessonDescription(lesson) {
   return `${lesson.summary} ${lesson.sections?.length ?? 0} bagian · ${lessonReadingTime(lesson)} menit baca${quiz}.`;
 }
 
-/** Satu materi di daftar /pelajaran/. Status progres diisi oleh JS. */
-export function lessonCard(lesson, ctx, { index = 1 } = {}) {
+/** Kunci simpanan sebuah materi (dipakai tombol "Simpan" seperti edisi). */
+export function lessonSaveKey(slug) {
+  return `${LESSON_RUBRIC_ID}:${slug}`;
+}
+
+/**
+ * Satu materi sebagai kartu — bentuknya sama dengan kartu arsip, ditambah
+ * keterangan progres. `plain` dipakai untuk "Baca juga" (tanpa tombol simpan
+ * dan tanpa atribut filter). Status progres diisi oleh JS.
+ */
+export function lessonCard(lesson, ctx, { index = 1, plain = false } = {}) {
   const info = categoryInfo(lesson.category);
+  const rubric = getRubric(ctx.rubrics, LESSON_RUBRIC_ID);
   const search = [
     lesson.title,
     lesson.summary,
+    rubric.name,
     info.name,
     lesson.level,
     lesson.slug,
@@ -34,22 +49,28 @@ export function lessonCard(lesson, ctx, { index = 1 } = {}) {
     .filter(Boolean)
     .join(' ')
     .toLowerCase();
-  return `<li class="lesson-card" data-lesson="${esc(lesson.slug)}" data-category="${esc(info.id)}" data-search="${esc(search)}" data-state="todo">
-    <a class="lesson-card__link" href="${esc(url(ctx, `pelajaran/${lesson.slug}/`))}">
-      <span class="lesson-card__num" aria-hidden="true">${pad(index)}</span>
-      <span class="lesson-card__main">
-        <span class="lesson-card__meta">${lessonMeta(lesson).map(esc).join(' · ')}</span>
-        <strong class="lesson-card__title">${inline(lesson.title)}</strong>
-        <span class="lesson-card__summary">${inline(lesson.summary)}</span>
-        <span class="lesson-card__progress">
+  const inner = `<a class="card__link" href="${esc(url(ctx, `pelajaran/${lesson.slug}/`))}">
+      <span class="card__thumb">${monogram(rubric, 'monogram--card')}</span>
+      <span class="card__main">
+        <span class="card__rubric">${esc(rubric.name)}<span class="card__edition">${esc(info.name)}${lesson.level ? ` · ${esc(lesson.level)}` : ''}</span></span>
+        <strong class="card__title">${inline(lesson.title)}</strong>
+        <span class="card__summary">${inline(lesson.summary)}</span>
+        <span class="card__meta">Materi ${pad(index)} · ${lessonReadingTime(lesson)} menit baca${lesson.quiz?.length ? ` · kuis ${lesson.quiz.length} soal` : ''} · ${esc(formatDateShort(lesson.date))}</span>
+        <span class="card__progress">
           <span class="meter" aria-hidden="true"><span class="meter__fill"></span></span>
-          <span class="lesson-card__status" data-status>Belum dibaca</span>
-          <span class="lesson-card__quiz" data-quiz-status></span>
+          <span class="card__progress-status" data-status>Belum dibaca</span>
+          <span class="card__progress-quiz" data-quiz-status></span>
         </span>
       </span>
-      <span class="lesson-card__arrow" aria-hidden="true">→</span>
-    </a>
-  </li>`;
+      <span class="card__arrow" aria-hidden="true">→</span>
+    </a>`;
+  if (plain) return `<article class="card" data-lesson="${esc(lesson.slug)}" data-state="todo">${inner}</article>`;
+  return `<article class="card card--archive" data-lesson="${esc(lesson.slug)}" data-slug="${esc(lesson.slug)}" data-category="${esc(info.id)}" data-search="${esc(search)}" data-state="todo">
+    ${inner}
+    <button type="button" class="card__save" data-save="${esc(lessonSaveKey(lesson.slug))}" aria-pressed="false" aria-label="Simpan “${esc(lesson.title)}”">
+      <span class="card__save-icon" aria-hidden="true">☆</span>
+    </button>
+  </article>`;
 }
 
 function quizQuestion(q, i) {
@@ -98,11 +119,6 @@ export function lessonQuiz(lesson) {
   </section>`;
 }
 
-function tocItem(href, label, { num = '•', section = '' } = {}) {
-  const attr = section ? ` data-toc="${esc(section)}"` : '';
-  return `<li${attr}><a href="#${esc(href)}"><span class="toc__num" aria-hidden="true">${esc(num)}</span><span>${inline(label)}</span></a></li>`;
-}
-
 function finishBlock() {
   return `<section class="lesson-finish" id="selesai" data-lesson-finish>
       <p class="eyebrow">Akhir bacaan</p>
@@ -116,68 +132,31 @@ function finishBlock() {
     </section>`;
 }
 
-function sideBlock(toc) {
-  return `<aside class="lesson__side" aria-label="Daftar isi dan progres membaca">
-      <div class="lesson__side-inner">
-        <nav aria-label="Daftar isi">
-          <p class="eyebrow">Daftar isi</p>
-          <ol class="toc">${toc}</ol>
-        </nav>
-        <div class="lesson__progress">
-          <p class="lesson__progress-label"><span data-progress-label>0</span>% dibaca</p>
-          <div class="meter" role="progressbar" aria-label="Progres membaca materi ini" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-meter><span class="meter__fill"></span></div>
-          <button type="button" class="btn btn--ghost btn--sm" data-lesson-done aria-pressed="false">
-            <span class="done-icon" aria-hidden="true">○</span>
-            <span data-done-label data-off="Tandai selesai" data-on="Selesai">Tandai selesai</span>
-          </button>
-        </div>
-      </div>
-    </aside>`;
-}
-
 function refsBlock(lesson, ctx) {
   const tags = (lesson.tags ?? []).length
     ? `<ul class="tags" aria-label="Tagar">${lesson.tags
-        .map((t) => `<li><a href="${esc(url({ base: '/' }, `pelajaran/?q=${encodeURIComponent(t)}`))}">#${esc(t)}</a></li>`)
+        .map((t) => `<li><a href="${esc(url(ctx, `pelajaran/?q=${encodeURIComponent(t)}`))}">#${esc(t)}</a></li>`)
         .join('')}</ul>`
     : '';
-  const refs = lesson.references?.length
-    ? `<header class="edisi__refs-head">
+  return `<section class="edisi__refs">
+      <header class="edisi__refs-head">
         <p class="eyebrow">Rujukan</p>
         <h2>Selalu bersumber</h2>
+        <p>Nama, tahun, judul. Setiap klaim di materi ini bisa kamu telusuri sendiri.</p>
       </header>
-      ${referenceList(lesson.references)}`
-    : '';
-  if (!refs && !tags) return '';
-  return `<section class="lesson__refs">${refs}${tags}</section>`;
+      ${referenceList(lesson.references)}
+      ${tags}
+    </section>`;
 }
 
-function navBlock(prev, next, ctx) {
-  const item = (lesson, kind) => {
-    if (!lesson) return '';
-    const info = categoryInfo(lesson.category);
-    const label = kind === 'prev' ? '← Materi sebelumnya' : 'Materi berikutnya →';
-    return `<a class="lesson-nav__item lesson-nav__item--${kind}" href="${esc(url(ctx, `pelajaran/${lesson.slug}/`))}">
-      <span class="lesson-nav__label">${label}</span>
-      <strong>${inline(lesson.title)}</strong>
-      <span class="lesson-nav__meta">${esc(info.name)}</span>
-    </a>`;
-  };
-  const fallback = (kind) =>
-    `<a class="lesson-nav__item lesson-nav__item--${kind}" href="${esc(url(ctx, 'pelajaran/'))}">
-      <span class="lesson-nav__label">${kind === 'prev' ? '← Daftar materi' : 'Semua materi →'}</span>
-      <strong>Pelajaran</strong>
-      <span class="lesson-nav__meta">Lihat semua kategori</span>
-    </a>`;
-  return `<nav class="lesson-nav" aria-label="Materi sekitar">
-    ${prev ? item(prev, 'prev') : fallback('prev')}
-    ${next ? item(next, 'next') : fallback('next')}
-  </nav>`;
-}
-
-/** Halaman materi lengkap: kepala, isi, akhir bacaan, kuis, rujukan, dan navigasi. */
-export function lessonArticle(lesson, ctx, { prev = null, next = null, position = 1 } = {}) {
+/**
+ * Halaman materi: kerangkanya sama dengan halaman edisi (remah roti, kepala halaman,
+ * aksi simpan/bagikan, rujukan, "Baca juga"). Isi bacanya berupa teks, dengan progres
+ * membaca di kepala halaman, tanda selesai di akhir bacaan, dan kuis ringan.
+ */
+export function lessonArticle(lesson, ctx, { position = 1, related = [] } = {}) {
   const info = categoryInfo(lesson.category);
+  const rubric = getRubric(ctx.rubrics, LESSON_RUBRIC_ID);
   const objectives = (lesson.objectives ?? []).length
     ? `<section class="objectives" id="tujuan">
         <h2 class="objectives__title">Tujuan belajar</h2>
@@ -201,38 +180,55 @@ export function lessonArticle(lesson, ctx, { prev = null, next = null, position 
           .join('')}</dl>
       </section>`
     : '';
-  const toc = [
-    objectives ? tocItem('tujuan', 'Tujuan belajar') : '',
-    ...(lesson.sections ?? []).map((s, i) => tocItem(`bagian-${i + 1}`, s.heading, { num: pad(i + 1), section: `bagian-${i + 1}` })),
-    keyTerms ? tocItem('istilah', 'Istilah kunci') : '',
-    tocItem('selesai', 'Tandai selesai'),
-    lesson.quiz?.length ? tocItem('kuis', 'Kuis ringan') : '',
-  ].join('');
-  const meta = [...lessonMeta(lesson), `Terbit ${formatDateShort(lesson.date)}`].filter(Boolean);
+  const relatedCards = related.map((item) => lessonCard(item, ctx, { index: item.position ?? 1, plain: true })).join('\n');
 
-  return `<article class="lesson" data-lesson-page="${esc(lesson.slug)}">
+  return `<article class="edisi lesson" data-lesson-page="${esc(lesson.slug)}">
     <div class="readbar" aria-hidden="true"><span class="readbar__fill" data-readbar></span></div>
+    <nav class="crumb" aria-label="Remah roti">
+      <a href="${esc(url(ctx, 'pelajaran/'))}">${esc(rubric.name)}</a>
+      <span aria-hidden="true">/</span>
+      <a href="${esc(url(ctx, `pelajaran/kategori/${info.id}/`))}">${esc(info.name)}</a>
+      <span class="crumb__date">Materi ${pad(position)} · ${esc(formatDateShort(lesson.date))}</span>
+    </nav>
     <header class="page-head lesson__head">
-      <p class="eyebrow">Pelajaran · ${esc(info.name)} · Materi ${pad(position)}</p>
+      <p class="eyebrow">${esc(rubric.name)} · ${esc(info.name)} · Materi ${pad(position)}</p>
       <h1 class="page-title lesson__title">${inline(lesson.title)}</h1>
       <p class="page-lead">${inline(lesson.summary)}</p>
-      <ul class="lesson__meta" aria-label="Keterangan materi">${meta.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
-      <p class="lesson__state" data-lesson-state data-state="todo"><span class="lesson__state-dot" aria-hidden="true"></span><span data-state-label>Belum dibaca</span></p>
-    </header>
-    <div class="lesson__layout">
-      <div class="lesson__main">
-        <div class="lesson__read" data-lesson-read>
-          ${objectives}
-          ${sections}
-          ${keyTerms}
-        </div>
-        ${finishBlock()}
-        ${lessonQuiz(lesson)}
-        ${refsBlock(lesson, ctx)}
+      <ul class="lesson__meta" aria-label="Keterangan materi">${lessonMeta(lesson).map((m) => `<li>${esc(m)}</li>`).join('')}</ul>
+      <div class="lesson-progress" data-lesson-state data-state="todo">
+        <p class="lesson-progress__text" data-state-label>Belum dibaca</p>
+        <div class="meter" role="progressbar" aria-label="Progres membaca materi ini" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progress-meter><span class="meter__fill"></span></div>
+        <p class="lesson-progress__sub"><span data-progress-label>0</span>% dibaca · tersimpan di perangkat ini</p>
       </div>
-      ${sideBlock(toc)}
+    </header>
+    <div class="lesson__body">
+      <div class="lesson__read" data-lesson-read>
+        ${objectives}
+        ${sections}
+        ${keyTerms}
+      </div>
+      ${finishBlock()}
+      ${lessonQuiz(lesson)}
     </div>
-    ${navBlock(prev, next, ctx)}
+    <div class="edisi__actions">
+      <button type="button" class="btn btn--ghost" data-save="${esc(lessonSaveKey(lesson.slug))}" aria-pressed="false">
+        <span class="save-icon" aria-hidden="true">☆</span> <span data-save-label data-off="Simpan materi" data-on="Tersimpan">Simpan materi</span>
+      </button>
+      <button type="button" class="btn btn--ghost" data-share>Bagikan <span aria-hidden="true">↗</span></button>
+    </div>
+    ${refsBlock(lesson, ctx)}
+    ${
+      related.length
+        ? `<section class="related">
+      <header class="section__head">
+        <p class="eyebrow">Baca juga</p>
+        <h2 class="section__title">Materi lain di rubrik ${esc(rubric.name)}</h2>
+      </header>
+      <div class="cards">
+${relatedCards}
+      </div>
+    </section>`
+        : ''
+    }
   </article>`;
 }
-
