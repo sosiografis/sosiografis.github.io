@@ -1,15 +1,31 @@
 // Interaksi rubrik Pelajaran di browser: progres membaca, tanda selesai, kuis,
 // dan filter di halaman daftar. Tanpa dependensi; logika penyimpanannya ada di
 // lesson-progress.js supaya bisa diuji tanpa browser.
+//
+// Halaman daftar memakai kontrak yang sama dengan arsip (kartu .card--archive,
+// chip [data-filter], pencarian, hitungan, pesan kosong). Yang tambahan hanya
+// filter kategori, filter "Belum selesai", dan progres.
 
 import { loadProgress, saveProgress, lessonState, recordProgress, setDone, recordQuiz, summarize, readFraction, gradeQuiz } from './lesson-progress.js';
 
 const $$ = (sel, root) => Array.from(root.querySelectorAll(sel));
+const LESSON_PREFIX = 'pelajaran:';
 
 function statusText(entry) {
   if (entry.done) return 'Selesai dibaca';
   if (entry.progress > 0) return `${entry.progress}% dibaca`;
   return 'Belum dibaca';
+}
+
+/** Isi keterangan progres pada satu kartu materi. */
+function paintCard(item, entry) {
+  const percent = entry.done ? 100 : entry.progress;
+  item.dataset.state = entry.done ? 'done' : percent > 0 ? 'reading' : 'todo';
+  item.querySelector('.meter__fill')?.style.setProperty('--p', `${percent}%`);
+  const status = item.querySelector('[data-status]');
+  if (status) status.textContent = statusText(entry);
+  const quiz = item.querySelector('[data-quiz-status]');
+  if (quiz) quiz.textContent = entry.quiz ? `Kuis ${entry.quiz.score}/${entry.quiz.total}` : '';
 }
 
 function formatDoneAt(iso, win) {
@@ -25,42 +41,37 @@ function formatDoneAt(iso, win) {
 
 /* ---------- Halaman daftar: /pelajaran/ dan /pelajaran/kategori/<id>/ ---------- */
 
-export function initLessonIndex({ root = document, storage = null, win = window, siteRoot = '' } = {}) {
+export function initLessonIndex({ root = document, storage = null, win = window, siteRoot = '', isSaved = () => false } = {}) {
   const section = root.querySelector('[data-lessons]');
   if (!section) return null;
   const state = loadProgress(storage);
   const items = $$('[data-lesson]', section);
-  const groups = $$('[data-category-group]', section);
   const chips = $$('[data-filter]', section);
   const statusChip = section.querySelector('[data-filter-status]');
   const search = section.querySelector('#pelajaran-cari');
   const count = section.querySelector('[data-visible-count]');
   const empty = section.querySelector('[data-lessons-empty]');
   const summary = root.querySelector('[data-lesson-summary]');
-  const initial = section.getAttribute('data-active') || 'all';
-  // Halaman kategori (/pelajaran/kategori/<id>/) hanya memuat materi kategorinya, jadi
-  // chip kategori di sana tetap berupa tautan biasa. Penyaringan tanpa muat ulang
-  // hanya dilakukan di halaman daftar utama yang memuat semua materi.
-  const serverFiltered = initial !== 'all';
-  let filter = initial;
+  let filter = section.getAttribute('data-active') || 'all';
   let onlyTodo = false;
   let query = '';
   let armed = 0;
 
   const pathFor = (f) => {
     try {
-      return new win.URL(f === 'all' ? 'pelajaran/' : `pelajaran/kategori/${f}/`, siteRoot || win.location.href).pathname;
+      return new win.URL(f === 'all' || f === 'saved' ? 'pelajaran/' : `pelajaran/kategori/${f}/`, siteRoot || win.location.href).pathname;
     } catch {
       return win.location.pathname;
     }
   };
 
-  const inCategory = (item) => filter === 'all' || item.getAttribute('data-category') === filter;
+  /** Materi yang masuk lingkup tampilan: semua, satu kategori, atau yang tersimpan. */
+  const inScope = (item) => filter === 'all' || filter === 'saved' || item.getAttribute('data-category') === filter;
 
-  /** Ringkasan progres untuk materi yang sedang ditampilkan (semua atau satu kategori). */
+  /** Ringkasan progres untuk materi yang sedang ditampilkan. */
   const paintSummary = () => {
     if (!summary) return;
-    const scoped = items.filter(inCategory).map((item) => item.getAttribute('data-lesson'));
+    const scoped = items.filter(inScope).map((item) => item.getAttribute('data-lesson'));
     const sum = summarize(state, scoped);
     const set = (sel, value) => {
       const el = summary.querySelector(sel);
@@ -69,7 +80,7 @@ export function initLessonIndex({ root = document, storage = null, win = window,
     set('[data-done-count]', String(sum.done));
     set('[data-total-count]', String(sum.total));
     set('[data-summary-percent]', `${sum.percent}%`);
-    set('[data-summary-scope]', filter === 'all' ? 'seluruh materi' : 'materi kategori ini');
+    set('[data-summary-scope]', filter === 'all' || filter === 'saved' ? 'seluruh materi' : 'materi kategori ini');
     const meter = summary.querySelector('[data-summary-meter]');
     meter?.querySelector('.meter__fill')?.style.setProperty('--p', `${sum.percent}%`);
     meter?.setAttribute('aria-valuenow', String(sum.percent));
@@ -78,16 +89,7 @@ export function initLessonIndex({ root = document, storage = null, win = window,
   };
 
   const paintProgress = () => {
-    for (const item of items) {
-      const entry = lessonState(state, item.getAttribute('data-lesson'));
-      const percent = entry.done ? 100 : entry.progress;
-      item.dataset.state = entry.done ? 'done' : percent > 0 ? 'reading' : 'todo';
-      item.querySelector('.meter__fill')?.style.setProperty('--p', `${percent}%`);
-      const status = item.querySelector('[data-status]');
-      if (status) status.textContent = statusText(entry);
-      const quiz = item.querySelector('[data-quiz-status]');
-      if (quiz) quiz.textContent = entry.quiz ? `Kuis ${entry.quiz.score}/${entry.quiz.total}` : '';
-    }
+    for (const item of items) paintCard(item, lessonState(state, item.getAttribute('data-lesson')));
     paintSummary();
   };
 
@@ -96,17 +98,21 @@ export function initLessonIndex({ root = document, storage = null, win = window,
     let n = 0;
     for (const item of items) {
       const entry = lessonState(state, item.getAttribute('data-lesson'));
-      let show = inCategory(item);
+      let show = filter === 'all' || (filter === 'saved' ? isSaved(`${LESSON_PREFIX}${item.getAttribute('data-slug')}`) : item.getAttribute('data-category') === filter);
       if (show && onlyTodo) show = !entry.done;
       if (show && q) show = (item.getAttribute('data-search') || '').includes(q);
       item.hidden = !show;
       if (show) n += 1;
     }
-    for (const group of groups) group.hidden = !group.querySelector('[data-lesson]:not([hidden])');
     if (count) count.textContent = String(n);
     if (empty) empty.hidden = n > 0;
     for (const chip of chips) {
-      const on = chip.getAttribute('data-filter') === filter;
+      const f = chip.getAttribute('data-filter');
+      if (f === 'saved') {
+        chip.setAttribute('aria-pressed', String(filter === 'saved'));
+        continue;
+      }
+      const on = f === filter;
       chip.classList.toggle('is-active', on);
       if (on) chip.setAttribute('aria-current', 'page');
       else chip.removeAttribute('aria-current');
@@ -115,25 +121,18 @@ export function initLessonIndex({ root = document, storage = null, win = window,
     paintSummary();
   };
 
-  if (!serverFiltered) {
-    for (const chip of chips) {
-      chip.addEventListener('click', (event) => {
-        const f = chip.getAttribute('data-filter');
-        if (!f) return;
-        event.preventDefault();
-        filter = f;
-        apply();
-        const url = new win.URL(win.location.href);
-        url.pathname = pathFor(f);
-        if (query.trim()) url.searchParams.set('q', query.trim());
-        else url.searchParams.delete('q');
-        win.history.pushState({ filter: f }, '', url);
-      });
-    }
-    win.addEventListener('popstate', () => {
-      const m = /\/pelajaran\/kategori\/([^/]+)\/?$/.exec(win.location.pathname);
-      filter = m ? decodeURIComponent(m[1]) : 'all';
+  for (const chip of chips) {
+    chip.addEventListener('click', (event) => {
+      const f = chip.getAttribute('data-filter');
+      if (!f) return;
+      event.preventDefault();
+      filter = f;
       apply();
+      const url = new win.URL(win.location.href);
+      url.pathname = pathFor(f);
+      if (query.trim()) url.searchParams.set('q', query.trim());
+      else url.searchParams.delete('q');
+      win.history.pushState({ filter: f }, '', url);
     });
   }
 
@@ -141,7 +140,6 @@ export function initLessonIndex({ root = document, storage = null, win = window,
     onlyTodo = !onlyTodo;
     apply();
   });
-  if (statusChip) statusChip.hidden = false;
 
   search?.addEventListener('input', () => {
     query = search.value;
@@ -166,6 +164,12 @@ export function initLessonIndex({ root = document, storage = null, win = window,
     saveProgress(storage, state);
     onlyTodo = false;
     paintProgress();
+    apply();
+  });
+
+  win.addEventListener('popstate', () => {
+    const m = /\/pelajaran\/kategori\/([^/]+)\/?$/.exec(win.location.pathname);
+    filter = m ? decodeURIComponent(m[1]) : 'all';
     apply();
   });
 
@@ -197,8 +201,7 @@ export function initLessonPage({ root = document, storage = null, win = window, 
   const doneButtons = $$('[data-lesson-done]', article);
   const doneNote = article.querySelector('[data-done-note]');
   const finish = article.querySelector('[data-lesson-finish]');
-  const sections = $$('[data-lesson-section]', article);
-  const tocItems = $$('[data-toc]', article);
+  const cards = $$('[data-lesson]', article); // kartu "Baca juga"
   let saveTimer = 0;
   let ticking = false;
 
@@ -222,6 +225,7 @@ export function initLessonPage({ root = document, storage = null, win = window, 
       const when = formatDoneAt(entry.doneAt, win);
       doneNote.textContent = entry.done ? `Ditandai selesai${when ? ` pada ${when}` : ''}.` : '';
     }
+    for (const item of cards) paintCard(item, lessonState(state, item.getAttribute('data-lesson')));
   };
 
   const flush = () => {
@@ -230,7 +234,7 @@ export function initLessonPage({ root = document, storage = null, win = window, 
     saveProgress(storage, state);
   };
 
-  /** Pita di atas layar mengikuti posisi baca saat ini; daftar isi menandai bagian yang terlewati. */
+  /** Pita di atas layar mengikuti posisi baca saat ini. */
   const updateLive = () => {
     if (!readEl) return;
     const height = win.innerHeight || 800;
@@ -238,9 +242,6 @@ export function initLessonPage({ root = document, storage = null, win = window, 
     const rect = readEl.getBoundingClientRect();
     const live = Math.round(readFraction(rect, height) * 100);
     readbar?.style.setProperty('--p', `${live}%`);
-    sections.forEach((section, i) => {
-      tocItems[i]?.classList.toggle('is-read', section.getBoundingClientRect().bottom < line);
-    });
     finish?.classList.toggle('is-reached', rect.bottom <= line + 8);
     if (recordProgress(state, slug, live)) {
       paint();

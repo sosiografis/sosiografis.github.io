@@ -54,13 +54,16 @@ Setiap materi memiliki:
 
 Kategori bawaan, mengikuti urutan kurikulum: **Pengantar**, **Konsep Dasar**, **Sosiologi Tematik**, dan **Sosiologi Agama**. Kategori lain boleh ditambahkan (ketik langsung di kolom kategori); kategori baru tampil setelah kategori bawaan.
 
+Penyajiannya sama dengan rubrik lain: daftar memakai tata letak arsip (chip kategori, pencarian, hitungan, kartu), dan halaman materi memakai kerangka halaman edisi (remah roti, aksi simpan dan bagikan, rujukan dan tagar, "Baca juga"). Yang berbeda hanya fitur tambahannya: progres baca, tag kategori, dan kuis.
+
 Pembaca bisa:
 
-- melihat **progres membaca** per materi (pita di atas halaman dan meter di daftar isi);
+- melihat **progres membaca** per materi (pita di atas halaman materi dan meter pada kartu di daftar);
 - memberi **tanda selesai baca** dan mencabutnya kapan saja;
-- mengerjakan **kuis ringan** di akhir bacaan, melihat penjelasan tiap soal, dan mengulanginya.
+- mengerjakan **kuis ringan** di akhir bacaan, melihat penjelasan tiap soal, dan mengulanginya;
+- menyaring daftar dengan chip kategori, pencarian, filter "Belum selesai", dan filter "Tersimpan".
 
-Progres, tanda selesai, dan hasil kuis disimpan di `localStorage` perangkat pembaca dengan kunci `sosiografis:pelajaran`. Tidak ada data yang dikirim ke server.
+Progres, tanda selesai, dan hasil kuis disimpan di `localStorage` perangkat pembaca dengan kunci `sosiografis:pelajaran`. Tombol simpan memakai kunci `sosiografis:tersimpan` yang sama dengan edisi, dengan awalan `pelajaran:<slug>` untuk materi. Tidak ada data yang dikirim ke server.
 
 ## Menjalankan secara lokal
 

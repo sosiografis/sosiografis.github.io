@@ -24,8 +24,7 @@ const SHELL = `<!doctype html>
   .slide__hint--button { pointer-events: none; }
   .letter { max-width: 34rem; margin: 0 auto; }
   .readbar { display: none; }
-  .lesson__side { position: static; }
-  .lesson__layout { padding-right: 0; padding-left: 0; }
+  .lesson__body { padding-right: 0; padding-left: 0; }
   .pv-note { max-width: 34rem; margin: 0 auto; padding: 2rem 1rem; text-align: center; color: var(--ink-3); font-size: .9rem; }
 </style>
 </head>

@@ -15,6 +15,8 @@ import {
   validateLesson,
   suggestLessonOrder,
   lessonReadingTime,
+  lessonPosition,
+  relatedLessons,
 } from '../../../shared/model.js';
 import { slugify, todayISO, formatDateShort, pad } from '../../../shared/text.js';
 import { lessonArticle } from '../../../shared/lessons.js';
@@ -304,7 +306,7 @@ function quizEditor(quiz, ctx) {
 /* ---------- Editor ---------- */
 
 export function lessonEditorView({ slug, navigate }) {
-  const { lessons } = store.content;
+  const { lessons, rubrics } = store.content;
   let original = slug ? lessons.find((l) => l.slug === slug) : null;
   if (slug && !original) {
     return {
@@ -376,9 +378,15 @@ export function lessonEditorView({ slug, navigate }) {
     return i >= 0 ? i + 1 : same.filter((l) => Number(l.order) <= Number(draft.order)).length + 1;
   }
 
+  function previewHtml() {
+    const lesson = cleanLesson(draft);
+    const related = relatedLessons(lesson, lessons, 3).map((item) => ({ ...item, position: lessonPosition(item, lessons) || 1 }));
+    return lessonArticle(lesson, { base: BASE, rubrics }, { position: position(), related });
+  }
+
   const refresh = debounce(() => {
     updateIssues();
-    preview.update(lessonArticle(cleanLesson(draft), { base: BASE }, { position: position() }));
+    preview.update(previewHtml());
   }, 180);
 
   async function save() {
@@ -551,7 +559,7 @@ export function lessonEditorView({ slug, navigate }) {
   );
 
   updateIssues();
-  preview.update(lessonArticle(cleanLesson(draft), { base: BASE }, { position: position() }));
+  preview.update(previewHtml());
 
   return {
     title: isNew ? 'Materi baru' : 'Edit materi',
