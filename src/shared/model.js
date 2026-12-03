@@ -22,12 +22,49 @@ export const CHART_TYPES = [
 
 const FALLBACK_RUBRIC = { id: 'lainnya', name: 'Lainnya', monogram: '•', description: '' };
 
+/** Rubrik Pelajaran: materinya disimpan di content/lessons.json, bukan di editions.json. */
+export const LESSON_RUBRIC_ID = 'pelajaran';
+
+/**
+ * Urutan kategori bawaan (mengikuti alur kurikulum). Kategori lain yang ditambahkan
+ * redaksi tetap bisa dipakai: tampil setelah kategori bawaan, urut abjad.
+ */
+export const LESSON_CATEGORIES = [
+  { id: 'pengantar', name: 'Pengantar', description: 'Sosiologi sebagai ilmu: hakikat, sejarah, cara pandang, dan metode penelitiannya.' },
+  { id: 'konsep-dasar', name: 'Konsep Dasar', description: 'Tindakan, interaksi, sosialisasi, kelompok, lembaga, struktur, dan mobilitas sosial.' },
+  { id: 'sosiologi-tematik', name: 'Sosiologi Tematik', description: 'Permasalahan sosial dibaca dengan teori: kemiskinan, kriminalitas, dan gejala lain.' },
+  { id: 'sosiologi-agama', name: 'Sosiologi Agama', description: 'Agama sebagai fakta sosial: fungsi, bentuk, dan perubahannya.' },
+];
+
 export function rubricMap(rubrics = []) {
   return new Map(rubrics.map((r) => [r.id, r]));
 }
 
 export function getRubric(rubrics, id) {
   return rubricMap(rubrics).get(id) ?? FALLBACK_RUBRIC;
+}
+
+/** Rubrik yang isinya berupa edisi (punya halaman arsip). */
+export function isEditionRubric(rubric) {
+  return Boolean(rubric) && !rubric.external && rubric.id !== 'surat-pembaca' && rubric.id !== LESSON_RUBRIC_ID;
+}
+
+/** Halaman utama sebuah rubrik, relatif terhadap akar situs. */
+export function rubricHref(rubric) {
+  if (!rubric) return 'arsip/';
+  if (rubric.id === LESSON_RUBRIC_ID) return 'pelajaran/';
+  if (rubric.external || rubric.id === 'surat-pembaca') return 'surat-pembaca/';
+  return `arsip/${rubric.id}/`;
+}
+
+export function categoryId(value) {
+  return slugify(value);
+}
+
+/** Kategori bawaan bila cocok; selain itu kategori baru apa adanya. */
+export function categoryInfo(value) {
+  const id = categoryId(value);
+  return LESSON_CATEGORIES.find((c) => c.id === id) ?? { id, name: String(value ?? '').trim() || 'Lainnya', description: '' };
 }
 
 /** Jumlah slide yang tampil: sampul + slide isi. Kutipan dihitung 1. */
@@ -302,4 +339,202 @@ export function relatedEditions(edition, list = [], count = 3) {
   const same = others.filter((e) => e.rubric === edition.rubric);
   const rest = others.filter((e) => e.rubric !== edition.rubric);
   return [...same, ...rest].slice(0, count);
+}
+
+/* ---------- Pelajaran ---------- */
+
+const text = (value) => (typeof value === 'string' ? value : value == null ? '' : String(value));
+
+export function emptyLesson(overrides = {}) {
+  return {
+    slug: '',
+    status: 'draft',
+    category: 'Pengantar',
+    order: 1,
+    level: '',
+    date: '',
+    title: '',
+    summary: '',
+    objectives: [],
+    sections: [{ heading: '', body: '' }],
+    keyTerms: [],
+    quiz: [],
+    references: [],
+    tags: [],
+    ...overrides,
+  };
+}
+
+/** Lengkapi field yang kosong supaya template aman dipakai. */
+export function normalizeLesson(raw = {}) {
+  const base = emptyLesson();
+  const order = raw.order === '' || raw.order == null ? base.order : Number(raw.order);
+  return {
+    ...base,
+    ...raw,
+    slug: text(raw.slug).trim(),
+    status: raw.status === 'published' ? 'published' : 'draft',
+    category: text(raw.category).trim(),
+    order: Number.isFinite(order) ? order : 0,
+    level: text(raw.level).trim(),
+    date: text(raw.date).trim(),
+    title: text(raw.title),
+    summary: text(raw.summary),
+    objectives: Array.isArray(raw.objectives) ? raw.objectives.map(text) : [],
+    sections: Array.isArray(raw.sections) ? raw.sections.map((s) => ({ heading: text(s?.heading), body: text(s?.body) })) : [],
+    keyTerms: Array.isArray(raw.keyTerms) ? raw.keyTerms.map((t) => ({ term: text(t?.term), definition: text(t?.definition) })) : [],
+    quiz: Array.isArray(raw.quiz)
+      ? raw.quiz.map((q) => ({
+          question: text(q?.question),
+          options: Array.isArray(q?.options) ? q.options.map(text) : [],
+          answer: q?.answer == null ? -1 : Number.isInteger(q.answer) ? q.answer : Number.isFinite(Number(q.answer)) ? Math.trunc(Number(q.answer)) : -1,
+          explanation: text(q?.explanation),
+        }))
+      : [],
+    references: Array.isArray(raw.references) ? raw.references.map((r) => ({ text: text(r?.text), url: text(r?.url) })) : [],
+    tags: Array.isArray(raw.tags) ? raw.tags.map(text).filter(Boolean) : [],
+  };
+}
+
+/** Rapikan materi sebelum disimpan (buang field yang tidak dipakai). */
+export function cleanLesson(raw) {
+  const l = normalizeLesson(raw);
+  return {
+    slug: l.slug,
+    status: l.status,
+    category: l.category,
+    order: l.order,
+    level: l.level,
+    date: l.date,
+    title: l.title.trim(),
+    summary: l.summary.trim(),
+    objectives: l.objectives.map((s) => s.trim()).filter(Boolean),
+    sections: l.sections.map((s) => ({ heading: s.heading.trim(), body: s.body.trim() })),
+    keyTerms: l.keyTerms.map((t) => ({ term: t.term.trim(), definition: t.definition.trim() })).filter((t) => t.term || t.definition),
+    quiz: l.quiz
+      .map((q) => {
+        // Pilihan kosong dibuang; jawaban benar ikut digeser supaya tetap menunjuk pilihan yang sama.
+        const options = [];
+        let answer = q.answer;
+        q.options.forEach((option, i) => {
+          const value = option.trim();
+          if (value) {
+            options.push(value);
+            return;
+          }
+          if (i < answer) answer -= 1;
+          else if (i === answer) answer = -1;
+        });
+        return { question: q.question.trim(), options, answer, explanation: q.explanation.trim() };
+      })
+      .filter((q) => q.question || q.options.length),
+    references: l.references.map((r) => ({ text: r.text.trim(), url: r.url.trim() })).filter((r) => r.text || r.url),
+    tags: l.tags.map((t) => t.trim()).filter(Boolean),
+  };
+}
+
+export function validateLesson(raw, { lessons = [] } = {}) {
+  const lesson = cleanLesson(raw);
+  const errors = [];
+  const warnings = [];
+  if (!lesson.title) errors.push('Judul wajib diisi.');
+  if (!lesson.slug) errors.push('Slug (alamat URL) wajib diisi.');
+  else if (!SLUG_RE.test(lesson.slug)) errors.push('Slug hanya boleh huruf kecil, angka, dan tanda hubung.');
+  else if (lesson.slug === 'kategori') errors.push('Slug “kategori” dipakai untuk halaman kategori.');
+  else if (lessons.some((l) => l.slug === lesson.slug)) errors.push(`Slug “${lesson.slug}” sudah dipakai materi lain.`);
+  if (!lesson.category) errors.push('Kategori wajib diisi.');
+  if (!Number.isInteger(lesson.order) || lesson.order < 1) errors.push('Urutan harus berupa angka bulat minimal 1.');
+  if (!lesson.date || !DATE_RE.test(lesson.date) || !parseDate(lesson.date)) errors.push('Tanggal wajib diisi (format YYYY-MM-DD).');
+  if (!lesson.summary) errors.push('Ringkasan wajib diisi.');
+  if (!lesson.sections.length) errors.push('Minimal satu bagian materi.');
+  lesson.sections.forEach((s, i) => {
+    if (!s.heading) errors.push(`Bagian ${i + 1}: judul bagian wajib diisi.`);
+    if (!s.body) errors.push(`Bagian ${i + 1}: isi bagian wajib diisi.`);
+  });
+  if (!lesson.quiz.length) {
+    if (lesson.status === 'published') errors.push('Kuis wajib berisi minimal satu soal sebelum diterbitkan.');
+    else warnings.push('Kuis belum diisi.');
+  }
+  lesson.quiz.forEach((q, i) => {
+    const label = `Soal ${i + 1}`;
+    if (!q.question) errors.push(`${label}: pertanyaan wajib diisi.`);
+    if (q.options.length < 2) errors.push(`${label}: minimal dua pilihan jawaban.`);
+    if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.options.length) errors.push(`${label}: jawaban benar belum dipilih.`);
+    if (!q.explanation) warnings.push(`${label}: penjelasan jawaban belum diisi.`);
+  });
+  if (!lesson.objectives.length) warnings.push('Tujuan belajar belum diisi.');
+  if (!lesson.references.length) warnings.push('Belum ada rujukan. Sosiografis selalu bersumber.');
+  return { errors, warnings, lesson };
+}
+
+/** Urut menurut kategori (bawaan dulu), lalu urutan dalam kategori, tanggal, dan judul. */
+export function sortLessons(list = []) {
+  const rank = (id) => {
+    const i = LESSON_CATEGORIES.findIndex((c) => c.id === id);
+    return i < 0 ? LESSON_CATEGORIES.length : i;
+  };
+  return [...list].sort((a, b) => {
+    const ca = categoryId(a.category);
+    const cb = categoryId(b.category);
+    const ra = rank(ca);
+    const rb = rank(cb);
+    if (ra !== rb) return ra - rb;
+    if (ra === LESSON_CATEGORIES.length && ca !== cb) return ca.localeCompare(cb, 'id');
+    const oa = Number(a.order) || 0;
+    const ob = Number(b.order) || 0;
+    if (oa !== ob) return oa - ob;
+    const ta = timeValue(a.date);
+    const tb = timeValue(b.date);
+    if (ta !== tb) return ta - tb;
+    return String(a.title ?? '').localeCompare(String(b.title ?? ''), 'id');
+  });
+}
+
+export function publishedLessons(list = []) {
+  return sortLessons(list.filter((l) => l.status !== 'draft'));
+}
+
+/** Kelompokkan materi per kategori, mengikuti urutan kurikulum. */
+export function groupLessonsByCategory(list = []) {
+  const groups = new Map();
+  for (const lesson of sortLessons(list)) {
+    const info = categoryInfo(lesson.category);
+    if (!groups.has(info.id)) groups.set(info.id, { category: info, lessons: [] });
+    groups.get(info.id).lessons.push(lesson);
+  }
+  return [...groups.values()];
+}
+
+/** Materi sebelum dan sesudah dalam keseluruhan urutan kurikulum. */
+export function lessonNeighbors(lesson, list = []) {
+  const sorted = publishedLessons(list);
+  const i = sorted.findIndex((l) => l.slug === lesson.slug);
+  return { prev: i > 0 ? sorted[i - 1] : null, next: i >= 0 && i < sorted.length - 1 ? sorted[i + 1] : null };
+}
+
+/** Posisi materi di dalam kategorinya (1-based). */
+export function lessonPosition(lesson, list = []) {
+  const id = categoryId(lesson.category);
+  const same = publishedLessons(list).filter((l) => categoryId(l.category) === id);
+  return same.findIndex((l) => l.slug === lesson.slug) + 1;
+}
+
+/** Saran urutan berikutnya dalam sebuah kategori. */
+export function suggestLessonOrder(category, list = []) {
+  const id = categoryId(category);
+  const max = list.filter((l) => categoryId(l.category) === id).reduce((m, l) => Math.max(m, parseInt(l.order, 10) || 0), 0);
+  return max + 1;
+}
+
+/** Seluruh teks materi untuk menghitung waktu baca (kuis tidak dihitung). */
+export function lessonText(lesson) {
+  if (!lesson) return '';
+  const parts = [lesson.title, lesson.summary, ...(lesson.objectives ?? [])];
+  for (const s of lesson.sections ?? []) parts.push(s.heading, s.body);
+  for (const t of lesson.keyTerms ?? []) parts.push(t.term, t.definition);
+  return parts.filter(Boolean).join(' ');
+}
+
+export function lessonReadingTime(lesson) {
+  return readingMinutes(lessonText(lesson));
 }

@@ -2,11 +2,12 @@
 
 import { esc } from '../shared/text.js';
 import { url, band } from '../shared/cards.js';
-import { latestEditionNumber } from '../shared/model.js';
+import { latestEditionNumber, rubricHref } from '../shared/model.js';
 
 export const NAV = [
   { id: 'beranda', label: 'Beranda', path: '' },
   { id: 'arsip', label: 'Arsip', path: 'arsip/' },
+  { id: 'pelajaran', label: 'Pelajaran', path: 'pelajaran/' },
   { id: 'surat', label: 'Surat Pembaca', path: 'surat-pembaca/' },
   { id: 'tentang', label: 'Tentang', path: 'tentang/' },
 ];
@@ -46,8 +47,7 @@ function footer(ctx) {
   const nav = NAV.map((item) => `<li><a href="${esc(url(ctx, item.path))}">${esc(item.label)}</a></li>`).join('');
   const rubrik = rubrics
     .map((r) => {
-      const href = r.external ? 'surat-pembaca/' : `arsip/${r.id}/`;
-      return `<li><a href="${esc(url(ctx, href))}">${esc(r.name)}</a></li>`;
+      return `<li><a href="${esc(url(ctx, rubricHref(r)))}">${esc(r.name)}</a></li>`;
     })
     .join('');
   const socials = (site.socials ?? [])

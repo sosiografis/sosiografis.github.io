@@ -1,5 +1,6 @@
 /* Sosiografis — interaksi situs. Tanpa dependensi. Dimuat sebagai modul ES. */
 import { watchBands } from '../shared/dom.js';
+import { initLessonIndex, initLessonPage } from '../shared/lesson-ui.js';
 
 (() => {
   'use strict';
@@ -65,6 +66,17 @@ import { watchBands } from '../shared/dom.js';
     document.addEventListener('click', (e) => {
       if (nav.classList.contains('is-open') && !nav.contains(e.target) && !btn.contains(e.target)) close();
     });
+  }
+
+  /* ---------- Penyimpanan lokal (bisa diblokir browser) ---------- */
+  function safeStorage() {
+    try {
+      const storage = window.localStorage;
+      storage.getItem(SAVED_KEY);
+      return storage;
+    } catch {
+      return null;
+    }
   }
 
   /* ---------- Simpanan (localStorage) ---------- */
@@ -432,6 +444,10 @@ import { watchBands } from '../shared/dom.js';
     initShare();
     const form = $('.letter-form');
     if (form) initLetterForm(form);
+    // Rubrik Pelajaran: progres membaca, tanda selesai, kuis, dan filter kategori.
+    const storage = safeStorage();
+    initLessonIndex({ root: document, storage, win: window, siteRoot: new URL('../', import.meta.url) });
+    initLessonPage({ root: document, storage, win: window, toast });
     refreshSaveUi();
     initReveal();
     watchBands();

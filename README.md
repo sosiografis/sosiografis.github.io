@@ -22,6 +22,7 @@ Di dashboard tersedia:
 | --- | --- |
 | **Ringkasan** | Jumlah konten, edisi terbaru, status commit dan deploy. |
 | **Edisi** | Daftar, pencarian, filter rubrik dan status; editor slide, Data Bicara (grafik), dan Kutipan Redaksi lengkap dengan pratinjau langsung. |
+| **Pelajaran** | Daftar materi per kategori; editor tujuan belajar, bagian materi, istilah kunci, kuis pilihan ganda, dan rujukan, lengkap dengan pratinjau langsung. |
 | **Surat Pembaca** | Daftar surat, status draf atau terbit, jawaban redaksi. |
 | **Rubrik** | Nama, monogram, dan deskripsi rubrik. |
 | **Situs** | Teks masthead, beranda, halaman Tentang, halaman Surat Pembaca, dan footer. |
@@ -32,8 +33,34 @@ Setiap tombol simpan membuat satu commit di branch `main`. Deploy berjalan otoma
 ### Format teks
 
 - Paragraf dipisahkan dengan baris kosong.
-- `**tebal**` dan `*miring*` didukung di judul slide, isi slide, ringkasan, dan jawaban surat.
+- `**tebal**` dan `*miring*` didukung di judul slide, isi slide, ringkasan, jawaban surat, dan isi bagian materi.
 - Setiap edisi sebaiknya memiliki rujukan: nama, tahun, judul, dan tautan sumber.
+
+## Rubrik Pelajaran
+
+Rubrik **Pelajaran** berisi materi sosiologi yang disusun sistematis sesuai kurikulum. Materinya disimpan di `content/lessons.json` (berbeda dari `content/editions.json`) dan diterbitkan sebagai halaman `/pelajaran/`, `/pelajaran/kategori/<id>/`, dan `/pelajaran/<slug>/`.
+
+Setiap materi memiliki:
+
+| Field | Isi |
+| --- | --- |
+| `slug`, `title`, `summary` | Alamat halaman, judul, dan ringkasan. |
+| `category`, `order`, `level`, `date` | Kategori (tag materi), urutan dalam kategori, jenjang, dan tanggal. |
+| `objectives[]` | Tujuan belajar. |
+| `sections[]` | Bagian materi: `{ heading, body }`. |
+| `keyTerms[]` | Istilah kunci: `{ term, definition }`. |
+| `quiz[]` | Kuis ringan: `{ question, options[], answer, explanation }`; `answer` adalah indeks pilihan yang benar. |
+| `references[]`, `tags[]` | Rujukan dan tagar. |
+
+Kategori bawaan, mengikuti urutan kurikulum: **Pengantar**, **Konsep Dasar**, **Sosiologi Tematik**, dan **Sosiologi Agama**. Kategori lain boleh ditambahkan (ketik langsung di kolom kategori); kategori baru tampil setelah kategori bawaan.
+
+Pembaca bisa:
+
+- melihat **progres membaca** per materi (pita di atas halaman dan meter di daftar isi);
+- memberi **tanda selesai baca** dan mencabutnya kapan saja;
+- mengerjakan **kuis ringan** di akhir bacaan, melihat penjelasan tiap soal, dan mengulanginya.
+
+Progres, tanda selesai, dan hasil kuis disimpan di `localStorage` perangkat pembaca dengan kunci `sosiografis:pelajaran`. Tidak ada data yang dikirim ke server.
 
 ## Menjalankan secara lokal
 
@@ -56,11 +83,11 @@ SITE_BASE=/nama-repo/ SITE_URL=https://pengguna.github.io/nama-repo SITE_OUT=/tm
 ## Struktur
 
 ```
-content/           sumber kebenaran: site, rubrics, editions, letters (JSON)
+content/           sumber kebenaran: site, rubrics, editions, letters, lessons (JSON)
 assets/img/        gambar (WebP) → disalin ke /img/
 assets/fonts/      Fraunces, Plus Jakarta Sans, IBM Plex Mono (woff2)
-src/shared/        modul bersama: model, teks, kartu, grafik, utilitas DOM
-src/templates/     halaman: layout, beranda, arsip, edisi, surat, tentang
+src/shared/        modul bersama: model, teks, kartu, grafik, materi pelajaran, progres, utilitas DOM
+src/templates/     halaman: layout, beranda, arsip, edisi, surat, pelajaran, tentang
 src/styles/        css/site.css
 src/scripts/       js/site.js (interaksi situs)
 src/admin/         dashboard redaksi (statis, tanpa server)

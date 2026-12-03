@@ -2,7 +2,7 @@
 
 import { esc, inline, paragraphs, pad, numberWord } from '../shared/text.js';
 import { url, figure } from '../shared/cards.js';
-import { getRubric } from '../shared/model.js';
+import { getRubric, rubricHref } from '../shared/model.js';
 
 export function renderTentang(ctx) {
   const a = ctx.site.about;
@@ -58,7 +58,7 @@ export function renderTentang(ctx) {
     .map((row) => {
       const r = getRubric(ctx.rubrics, row.rubric);
       const rubricCell = ctx.rubrics.some((x) => x.id === row.rubric)
-        ? `<a href="${esc(url(ctx, r.external || r.id === 'surat-pembaca' ? 'surat-pembaca/' : `arsip/${r.id}/`))}">${esc(r.name)}</a>`
+        ? `<a href="${esc(url(ctx, rubricHref(r)))}">${esc(r.name)}</a>`
         : esc(row.rubric);
       return `<tr>
         <th scope="row">${esc(row.day)}</th>

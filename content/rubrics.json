@@ -31,6 +31,12 @@
       "description": "Kutipan tokoh, sumbernya, dan terjemahan redaksi."
     },
     {
+      "id": "pelajaran",
+      "name": "Pelajaran",
+      "monogram": "P",
+      "description": "Materi sosiologi sesuai kurikulum: baca, tandai selesai, uji pemahamanmu."
+    },
+    {
       "id": "surat-pembaca",
       "name": "Surat Pembaca",
       "monogram": "S",

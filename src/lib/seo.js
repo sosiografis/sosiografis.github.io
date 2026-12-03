@@ -1,28 +1,44 @@
 // Berkas SEO: RSS, sitemap, robots.txt.
 
-import { esc, isoDateTime } from '../shared/text.js';
-import { getRubric } from '../shared/model.js';
+import { esc, isoDateTime, parseDate } from '../shared/text.js';
+import { getRubric, categoryInfo } from '../shared/model.js';
 
 const xml = (s) => esc(String(s ?? ''));
 
-export function rssFeed(ctx, editions) {
+const time = (date) => parseDate(date)?.getTime() ?? 0;
+
+export function rssFeed(ctx, editions, lessons = []) {
   const { site } = ctx;
   const base = site.url.replace(/\/$/, '');
-  const items = editions
-    .map((ed) => {
-      const r = getRubric(ctx.rubrics, ed.rubric);
-      const link = `${base}/edisi/${ed.slug}/`;
-      return `    <item>
-      <title>${xml(ed.title)}</title>
-      <link>${xml(link)}</link>
-      <guid isPermaLink="true">${xml(link)}</guid>
-      <pubDate>${new Date(isoDateTime(ed.date)).toUTCString()}</pubDate>
-      <description>${xml(ed.summary)}</description>
-      <category>${xml(r.name)}</category>
-    </item>`;
-    })
+  const sorted = [
+    ...editions.map((ed) => ({
+      date: ed.date,
+      title: ed.title,
+      link: `${base}/edisi/${ed.slug}/`,
+      description: ed.summary,
+      category: getRubric(ctx.rubrics, ed.rubric).name,
+    })),
+    ...lessons.map((lesson) => ({
+      date: lesson.date,
+      title: lesson.title,
+      link: `${base}/pelajaran/${lesson.slug}/`,
+      description: lesson.summary,
+      category: `Pelajaran · ${categoryInfo(lesson.category).name}`,
+    })),
+  ].sort((a, b) => time(b.date) - time(a.date));
+  const items = sorted
+    .map(
+      (item) => `    <item>
+      <title>${xml(item.title)}</title>
+      <link>${xml(item.link)}</link>
+      <guid isPermaLink="true">${xml(item.link)}</guid>
+      <pubDate>${new Date(isoDateTime(item.date)).toUTCString()}</pubDate>
+      <description>${xml(item.description)}</description>
+      <category>${xml(item.category)}</category>
+    </item>`,
+    )
     .join('\n');
-  const last = editions[0]?.date;
+  const last = sorted[0]?.date;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>

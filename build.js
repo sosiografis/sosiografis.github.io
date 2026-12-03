@@ -13,7 +13,19 @@ import { renderArsip, arsipTitle } from './src/templates/arsip.js';
 import { renderEdition } from './src/templates/edisi.js';
 import { renderSurat } from './src/templates/surat.js';
 import { renderTentang } from './src/templates/tentang.js';
-import { publishedEditions, latestEditionNumber, getRubric, slideCount, readingTime } from './src/shared/model.js';
+import { renderPelajaran, renderLesson, pelajaranTitle } from './src/templates/pelajaran.js';
+import {
+  publishedEditions,
+  latestEditionNumber,
+  getRubric,
+  slideCount,
+  readingTime,
+  publishedLessons,
+  groupLessonsByCategory,
+  categoryInfo,
+  isEditionRubric,
+} from './src/shared/model.js';
+import { lessonDescription } from './src/shared/lessons.js';
 import { esc } from './src/shared/text.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -86,6 +98,52 @@ function editionJsonLd(ctx, ed) {
   return safeJson(data);
 }
 
+function pelajaranJsonLd(ctx, lessons, category = null) {
+  const { site } = ctx;
+  const base = site.url.replace(/\/$/, '');
+  const name = category ? `Pelajaran · ${category.name}` : 'Pelajaran';
+  return safeJson({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description: category?.description || 'Materi sosiologi sesuai kurikulum, lengkap dengan progres membaca dan kuis ringan.',
+    url: category ? `${base}/pelajaran/kategori/${category.id}/` : `${base}/pelajaran/`,
+    inLanguage: 'id-ID',
+    isPartOf: { '@type': 'WebSite', name: site.name, url: `${base}/` },
+    hasPart: lessons.map((lesson) => ({
+      '@type': 'LearningResource',
+      name: lesson.title,
+      description: lesson.summary,
+      url: `${base}/pelajaran/${lesson.slug}/`,
+      learningResourceType: 'Materi',
+      about: categoryInfo(lesson.category).name,
+    })),
+  });
+}
+
+function lessonJsonLd(ctx, lesson) {
+  const { site } = ctx;
+  const base = site.url.replace(/\/$/, '');
+  return safeJson({
+    '@context': 'https://schema.org',
+    '@type': 'LearningResource',
+    name: lesson.title,
+    description: lesson.summary,
+    datePublished: lesson.date,
+    dateModified: lesson.date,
+    inLanguage: 'id-ID',
+    learningResourceType: 'Materi',
+    educationalLevel: lesson.level || undefined,
+    about: categoryInfo(lesson.category).name,
+    keywords: (lesson.tags ?? []).join(', '),
+    author: { '@type': 'Organization', name: site.name, url: `${base}/` },
+    publisher: { '@type': 'Organization', name: site.name, url: `${base}/` },
+    mainEntityOfPage: `${base}/pelajaran/${lesson.slug}/`,
+    isPartOf: { '@type': 'WebSite', name: site.name, url: `${base}/` },
+    hasPart: lesson.quiz.length ? { '@type': 'Quiz', name: `Kuis: ${lesson.title}`, numberOfQuestions: lesson.quiz.length } : undefined,
+  });
+}
+
 function notFound(ctx) {
   return `<section class="notfound">
     <p class="eyebrow">404</p>
@@ -103,6 +161,7 @@ async function main() {
   const content = await loadContent(ROOT);
   if (SITE_URL) content.site = { ...content.site, url: SITE_URL };
   const { errors, warnings } = validateContent(content);
+  if (content.lessonsMissing) warnings.push('content/lessons.json belum ada; rubrik Pelajaran kosong.');
   const images = await checkImages(ROOT, content);
   for (const src of images.missing) errors.push(`Gambar tidak ditemukan di assets/: ${src}`);
 
@@ -119,6 +178,8 @@ async function main() {
   const ctx = { ...content, base: BASE };
   const { site } = ctx;
   const published = publishedEditions(ctx.editions);
+  const lessons = publishedLessons(ctx.lessons);
+  const lessonGroups = groupLessonsByCategory(lessons);
   const latestEdition = latestEditionNumber(published);
   const base = site.url.replace(/\/$/, '');
   const lastmod = published[0]?.date ?? new Date().toISOString().slice(0, 10);
@@ -151,7 +212,7 @@ async function main() {
     content: renderArsip(ctx),
   });
   for (const r of ctx.rubrics) {
-    if (r.external || r.id === 'surat-pembaca') continue;
+    if (!isEditionRubric(r)) continue;
     await page(`arsip/${r.id}/index.html`, {
       title: arsipTitle(ctx, r.id),
       description: `${r.name} — ${r.description}`,
@@ -182,6 +243,40 @@ async function main() {
     ogImage: site.lettersPage?.image || '',
     content: renderSurat(ctx),
   });
+
+  // Pelajaran (rubrik): daftar, per kategori, dan tiap materi
+  await page('pelajaran/index.html', {
+    title: 'Pelajaran',
+    description: 'Materi sosiologi yang disusun sistematis sesuai kurikulum: pengantar, konsep dasar, sosiologi tematik, sosiologi agama. Lengkap dengan progres membaca dan kuis ringan.',
+    path: '/pelajaran/',
+    active: 'pelajaran',
+    bodyClass: 'page page--pelajaran',
+    jsonLd: pelajaranJsonLd(ctx, lessons),
+    content: renderPelajaran(ctx),
+  });
+  for (const group of lessonGroups) {
+    await page(`pelajaran/kategori/${group.category.id}/index.html`, {
+      title: pelajaranTitle(ctx, group.category.id),
+      description: group.category.description || `Materi Pelajaran kategori ${group.category.name}.`,
+      path: `/pelajaran/kategori/${group.category.id}/`,
+      active: 'pelajaran',
+      bodyClass: 'page page--pelajaran',
+      jsonLd: pelajaranJsonLd(ctx, group.lessons, group.category),
+      content: renderPelajaran(ctx, group.category.id),
+    });
+  }
+  for (const lesson of lessons) {
+    await page(`pelajaran/${lesson.slug}/index.html`, {
+      title: lesson.title,
+      description: lessonDescription(lesson),
+      path: `/pelajaran/${lesson.slug}/`,
+      active: 'pelajaran',
+      bodyClass: 'page page--materi',
+      ogType: 'article',
+      jsonLd: lessonJsonLd(ctx, lesson),
+      content: renderLesson(lesson, ctx),
+    });
+  }
 
   // Edisi
   for (const ed of published) {
@@ -223,13 +318,16 @@ async function main() {
   }
 
   // SEO
-  await writeText(path.join(OUT, 'feed.xml'), rssFeed(ctx, published));
+  await writeText(path.join(OUT, 'feed.xml'), rssFeed(ctx, published, lessons));
   const entries = [
     { loc: `${base}/`, lastmod, priority: '1.0' },
     { loc: `${base}/arsip/`, lastmod, priority: '0.9' },
     ...ctx.rubrics
-      .filter((r) => !r.external && r.id !== 'surat-pembaca')
+      .filter(isEditionRubric)
       .map((r) => ({ loc: `${base}/arsip/${r.id}/`, lastmod, priority: '0.7' })),
+    { loc: `${base}/pelajaran/`, lastmod, priority: '0.9' },
+    ...lessonGroups.map((g) => ({ loc: `${base}/pelajaran/kategori/${g.category.id}/`, lastmod, priority: '0.7' })),
+    ...lessons.map((l) => ({ loc: `${base}/pelajaran/${l.slug}/`, lastmod: l.date, priority: '0.8', changefreq: 'monthly' })),
     { loc: `${base}/tentang/`, lastmod, priority: '0.8', changefreq: 'monthly' },
     { loc: `${base}/surat-pembaca/`, lastmod, priority: '0.8' },
     ...published.map((ed) => ({ loc: `${base}/edisi/${ed.slug}/`, lastmod: ed.date, priority: '0.8', changefreq: 'monthly' })),
@@ -239,7 +337,9 @@ async function main() {
   await writeText(path.join(OUT, '.nojekyll'), '');
 
   const ms = Date.now() - started;
-  console.log(`\nBuild selesai: ${written.length} halaman · ${published.length} edisi terbit · ${ctx.letters.filter((l) => l.status === 'published').length} surat → ${path.relative(process.cwd(), OUT) || OUT} (${ms} ms)`);
+  console.log(
+    `\nBuild selesai: ${written.length} halaman · ${published.length} edisi terbit · ${lessons.length} materi pelajaran · ${ctx.letters.filter((l) => l.status === 'published').length} surat → ${path.relative(process.cwd(), OUT) || OUT} (${ms} ms)`,
+  );
 }
 
 main().catch((err) => {

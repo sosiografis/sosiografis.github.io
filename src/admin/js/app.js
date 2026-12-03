@@ -16,6 +16,7 @@ import { mediaView } from './media.js';
 import { editionListView, editionEditorView } from './views/edisi.js';
 import { overviewView } from './views/ringkasan.js';
 import { letterListView, letterEditorView } from './views/surat.js';
+import { lessonListView, lessonEditorView } from './views/pelajaran.js';
 import { rubricView } from './views/rubrik.js';
 import { siteView } from './views/situs.js';
 import { card, emptyState } from './views/common.js';
@@ -26,6 +27,7 @@ const app = document.getElementById('adm-app');
 const NAV = [
   { id: 'ringkasan', href: '#/', label: 'Ringkasan', icon: 'home', match: /^#\/?$/ },
   { id: 'edisi', href: '#/edisi', label: 'Edisi', icon: 'editions', match: /^#\/edisi/ },
+  { id: 'pelajaran', href: '#/pelajaran', label: 'Pelajaran', icon: 'book', match: /^#\/pelajaran/ },
   { id: 'surat', href: '#/surat', label: 'Surat Pembaca', icon: 'mail', match: /^#\/surat/ },
   { id: 'rubrik', href: '#/rubrik', label: 'Rubrik', icon: 'tag', match: /^#\/rubrik/ },
   { id: 'situs', href: '#/situs', label: 'Situs', icon: 'site', match: /^#\/situs/ },
@@ -270,6 +272,9 @@ function resolve(hash) {
     case 'edisi':
       if (!second) return () => editionListView();
       return () => editionEditorView({ slug: second === 'baru' ? '' : second, navigate });
+    case 'pelajaran':
+      if (!second) return () => lessonListView();
+      return () => lessonEditorView({ slug: second === 'baru' ? '' : second, navigate });
     case 'surat':
       if (!second) return () => letterListView();
       return () => letterEditorView({ id: second === 'baru' ? '' : second, navigate });

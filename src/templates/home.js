@@ -2,7 +2,7 @@
 
 import { esc, inline, formatDateShort, pad, numberWord } from '../shared/text.js';
 import { url, figure, band, monogram, letterArticle, editionRow, titleSize } from '../shared/cards.js';
-import { getRubric, slideCount, readingTime, publishedEditions, publishedLetters } from '../shared/model.js';
+import { getRubric, slideCount, readingTime, publishedEditions, publishedLetters, publishedLessons, rubricHref, LESSON_RUBRIC_ID } from '../shared/model.js';
 import { renderChart } from '../shared/chart.js';
 
 function hero(ed, ctx) {
@@ -33,11 +33,14 @@ function rubricsSection(ctx, published) {
   const items = ctx.rubrics
     .map((r) => {
       const isLetters = r.external || r.id === 'surat-pembaca';
-      const n = isLetters
-        ? publishedLetters(ctx.letters).length
-        : published.filter((e) => e.rubric === r.id).length;
-      const href = isLetters ? 'surat-pembaca/' : `arsip/${r.id}/`;
-      const unit = isLetters ? 'surat' : 'edisi';
+      const isLessons = r.id === LESSON_RUBRIC_ID;
+      const n = isLessons
+        ? publishedLessons(ctx.lessons).length
+        : isLetters
+          ? publishedLetters(ctx.letters).length
+          : published.filter((e) => e.rubric === r.id).length;
+      const href = rubricHref(r);
+      const unit = isLessons ? 'pelajaran' : isLetters ? 'surat' : 'edisi';
       return `<li class="rubric">
         <a class="rubric__link" href="${esc(url(ctx, href))}">
           ${monogram(r, 'monogram--lg')}

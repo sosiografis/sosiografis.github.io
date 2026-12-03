@@ -64,6 +64,15 @@ function buildControl(def, obj, key, id, ctx) {
     return el;
   }
 
+  if (type === 'datalist') {
+    const listId = nextId('dl');
+    const el = h('input', { id, class: 'adm-input', type: 'text', list: listId, placeholder: def.placeholder || '', spellcheck: 'false', autocomplete: 'off' });
+    el.value = obj[key] ?? '';
+    el.addEventListener('input', () => set(el.value));
+    const list = h('datalist', { id: listId }, optionsOf(def, ctx).map((o) => h('option', { value: o.value }, o.label)));
+    return h('div', { class: 'adm-datalist' }, el, list);
+  }
+
   if (type === 'select') {
     const el = h(
       'select',

@@ -3,7 +3,7 @@
 import { createClient, GitHubError } from './api.js';
 import { processImage } from './image.js';
 import { BASE } from './base.js';
-import { normalizeEdition, sortEditions, cleanLetter, sortLetters } from '../../shared/model.js';
+import { normalizeEdition, sortEditions, cleanLetter, sortLetters, normalizeLesson, sortLessons } from '../../shared/model.js';
 
 export const DEFAULT_REPO = 'syaifuddinsholehts/sosiografis.github.io';
 export const DEFAULT_BRANCH = 'main';
@@ -18,6 +18,7 @@ const FILES = {
   rubrics: 'content/rubrics.json',
   editions: 'content/editions.json',
   letters: 'content/letters.json',
+  lessons: 'content/lessons.json',
 };
 
 export const store = {
@@ -127,20 +128,22 @@ async function readOptional(client, path) {
   }
 }
 
-/** Muat ulang keempat berkas konten dari GitHub. */
+/** Muat ulang berkas konten dari GitHub. */
 export async function loadContent() {
   const client = store.client;
-  const [site, rubrics, editions, letters] = await Promise.all([
+  const [site, rubrics, editions, letters, lessons] = await Promise.all([
     client.getFile(FILES.site),
     readOptional(client, FILES.rubrics),
     readOptional(client, FILES.editions),
     readOptional(client, FILES.letters),
+    readOptional(client, FILES.lessons),
   ]);
   const raw = {
     site: parseJson(site.text, {}),
     rubrics: parseJson(rubrics?.text, { rubrics: [] }),
     editions: parseJson(editions?.text, { editions: [] }),
     letters: parseJson(letters?.text, { letters: [] }),
+    lessons: parseJson(lessons?.text, { lessons: [] }),
   };
   store.raw = raw;
   store.sha = {
@@ -148,15 +151,18 @@ export async function loadContent() {
     [FILES.rubrics]: rubrics?.sha || '',
     [FILES.editions]: editions?.sha || '',
     [FILES.letters]: letters?.sha || '',
+    [FILES.lessons]: lessons?.sha || '',
   };
   const rubricsList = Array.isArray(raw.rubrics.rubrics) ? raw.rubrics.rubrics : [];
   const editionsList = Array.isArray(raw.editions.editions) ? raw.editions.editions : [];
   const lettersList = Array.isArray(raw.letters.letters) ? raw.letters.letters : [];
+  const lessonsList = Array.isArray(raw.lessons.lessons) ? raw.lessons.lessons : [];
   store.content = {
     site: raw.site,
     rubrics: rubricsList,
     editions: sortEditions(editionsList.map(normalizeEdition)),
     letters: sortLetters(lettersList.map(cleanLetter)),
+    lessons: sortLessons(lessonsList.map(normalizeLesson)),
   };
   store.loadedAt = new Date().toISOString();
   notify();
@@ -224,6 +230,31 @@ export async function deleteLetter(id) {
   const res = await writeJson('letters', { letters: next }, `konten: hapus surat pembaca No. ${target?.number || ''}`);
   store.raw.letters = { letters: next };
   store.content.letters = sortLetters(next.map(cleanLetter));
+  notify();
+  return res;
+}
+
+/** Ganti satu materi pelajaran (atau tambah baru) lalu commit. */
+export async function saveLesson(lesson, { originalSlug = '', isNew = false } = {}) {
+  const list = rawList('lessons', 'lessons');
+  const index = list.findIndex((l) => l.slug === originalSlug);
+  if (index >= 0) list[index] = lesson;
+  else list.push(lesson);
+  const sorted = sortLessons(list);
+  const res = await writeJson('lessons', { lessons: sorted }, `konten: ${isNew ? 'tambah' : 'perbarui'} materi “${lesson.title}”`);
+  store.raw.lessons = { lessons: sorted };
+  store.content.lessons = sortLessons(sorted.map(normalizeLesson));
+  notify();
+  return res;
+}
+
+export async function deleteLesson(slug) {
+  const list = rawList('lessons', 'lessons');
+  const target = list.find((l) => l.slug === slug);
+  const next = list.filter((l) => l.slug !== slug);
+  const res = await writeJson('lessons', { lessons: next }, `konten: hapus materi “${target?.title || slug}”`);
+  store.raw.lessons = { lessons: next };
+  store.content.lessons = sortLessons(next.map(normalizeLesson));
   notify();
   return res;
 }
