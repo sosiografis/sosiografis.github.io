@@ -1,0 +1,40 @@
+{
+  "letters": [
+    {
+      "id": "raka-debat-media-sosial",
+      "number": "03",
+      "status": "published",
+      "name": "Raka",
+      "from": "Pekerja kantoran, Jakarta",
+      "question": "Kenapa debat di media sosial jarang sekali mengubah pikiran orang?",
+      "answer": "Salah satu jawabannya datang dari Erving Goffman, Raka. Dalam esai “On Face-Work”, ia menunjukkan bahwa dalam setiap interaksi orang berusaha menjaga “muka” — citra diri yang ingin dipertahankan di hadapan orang lain.\n\nDi media sosial, debat berlangsung di depan penonton. Mengaku keliru berarti kehilangan muka di hadapan banyak orang sekaligus, jadi bertahan terasa lebih aman daripada berubah. Itu sebabnya obrolan empat mata sering lebih membuka pikiran daripada adu balasan di kolom komentar.\n\nMau mencoba? Pindahkan satu perdebatan ke pesan pribadi, dan mulai dengan pertanyaan, bukan bantahan. Lalu amati: apa yang berubah ketika penontonnya hilang?",
+      "reference": "Goffman, Erving (1955), “On Face-Work: An Analysis of Ritual Elements in Social Interaction”, Psychiatry 18(3).",
+      "publishedAt": "2026-11-26",
+      "issueNumber": null
+    },
+    {
+      "id": "bu-sari-masyarakat",
+      "number": "02",
+      "status": "published",
+      "name": "Bu Sari",
+      "from": "Guru SMA, Semarang",
+      "question": "Bagaimana menjelaskan “masyarakat” kepada murid SMA dalam satu kalimat?",
+      "answer": "Selo Soemardjan punya rumusan yang ringkas, Bu: masyarakat adalah orang-orang yang hidup bersama dan menghasilkan kebudayaan. Dua kata kuncinya “hidup bersama” dan “menghasilkan”.\n\nUntuk di kelas, coba minta murid mendaftar aturan tak tertulis di kantin sekolah — siapa duduk di mana, bagaimana cara antre, apa yang dianggap tidak sopan. Daftar itu adalah kebudayaan kecil yang mereka hasilkan sendiri dengan hidup bersama.\n\nDari kantin, “masyarakat” jadi tidak abstrak lagi. Aturan mana yang menurut murid-murid Ibu paling sulit dilanggar?",
+      "reference": "Soemardjan, Selo & Soemardi, Soelaeman (ed.) (1964), Setangkai Bunga Sosiologi.",
+      "publishedAt": "2026-11-19",
+      "issueNumber": null
+    },
+    {
+      "id": "dinda-sosiologi-psikologi",
+      "number": "01",
+      "status": "published",
+      "name": "Dinda",
+      "from": "Mahasiswa, Yogyakarta",
+      "question": "Apa bedanya sosiologi dan psikologi? Dua-duanya kan mempelajari manusia.",
+      "answer": "Dua-duanya memang mempelajari manusia, Dinda — bedanya di titik berangkat.\n\nPsikologi bertanya: apa yang terjadi di dalam diri seseorang — pikiran, emosi, kepribadiannya? Sosiologi bertanya: apa yang terjadi di antara orang-orang — aturan, kelompok, dan lembaga yang membentuk pilihan mereka?\n\nContohnya begadang. Psikologi mungkin melihat kecemasan atau kebiasaan tidurmu. Sosiologi melihat jam kerja, budaya “selalu daring”, dan siapa yang punya kemewahan untuk tidur cukup. C. Wright Mills menyebut cara pandang kedua ini imajinasi sosiologis.\n\nKeduanya saling melengkapi, bukan bersaing. Coba amati: keresahanmu pekan ini lebih banyak soal “aku”, atau soal “kita”?",
+      "reference": "Mills, C. Wright (1959), The Sociological Imagination.",
+      "publishedAt": "2026-11-19",
+      "issueNumber": null
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "name": "Sosiografis",
+  "tagline": "Jurnal Visual Masyarakat",
+  "url": "https://sosiografis.github.io",
+  "slogan": [
+    "Membaca",
+    "Masyarakat"
+  ],
+  "volume": "01",
+  "established": "2026",
+  "handle": "@sosiografis",
+  "description": "Sosiografis membaca gejala sehari-hari dengan kacamata sosiologi, lalu mencetaknya kembali sebagai grafis yang jernih, membumi, dan bersumber. Ringan di permukaan, dalam di substansi.",
+  "closingLine": "Simpan edisi ini. Bagikan ke teman diskusimu.",
+  "socials": [
+    {
+      "platform": "Instagram",
+      "handle": "@sosiografis",
+      "url": "https://instagram.com/sosiografis"
+    },
+    {
+      "platform": "TikTok",
+      "handle": "@sosiografis",
+      "url": "https://tiktok.com/@sosiografis"
+    },
+    {
+      "platform": "X",
+      "handle": "@sosiografis",
+      "url": "https://x.com/sosiografis"
+    }
+  ],
+  "home": {
+    "rubricsTitle": "Seperti rubrik koran",
+    "aboutLabel": "Membaca Masyarakat",
+    "aboutTitle": "Yang sehari-hari, ternyata ada ilmunya.",
+    "aboutBody": "Sosiografis membaca gejala sehari-hari dengan kacamata sosiologi, lalu mencetaknya kembali sebagai grafis yang jernih, membumi, dan bersumber. Ringan di permukaan, dalam di substansi.",
+    "aboutCta": "Tentang Sosiografis",
+    "dataSubtitle": "Satu data · satu grafik · satu makna",
+    "dataCta": "Baca maknanya",
+    "quoteCta": "Buka kutipan ini",
+    "lettersCtaPrimary": "Kirim pertanyaanmu",
+    "lettersCtaSecondary": "Baca jawaban redaksi",
+    "archiveCta": "Lihat semua edisi",
+    "archiveCount": 8
+  },
+  "about": {
+    "label": "Tentang",
+    "subtitle": "Sosiologi + Grafis",
+    "title": "Masyarakat adalah teks. Kami membacanya.",
+    "lead": "Sosiografis adalah jurnal visual masyarakat: media yang membaca gejala sehari-hari dengan kacamata sosiologi, lalu mencetaknya kembali sebagai grafis yang jernih, membumi, dan bersumber.",
+    "body": "Seluruh identitas kami berdiri di atas satu metafora: setiap unggahan adalah **edisi**, setiap kategori konten adalah **rubrik**, setiap pertanyaan pembaca adalah **surat pembaca**. Ringan di permukaan, dalam di substansi.",
+    "image": "img/angkringan.webp",
+    "imageAlt": "Ilustrasi halftone: orang-orang dari berbagai latar duduk bercengkerama di angkringan, diterangi satu lentera merah.",
+    "imageCaption": "Angkringan: ruang publik lintas kelas. Cahaya merah sebagai titik fokus.",
+    "quote": "Imajinasi sosiologis untuk semua orang.",
+    "quoteAttribution": "Menghubungkan keresahan pribadi dengan isu publik — C. Wright Mills, 1959",
+    "visionLabel": "Visi",
+    "vision": "Menjadi rujukan utama literasi sosiologi berbahasa Indonesia di media sosial.",
+    "missionLabel": "Misi",
+    "missions": [
+      "Menerjemahkan konsep sosiologi ke bahasa sehari-hari tanpa mengurangi maknanya.",
+      "Membaca gejala viral dengan teori, bukan dengan penghakiman.",
+      "Membiasakan budaya bersumber: setiap klaim punya rujukan."
+    ],
+    "valuesTitle": "Empat nilai",
+    "valuesSubtitle": "Yang kami jaga di setiap edisi",
+    "values": [
+      {
+        "title": "Jernih",
+        "body": "Satu unggahan, satu ide. Jargon selalu diterjemahkan."
+      },
+      {
+        "title": "Membumi",
+        "body": "Berangkat dari angkringan, antrean, dan grup WA keluarga."
+      },
+      {
+        "title": "Berimbang",
+        "body": "Menyajikan lebih dari satu sudut pandang; tidak menghakimi."
+      },
+      {
+        "title": "Bersumber",
+        "body": "Nama, tahun, judul. Kredibilitas adalah gaya kami."
+      }
+    ],
+    "writingLabel": "Cara kami menulis",
+    "writingTitle": "Edukatif & jernih.",
+    "writingIntro": "Kami menulis seperti editor yang menjelaskan kepada teman cerdas yang belum pernah belajar sosiologi — bukan kepada mahasiswa semester akhir, dan bukan kepada anak kecil. Teman yang sabar menjelaskan, bukan dosen yang menggurui.",
+    "writingSteps": [
+      {
+        "title": "Mulai dari yang sehari-hari",
+        "body": "Hook selalu fenomena yang pernah dialami pembaca: antre, nongkrong, grup WA keluarga."
+      },
+      {
+        "title": "Satu unggahan, satu ide",
+        "body": "Jika butuh dua konsep, jadikan dua edisi."
+      },
+      {
+        "title": "Jargon selalu diterjemahkan",
+        "body": "“Habitus — sebut saja kebiasaan yang terasa alami padahal bentukan lingkungan.”"
+      },
+      {
+        "title": "Analogi konkret",
+        "body": "“Norma itu seperti aturan tak tertulis di kos-kosanmu.”"
+      },
+      {
+        "title": "Selalu bersumber",
+        "body": "Nama tokoh + tahun + judul. Data menyebut lembaga dan tahun rilis."
+      },
+      {
+        "title": "Mengajak, bukan menghakimi",
+        "body": "Tutup dengan pertanyaan atau ajakan mengamati — bukan vonis."
+      }
+    ],
+    "examples": [
+      {
+        "good": "“Pernah sadar, kita otomatis antre walau tak ada papan ‘silakan antre’? Itu norma bekerja — aturan yang kita patuhi tanpa pernah menandatanganinya.”",
+        "goodNote": "Fenomena → konsep → terjemahan. Hangat dan presisi.",
+        "bad": "“Habitus adalah sistem disposisi terstruktur yang menstrukturkan praktik dan representasi…”",
+        "badNote": "Jargon tanpa terjemahan = tembok, bukan jembatan."
+      },
+      {
+        "good": "“BPS mencatat 57,93% penduduk bekerja ada di kegiatan informal per Agustus 2026. Apa artinya buat masa depanmu?”",
+        "goodNote": "Bersumber, lalu mengajak berpikir.",
+        "bad": "“Semua orang tahu masyarakat kita makin individualis. Yang nggak sadar, nggak kritis.”",
+        "badNote": "Klaim tanpa sumber + merendahkan pembaca."
+      }
+    ],
+    "scheduleLabel": "Jadwal terbit pekanan",
+    "scheduleSubtitle": "Tujuh hari · enam rubrik",
+    "scheduleColumns": [
+      "Hari",
+      "Rubrik",
+      "Instagram",
+      "TikTok",
+      "X"
+    ],
+    "schedule": [
+      {
+        "day": "Senin",
+        "rubric": "kamus-saku",
+        "instagram": "Carousel 7 slide",
+        "tiktok": "—",
+        "x": "Thread 6 tweet"
+      },
+      {
+        "day": "Selasa",
+        "rubric": "bedah-gejala",
+        "instagram": "Reels (repurpose)",
+        "tiktok": "Video 60 dtk",
+        "x": "Kutipan pembuka"
+      },
+      {
+        "day": "Rabu",
+        "rubric": "data-bicara",
+        "instagram": "Infografis",
+        "tiktok": "—",
+        "x": "Gambar + utas pendek"
+      },
+      {
+        "day": "Kamis",
+        "rubric": "surat-pembaca",
+        "instagram": "Story Q&A",
+        "tiktok": "—",
+        "x": "Reply thread"
+      },
+      {
+        "day": "Jumat",
+        "rubric": "bedah-gejala",
+        "instagram": "Reels (repurpose)",
+        "tiktok": "Video 60 dtk",
+        "x": "Thread 5 tweet"
+      },
+      {
+        "day": "Sabtu",
+        "rubric": "jejak-pemikir",
+        "instagram": "Carousel 5 slide",
+        "tiktok": "—",
+        "x": "Thread 5 tweet"
+      },
+      {
+        "day": "Minggu",
+        "rubric": "kutipan-redaksi",
+        "instagram": "Quote card",
+        "tiktok": "—",
+        "x": "Quote card"
+      }
+    ],
+    "scheduleNote": "Sistem edisi: “Edisi” menghitung pekan berjalan sejak unggahan pertama; “No.” menghitung unggahan per rubrik. Contoh: Edisi 003 · Kamus Saku · No. 03.",
+    "channelsLabel": "Di mana membaca",
+    "channelsSubtitle": "@sosiografis",
+    "channels": [
+      {
+        "platform": "Instagram",
+        "role": "Etalase",
+        "body": "Carousel 4:5 berisi 5–7 slide, Reels, dan Story tanya-jawab. Setiap rubrik punya sorotannya sendiri."
+      },
+      {
+        "platform": "TikTok",
+        "role": "Pintu masuk",
+        "body": "Sosiologi 60 detik: satu pertanyaan fenomena di tiga detik pertama, satu konsep sampai habis."
+      },
+      {
+        "platform": "X",
+        "role": "Ruang diskusi",
+        "body": "Utas pendek: satu tweet, satu langkah argumen; sumber di akhir. Balasanmu bisa jadi Surat Pembaca."
+      }
+    ],
+    "ctaPrimary": "Mulai dari arsip edisi",
+    "ctaSecondary": "Kirim surat pembaca"
+  },
+  "lettersPage": {
+    "label": "Surat Pembaca",
+    "subtitle": "Pertanyaanmu, edisi berikutnya",
+    "title": "Tanya apa saja tentang masyarakat.",
+    "intro": "Komunitas adalah ruang redaksi kami. Kirim pertanyaanmu; yang terpilih dijawab redaksi — dengan sumber — dan terbit di rubrik Surat Pembaca setiap Kamis.",
+    "image": "img/kotakpos.webp",
+    "imageAlt": "Ilustrasi halftone: seorang perempuan memasukkan surat ke kotak pos merah di sudut jalan.",
+    "imageCaption": "Kotak pos: satu-satunya yang merah di sudut jalan.",
+    "formLabel": "Kirim surat",
+    "formTitle": "Apa yang bikin kamu bertanya “kenapa masyarakat begini”?",
+    "nameLabel": "Nama",
+    "cityLabel": "Kota atau kesibukan (opsional)",
+    "questionLabel": "Pertanyaan",
+    "questionHint": "Mulai dari yang sehari-hari: antre, nongkrong, grup WA keluarga.",
+    "submitLabel": "Kirim surat",
+    "formNote": "Nama dan pertanyaanmu tampil di halaman ini bila surat dijawab. Kami tidak meminta email.",
+    "answeredTitle": "Sudah dijawab redaksi",
+    "email": "",
+    "formEndpoint": "",
+    "repo": "syaifuddinsholehts/sosiografis.github.io",
+    "githubLabel": "surat-pembaca"
+  },
+  "footer": {
+    "note": "Ringan di permukaan, dalam di substansi."
+  }
+}
