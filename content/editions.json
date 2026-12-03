@@ -1,34 +1,6 @@
 {
   "editions": [
     {
-      "slug": "uji-dashboard-akan-dihapus",
-      "type": "slides",
-      "rubric": "kamus-saku",
-      "edition": "003",
-      "number": "04",
-      "date": "2026-12-03",
-      "title": "Uji dashboard (akan dihapus)",
-      "kicker": "",
-      "summary": "Edisi uji yang dibuat otomatis untuk memeriksa simpan dan hapus.",
-      "status": "draft",
-      "featured": false,
-      "cover": {
-        "image": "",
-        "alt": "",
-        "caption": ""
-      },
-      "slides": [
-        {
-          "heading": "Slide uji",
-          "body": "Isi uji."
-        }
-      ],
-      "quote": null,
-      "chart": null,
-      "references": [],
-      "tags": []
-    },
-    {
       "slug": "8172-persen-sudah-daring-siapa-yang-belum",
       "type": "data",
       "rubric": "data-bicara",
