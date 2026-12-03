@@ -1,0 +1,893 @@
+{
+  "editions": [
+    {
+      "slug": "8172-persen-sudah-daring-siapa-yang-belum",
+      "type": "data",
+      "rubric": "data-bicara",
+      "edition": "003",
+      "number": "03",
+      "date": "2026-12-02",
+      "title": "81,72% Sudah Daring. Siapa yang Belum?",
+      "kicker": "",
+      "summary": "Survei APJII 2026 mencatat 235 juta pengguna internet. Sosiologi mengajak melihat sisanya — dan melihat lebih dari sekadar sinyal.",
+      "status": "published",
+      "featured": false,
+      "cover": {
+        "image": "",
+        "alt": "",
+        "caption": ""
+      },
+      "slides": [
+        {
+          "heading": "Angkanya",
+          "body": "Survei APJII 2026 mencatat 235,26 juta pengguna internet di Indonesia — 81,72% penduduk. Tahun sebelumnya 80,66%. Naik, tetapi lajunya melambat."
+        },
+        {
+          "heading": "Cara membacanya",
+          "body": "Balik angkanya: sekitar 18 dari 100 orang belum terhubung. Dan “terhubung” dalam survei tidak otomatis berarti sinyal stabil, kuota cukup, atau gawai milik sendiri."
+        },
+        {
+          "heading": "Maknanya",
+          "body": "Jan van Dijk (2005) menyebut kesenjangan digital berlapis: akses ke perangkat, lalu keterampilan memakainya, lalu manfaat yang didapat. Dua orang sama-sama daring bisa memetik hasil yang sangat berbeda."
+        },
+        {
+          "heading": "Tanya balik",
+          "body": "Ketika pendaftaran sekolah, bantuan sosial, dan lowongan kerja pindah ke aplikasi, siapa yang tertinggal? Adakah orang di sekitarmu yang selalu minta tolong “diisikan”?"
+        }
+      ],
+      "quote": null,
+      "chart": {
+        "type": "bar",
+        "title": "Penetrasi internet Indonesia, % penduduk",
+        "unit": "%",
+        "series": [
+          {
+            "label": "2023",
+            "value": 78.2,
+            "display": "78,2%"
+          },
+          {
+            "label": "2024",
+            "value": 79.5,
+            "display": "79,5%"
+          },
+          {
+            "label": "2025",
+            "value": 80.66,
+            "display": "80,66%"
+          },
+          {
+            "label": "2026",
+            "value": 81.72,
+            "display": "81,72%"
+          }
+        ],
+        "source": "Sumber: APJII, Survei Penetrasi Internet Indonesia 2023–2026. Angka 2023 dan 2024 mengikuti pembulatan dalam pemberitaan."
+      },
+      "references": [
+        {
+          "text": "Asosiasi Penyelenggara Jasa Internet Indonesia (APJII) (2026). Survei Profil Internet Indonesia 2026, sebagaimana diberitakan ANTARA. APJII.",
+          "url": "https://www.antaranews.com/berita/5576225/survei-apjii-penetrasi-internet-di-indonesia-2026-capai-817-persen"
+        },
+        {
+          "text": "detikInet (2026). Pengguna Internet Indonesia Tembus 235 Juta, Penetrasi 81,72%. inet.detik.com, 22 Mei 2026.",
+          "url": "https://inet.detik.com/cyberlife/d-8499661/pengguna-internet-indonesia-tembus-235-juta-penetrasi-81-72"
+        },
+        {
+          "text": "van Dijk, Jan A. G. M. (2005). The Deepening Divide: Inequality in the Information Society. SAGE Publications.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "DataBicara",
+        "KesenjanganDigital",
+        "Sosiografis",
+        "LiterasiSosial"
+      ]
+    },
+    {
+      "slug": "pamer-di-media-sosial-kenapa-terasa-perlu",
+      "type": "slides",
+      "rubric": "bedah-gejala",
+      "edition": "003",
+      "number": "05",
+      "date": "2026-12-01",
+      "title": "Pamer di Media Sosial: Kenapa Terasa Perlu?",
+      "kicker": "",
+      "summary": "Jauh sebelum ada unggahan liburan, seorang pemikir sudah menjelaskan kenapa orang membeli untuk dilihat.",
+      "status": "published",
+      "featured": false,
+      "cover": {
+        "image": "",
+        "alt": "",
+        "caption": ""
+      },
+      "slides": [
+        {
+          "heading": "Gejalanya",
+          "body": "Foto tiket konser, kopi dengan logo menghadap kamera, kunci mobil yang “tak sengaja” ikut terpotret. Kita menyebutnya flexing — dan menontonnya sambil sebal sekaligus penasaran."
+        },
+        {
+          "heading": "Konsepnya",
+          "body": "Thorstein Veblen (1899) menyebutnya konsumsi mencolok: membeli bukan terutama untuk dipakai, melainkan untuk menunjukkan kedudukan kepada orang lain."
+        },
+        {
+          "heading": "Cara kerjanya",
+          "body": "Menurut Veblen, kekayaan baru menghasilkan kehormatan kalau terlihat. Karena itu yang dipamerkan sering kali justru yang boros dan tak perlu — itulah buktinya “mampu”."
+        },
+        {
+          "heading": "Bedanya sekarang",
+          "body": "Dulu penontonnya tetangga. Kini penontonnya ratusan pengikut, dan pembandingnya orang-orang yang tak pernah kita temui. Panggungnya membesar; dorongannya tetap sama."
+        },
+        {
+          "heading": "Coba amati",
+          "body": "Unggahan terakhirmu soal barang atau pengalaman — untuk siapa sebenarnya? Dan saat sebal melihat orang pamer, apa yang sedang kita bandingkan?"
+        }
+      ],
+      "quote": null,
+      "chart": null,
+      "references": [
+        {
+          "text": "Veblen, Thorstein (1899). The Theory of the Leisure Class: An Economic Study of Institutions. Macmillan.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "BedahGejala",
+        "Flexing",
+        "Veblen",
+        "Sosiografis"
+      ]
+    },
+    {
+      "slug": "habitus",
+      "type": "slides",
+      "rubric": "kamus-saku",
+      "edition": "003",
+      "number": "03",
+      "date": "2026-11-30",
+      "title": "Habitus",
+      "kicker": "istilah Pierre Bourdieu",
+      "summary": "Selera bukan sekadar selera — ia jejak lingkungan yang mengendap jadi kebiasaan.",
+      "status": "published",
+      "featured": true,
+      "cover": {
+        "image": "img/kerumunan.webp",
+        "alt": "Ilustrasi halftone: kerumunan orang dari berbagai latar sedang berjalan dan berkumpul di ruang kota.",
+        "caption": "Kerumunan: teks yang tak selesai ditulis."
+      },
+      "slides": [
+        {
+          "heading": "Mulai dari sini",
+          "body": "Ada yang refleks bilang “permisi” saat lewat di depan orang tua. Ada yang kikuk di restoran mahal walau sanggup membayar. Dari mana datangnya rasa “wajar” dan “canggung” itu?"
+        },
+        {
+          "heading": "Namanya",
+          "body": "Habitus — sebut saja kebiasaan yang terasa alami padahal bentukan lingkungan. Istilah ini dikembangkan sosiolog Prancis Pierre Bourdieu."
+        },
+        {
+          "heading": "Cara kerjanya",
+          "body": "Keluarga, sekolah, dan lingkungan menanamkan cara bicara, cara duduk, sampai selera makan. Lama-lama semuanya mengendap di tubuh dan bekerja tanpa dipikir — seperti logat."
+        },
+        {
+          "heading": "Analoginya",
+          "body": "Seperti pemain bola yang tahu harus berlari ke mana tanpa menghitung. Bourdieu menyebutnya “rasa permainan”: kita lihai di lapangan tempat kita dibesarkan, dan kikuk di lapangan lain."
+        },
+        {
+          "heading": "Kenapa penting",
+          "body": "Dalam Distinction (1979), Bourdieu menunjukkan bahwa selera — musik, makanan, cara berpakaian — mengikuti posisi sosial. Yang kita sebut “selera bagus” sering kali selera kelompok yang berkuasa."
+        },
+        {
+          "heading": "Coba amati",
+          "body": "Habitus bukan takdir; ia bisa bergeser lewat perantauan dan pergaulan baru. Kebiasaan apa yang kamu kira sifat pribadimu, padahal dimiliki hampir semua orang yang tumbuh di lingkungan sepertimu?"
+        }
+      ],
+      "quote": null,
+      "chart": null,
+      "references": [
+        {
+          "text": "Bourdieu, Pierre (1979). La Distinction: Critique sociale du jugement (Distinction). Les Éditions de Minuit.",
+          "url": ""
+        },
+        {
+          "text": "Bourdieu, Pierre (1980). Le Sens pratique (The Logic of Practice). Les Éditions de Minuit.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "KamusSaku",
+        "Habitus",
+        "Bourdieu",
+        "Sosiografis",
+        "MembacaMasyarakat"
+      ]
+    },
+    {
+      "slug": "kutipan-mills-hidup-dan-sejarah",
+      "type": "quote",
+      "rubric": "kutipan-redaksi",
+      "edition": "002",
+      "number": "02",
+      "date": "2026-11-29",
+      "title": "Kutipan: C. Wright Mills",
+      "kicker": "",
+      "summary": "Hidup seseorang maupun sejarah suatu masyarakat tak dapat dipahami tanpa memahami keduanya.",
+      "status": "published",
+      "featured": false,
+      "cover": {
+        "image": "",
+        "alt": "",
+        "caption": ""
+      },
+      "slides": [],
+      "quote": {
+        "text": "Hidup seseorang maupun sejarah suatu masyarakat tak dapat dipahami tanpa memahami keduanya.",
+        "author": "C. Wright Mills",
+        "source": "The Sociological Imagination, 1959",
+        "note": "Terjemahan redaksi",
+        "meaning": "Pilihan jurusan, usia menikah, kota tempatmu merantau — semuanya keputusan pribadi yang diambil di dalam kondisi zaman tertentu. Memahami satu tanpa yang lain selalu setengah cerita.",
+        "everyday": "Tanyakan kepada orang tuamu bagaimana mereka dulu mencari kerja. Bedanya dengan pengalamanmu bukan cuma soal watak — tapi soal zaman."
+      },
+      "chart": null,
+      "references": [
+        {
+          "text": "Mills, C. Wright (1959). The Sociological Imagination. Oxford University Press.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "KutipanRedaksi",
+        "Mills",
+        "Sosiografis"
+      ]
+    },
+    {
+      "slug": "selo-soemardjan-perubahan-sosial",
+      "type": "slides",
+      "rubric": "jejak-pemikir",
+      "edition": "002",
+      "number": "02",
+      "date": "2026-11-28",
+      "title": "Selo Soemardjan: Perubahan Sosial",
+      "kicker": "",
+      "summary": "Sosiolog yang membaca perubahan masyarakat dari Yogyakarta — dan ikut membangun sosiologi di Indonesia.",
+      "status": "published",
+      "featured": false,
+      "cover": {
+        "image": "",
+        "alt": "",
+        "caption": ""
+      },
+      "slides": [
+        {
+          "heading": "Tokohnya",
+          "body": "Selo Soemardjan (1915–2003), lahir di Yogyakarta, kerap disebut Bapak Sosiologi Indonesia. Ia meraih gelar doktor di Cornell University dan mengajar di Universitas Indonesia."
+        },
+        {
+          "heading": "Karyanya",
+          "body": "Social Changes in Jogjakarta (1962) meneliti bagaimana masyarakat Yogyakarta berubah sejak akhir masa kolonial, pendudukan Jepang, hingga awal kemerdekaan."
+        },
+        {
+          "heading": "Gagasannya",
+          "body": "Perubahan sosial, menurutnya, adalah perubahan pada lembaga-lembaga kemasyarakatan yang memengaruhi sistem sosial — termasuk nilai, sikap, dan pola perilaku kelompok-kelompok di dalamnya."
+        },
+        {
+          "heading": "Relevansinya hari ini",
+          "body": "Sebut saja: masyarakat berubah bukan ketika gawainya berganti, tetapi ketika aturan mainnya berganti. Belanja, kerja, dan kabar pindah ke aplikasi — mana yang sekadar ganti alat, mana yang mengubah aturan main?"
+        }
+      ],
+      "quote": null,
+      "chart": null,
+      "references": [
+        {
+          "text": "Soemardjan, Selo (1962). Social Changes in Jogjakarta. Cornell University Press.",
+          "url": ""
+        },
+        {
+          "text": "Soemardjan, Selo & Soemardi, Soelaeman (ed.) (1964). Setangkai Bunga Sosiologi. Yayasan Badan Penerbit Fakultas Ekonomi Universitas Indonesia.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "JejakPemikir",
+        "SeloSoemardjan",
+        "PerubahanSosial",
+        "Sosiografis"
+      ]
+    },
+    {
+      "slug": "kenapa-kita-ikut-tren-tanpa-diminta",
+      "type": "slides",
+      "rubric": "bedah-gejala",
+      "edition": "002",
+      "number": "04",
+      "date": "2026-11-27",
+      "title": "Kenapa Kita Ikut Tren Tanpa Diminta?",
+      "kicker": "",
+      "summary": "Dari minuman viral sampai potongan rambut: ikut tren adalah cara menjadi sama dan berbeda sekaligus.",
+      "status": "published",
+      "featured": false,
+      "cover": {
+        "image": "",
+        "alt": "",
+        "caption": ""
+      },
+      "slides": [
+        {
+          "heading": "Gejalanya",
+          "body": "Satu minuman viral, antreannya mengular. Sebulan kemudian sepi, dan semua pindah ke yang baru. Tak ada yang mewajibkan, tapi rasanya “harus coba”."
+        },
+        {
+          "heading": "Konsepnya",
+          "body": "Georg Simmel (1904) membaca mode sebagai tarik-menarik dua dorongan: ingin menyatu dengan kelompok, dan ingin tampil beda dari kelompok lain."
+        },
+        {
+          "heading": "Cara kerjanya",
+          "body": "Menurut Simmel, mode menyebar lewat peniruan. Begitu terlalu banyak yang memakainya, daya pembedanya hilang — lalu kelompok yang memulai beranjak ke hal baru. Karena itu tren selalu berumur pendek."
+        },
+        {
+          "heading": "Artinya",
+          "body": "Ikut tren bukan sekadar “latah”. Itu cara murah untuk berkata: aku bagian dari zaman ini. Dan tidak ikut pun sebuah pernyataan."
+        },
+        {
+          "heading": "Coba amati",
+          "body": "Tren terakhir yang kamu ikuti — kamu ingin menyatu dengan siapa? Dan tren yang sengaja kamu hindari — kamu ingin berbeda dari siapa?"
+        }
+      ],
+      "quote": null,
+      "chart": null,
+      "references": [
+        {
+          "text": "Simmel, Georg (1904). Fashion. International Quarterly, 10, 130–155.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "BedahGejala",
+        "Tren",
+        "Simmel",
+        "Sosiografis"
+      ]
+    },
+    {
+      "slug": "rasio-gini-kemiskinan-turun-jarak-melebar",
+      "type": "data",
+      "rubric": "data-bicara",
+      "edition": "002",
+      "number": "02",
+      "date": "2026-11-25",
+      "title": "Rasio Gini 0,368: Kemiskinan Turun, Jarak Melebar",
+      "kicker": "",
+      "summary": "Pada Maret 2026 jumlah penduduk miskin turun, tetapi ketimpangan pengeluaran naik tipis. Dua angka, dua cerita.",
+      "status": "published",
+      "featured": false,
+      "cover": {
+        "image": "",
+        "alt": "",
+        "caption": ""
+      },
+      "slides": [
+        {
+          "heading": "Angkanya",
+          "body": "Rasio Gini Indonesia pada Maret 2026 tercatat 0,368 — naik 0,005 poin dari 0,363 pada September 2025. Pada Maret 2025 angkanya 0,375."
+        },
+        {
+          "heading": "Cara membacanya",
+          "body": "Rasio Gini mengukur seberapa merata pengeluaran penduduk, dari 0 (semua orang sama persis) sampai 1 (semuanya dikuasai satu orang). Makin besar angkanya, makin timpang."
+        },
+        {
+          "heading": "Maknanya",
+          "body": "Pada periode yang sama, penduduk miskin turun menjadi 22,9 juta orang atau 8,07%. Yang di bawah bisa naik, sementara yang di atas naik lebih cepat. Miskin dan timpang adalah dua ukuran berbeda."
+        },
+        {
+          "heading": "Tanya balik",
+          "body": "Pada rilis September 2025, BPS mencatat ketimpangan di kota lebih tinggi daripada di desa. Di lingkunganmu, jarak itu terlihat dari apa: rumah, sekolah, atau cara orang bepergian?"
+        }
+      ],
+      "quote": null,
+      "chart": {
+        "type": "line",
+        "title": "Rasio Gini pengeluaran penduduk Indonesia",
+        "unit": "",
+        "series": [
+          {
+            "label": "Mar 2025",
+            "value": 0.375,
+            "display": "0,375"
+          },
+          {
+            "label": "Sep 2025",
+            "value": 0.363,
+            "display": "0,363"
+          },
+          {
+            "label": "Mar 2026",
+            "value": 0.368,
+            "display": "0,368"
+          }
+        ],
+        "source": "Sumber: BPS, Susenas Maret 2025 – Maret 2026. 0 = merata sempurna, 1 = timpang sempurna."
+      },
+      "references": [
+        {
+          "text": "Badan Pusat Statistik (2026). Tingkat ketimpangan pengeluaran penduduk Indonesia Maret 2026, sebagaimana diberitakan Investortrust. BPS.",
+          "url": "https://investortrust.id/macro/111860/bps-catat-gini-ratio-indonesia-maret-2026-sebesar-0-368-ketimpangan-naik-tipis"
+        },
+        {
+          "text": "Tempo (2026). BPS: Gini Ratio Turun, Ketimpangan di Kota Lebih Tinggi. tempo.co, 5 Februari 2026.",
+          "url": "https://www.tempo.co/ekonomi/bps-gini-ratio-turun-ketimpangan-di-kota-lebih-tinggi-2112844"
+        },
+        {
+          "text": "Investortrust (2026). Penduduk Miskin per Maret 2026 Tinggal 22,9 Juta atau 8,07%, Tapi Kesenjangan Sosial Sedikit Melebar. investortrust.id.",
+          "url": "https://investortrust.id/macro/111941/penduduk-miskin-per-maret-2026-tinggal-22-9-juta-atau-8-07-tapi-kesenjangan-sosial-sedikit-melebar"
+        }
+      ],
+      "tags": [
+        "DataBicara",
+        "RasioGini",
+        "Ketimpangan",
+        "Sosiografis"
+      ]
+    },
+    {
+      "slug": "grup-wa-keluarga-satu-ruang-banyak-panggung",
+      "type": "slides",
+      "rubric": "bedah-gejala",
+      "edition": "002",
+      "number": "03",
+      "date": "2026-11-24",
+      "title": "Grup WA Keluarga: Satu Ruang, Banyak Panggung",
+      "kicker": "",
+      "summary": "Kenapa membalas pesan di grup keluarga terasa lebih rumit daripada di grup teman?",
+      "status": "published",
+      "featured": false,
+      "cover": {
+        "image": "img/keluarga.webp",
+        "alt": "Ilustrasi halftone: lima anggota keluarga duduk di ruang tamu, masing-masing menatap layar ponselnya sendiri.",
+        "caption": "Ruang tamu: lima orang, lima layar, satu grup."
+      },
+      "slides": [
+        {
+          "heading": "Gejalanya",
+          "body": "Pakde meneruskan pesan berantai. Sepupumu membalas dengan stiker. Kamu mengetik, menghapus, lalu memilih diam. Di grup keluarga, satu kalimat dibaca tiga generasi sekaligus."
+        },
+        {
+          "heading": "Konsepnya",
+          "body": "Erving Goffman (1959) melihat hidup sosial seperti pertunjukan: di panggung depan kita menjaga peran; di panggung belakang kita lebih longgar. Peran berganti mengikuti penontonnya."
+        },
+        {
+          "heading": "Masalahnya",
+          "body": "Di grup keluarga, semua penonton hadir bersamaan: orang tua, keponakan, ipar. Marwick dan boyd (2011) menyebut situasi ini context collapse — sebut saja runtuhnya sekat antarpenonton."
+        },
+        {
+          "heading": "Akibatnya",
+          "body": "Kita memilih versi diri yang paling aman untuk semua: ucapan selamat, stiker, “aamiin”. Diam di grup tidak selalu tanda tak peduli — bisa jadi cara menjaga peran."
+        },
+        {
+          "heading": "Coba amati",
+          "body": "Di grup mana kamu paling sering mengetik lalu menghapus? Siapa “penonton” yang sedang kamu bayangkan saat itu?"
+        }
+      ],
+      "quote": null,
+      "chart": null,
+      "references": [
+        {
+          "text": "Goffman, Erving (1959). The Presentation of Self in Everyday Life. Anchor Books.",
+          "url": ""
+        },
+        {
+          "text": "Marwick, Alice E. & boyd, danah (2011). I Tweet Honestly, I Tweet Passionately: Twitter Users, Context Collapse, and the Imagined Audience. New Media & Society, 13(1), 114–133.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "BedahGejala",
+        "GrupWAKeluarga",
+        "Goffman",
+        "Sosiografis"
+      ]
+    },
+    {
+      "slug": "norma",
+      "type": "slides",
+      "rubric": "kamus-saku",
+      "edition": "002",
+      "number": "02",
+      "date": "2026-11-23",
+      "title": "Norma",
+      "kicker": "",
+      "summary": "Aturan yang tak pernah kamu tanda tangani, tapi kamu patuhi setiap hari.",
+      "status": "published",
+      "featured": false,
+      "cover": {
+        "image": "",
+        "alt": "",
+        "caption": ""
+      },
+      "slides": [
+        {
+          "heading": "Mulai dari sini",
+          "body": "Melepas sandal sebelum masuk rumah orang. Mengecilkan suara di ruang tunggu. Tak ada papan pengumuman, tapi hampir semua orang melakukannya."
+        },
+        {
+          "heading": "Namanya",
+          "body": "Norma — sebut saja aturan main tak tertulis tentang apa yang pantas dan tak pantas dalam suatu kelompok."
+        },
+        {
+          "heading": "Analoginya",
+          "body": "Norma itu seperti aturan tak tertulis di kos-kosanmu: jangan pakai gayung orang, jangan putar musik lewat jam sebelas. Tak tertulis di kontrak, tapi semua penghuni tahu."
+        },
+        {
+          "heading": "Tingkatannya",
+          "body": "William Graham Sumner (1906) membedakan folkways — kebiasaan sopan santun yang pelanggarnya dianggap aneh — dari mores, aturan moral yang pelanggarnya dianggap salah."
+        },
+        {
+          "heading": "Penjaganya",
+          "body": "Norma dijaga oleh sanksi: dari tatapan sinis dan gunjingan sampai dikucilkan. Sebaliknya, patuh diganjar pujian dan rasa diterima."
+        },
+        {
+          "heading": "Coba amati",
+          "body": "Norma berbeda tiap tempat dan bisa berubah. Aturan tak tertulis apa yang berlaku di rumahmu, tapi tidak di rumah temanmu?"
+        }
+      ],
+      "quote": null,
+      "chart": null,
+      "references": [
+        {
+          "text": "Sumner, William Graham (1906). Folkways: A Study of the Sociological Importance of Usages, Manners, Customs, Mores, and Morals. Ginn and Company.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "KamusSaku",
+        "Norma",
+        "Sosiografis",
+        "SosiologiUntukSemua"
+      ]
+    },
+    {
+      "slug": "kutipan-durkheim-fakta-sosial-sebagai-benda",
+      "type": "quote",
+      "rubric": "kutipan-redaksi",
+      "edition": "001",
+      "number": "01",
+      "date": "2026-11-22",
+      "title": "Kutipan: Émile Durkheim",
+      "kicker": "",
+      "summary": "Aturan pertama dan paling mendasar: perlakukan fakta sosial sebagai benda.",
+      "status": "published",
+      "featured": false,
+      "cover": {
+        "image": "",
+        "alt": "",
+        "caption": ""
+      },
+      "slides": [],
+      "quote": {
+        "text": "Aturan pertama dan paling mendasar: perlakukan fakta sosial sebagai benda.",
+        "author": "Émile Durkheim",
+        "source": "The Rules of Sociological Method, 1895",
+        "note": "Terjemahan redaksi",
+        "meaning": "“Benda” di sini bukan berarti masyarakat itu mati. Maksud Durkheim: amati gejala sosial dari luar, dengan data, seperti ilmuwan mengamati batu — bukan dari perasaan kita tentangnya.",
+        "everyday": "Sebelum bilang “anak sekarang malas”, perlakukan dulu sebagai benda: malas diukur dari apa, dibanding kapan, menurut data siapa?"
+      },
+      "chart": null,
+      "references": [
+        {
+          "text": "Durkheim, Émile (1895). Les Règles de la méthode sociologique (The Rules of Sociological Method). Félix Alcan.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "KutipanRedaksi",
+        "Durkheim",
+        "Sosiografis"
+      ]
+    },
+    {
+      "slug": "durkheim-fakta-sosial",
+      "type": "slides",
+      "rubric": "jejak-pemikir",
+      "edition": "001",
+      "number": "01",
+      "date": "2026-11-21",
+      "title": "Durkheim: Fakta Sosial",
+      "kicker": "",
+      "summary": "Satu tokoh, satu gagasan: ada kekuatan di luar diri kita yang ikut mengatur cara kita bertindak.",
+      "status": "published",
+      "featured": false,
+      "cover": {
+        "image": "",
+        "alt": "",
+        "caption": ""
+      },
+      "slides": [
+        {
+          "heading": "Tokohnya",
+          "body": "Émile Durkheim (1858–1917), sosiolog Prancis. Ia memperjuangkan sosiologi sebagai ilmu yang berdiri sendiri, dengan objek kajian dan metodenya sendiri."
+        },
+        {
+          "heading": "Gagasannya",
+          "body": "Fakta sosial — sebut saja cara bertindak, berpikir, dan merasa yang sudah ada sebelum kita lahir, berada di luar diri kita, dan punya daya memaksa."
+        },
+        {
+          "heading": "Contohnya",
+          "body": "Bahasa, mata uang, jam kerja, aturan berpakaian ke kondangan. Kamu tak menciptakannya, tapi coba langgar — kamu akan langsung merasakan tekanannya."
+        },
+        {
+          "heading": "Relevansinya hari ini",
+          "body": "Standar “sukses” di usia 25, kewajiban membalas pesan dengan cepat, jam kerja yang merembes ke malam: semuanya fakta sosial. Mana yang paling terasa memaksa di hidupmu sekarang?"
+        }
+      ],
+      "quote": null,
+      "chart": null,
+      "references": [
+        {
+          "text": "Durkheim, Émile (1895). Les Règles de la méthode sociologique (The Rules of Sociological Method). Félix Alcan.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "JejakPemikir",
+        "Durkheim",
+        "FaktaSosial",
+        "Sosiografis"
+      ]
+    },
+    {
+      "slug": "angkringan-ruang-publik",
+      "type": "slides",
+      "rubric": "bedah-gejala",
+      "edition": "001",
+      "number": "02",
+      "date": "2026-11-20",
+      "title": "Angkringan: Ruang Publik",
+      "kicker": "",
+      "summary": "Di bangku kayu itu, mahasiswa, pegawai, dan tukang becak duduk sama rendah. Sosiologi punya nama untuk tempat seperti ini.",
+      "status": "published",
+      "featured": false,
+      "cover": {
+        "image": "img/angkringan.webp",
+        "alt": "Ilustrasi halftone: orang-orang dari berbagai latar duduk bercengkerama di angkringan, diterangi satu lentera merah.",
+        "caption": "Angkringan: ruang publik lintas kelas."
+      },
+      "slides": [
+        {
+          "heading": "Gejalanya",
+          "body": "Sebungkus nasi kucing, teh panas, dan obrolan yang melompat dari harga beras ke hasil bola. Di angkringan, orang yang tak saling kenal bisa duduk berdempetan tanpa canggung."
+        },
+        {
+          "heading": "Konsepnya",
+          "body": "Ray Oldenburg (1989) menyebutnya tempat ketiga — bukan rumah (pertama), bukan tempat kerja (kedua), melainkan ruang santai tempat orang datang untuk sekadar hadir dan bercakap."
+        },
+        {
+          "heading": "Cirinya",
+          "body": "Menurut Oldenburg, tempat ketiga itu netral, murah, mudah didatangi, dan meratakan status: jabatanmu ditinggal di luar. Yang dihargai obrolannya, bukan dompetnya."
+        },
+        {
+          "heading": "Kenapa penting",
+          "body": "Jürgen Habermas (1962) menunjukkan bagaimana kedai kopi Eropa abad ke-18 menjadi tempat warga membicarakan urusan bersama. Ruang ngobrol yang setara adalah bahan baku opini publik."
+        },
+        {
+          "heading": "Coba amati",
+          "body": "Di kotamu, masih adakah tempat murah untuk duduk lama tanpa diusir? Siapa yang datang — dan siapa yang tidak pernah terlihat di sana?"
+        }
+      ],
+      "quote": null,
+      "chart": null,
+      "references": [
+        {
+          "text": "Oldenburg, Ray (1989). The Great Good Place. Paragon House.",
+          "url": ""
+        },
+        {
+          "text": "Habermas, Jürgen (1962). Strukturwandel der Öffentlichkeit (The Structural Transformation of the Public Sphere). Luchterhand.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "BedahGejala",
+        "Angkringan",
+        "RuangPublik",
+        "Sosiografis"
+      ]
+    },
+    {
+      "slug": "hampir-enam-dari-sepuluh-pekerja-kita-informal",
+      "type": "data",
+      "rubric": "data-bicara",
+      "edition": "001",
+      "number": "01",
+      "date": "2026-11-18",
+      "title": "Hampir Enam dari Sepuluh Pekerja Kita Informal",
+      "kicker": "",
+      "summary": "BPS mencatat 57,93% penduduk bekerja berada di kegiatan informal per Agustus 2026. Apa artinya buat masa depanmu?",
+      "status": "published",
+      "featured": false,
+      "cover": {
+        "image": "",
+        "alt": "",
+        "caption": ""
+      },
+      "slides": [
+        {
+          "heading": "Angkanya",
+          "body": "Per Agustus 2026, 85,73 juta orang bekerja di kegiatan informal — 57,93% dari seluruh penduduk bekerja. Setahun sebelumnya 84,70 juta orang, atau 57,80%."
+        },
+        {
+          "heading": "Cara membacanya",
+          "body": "Dalam hitungan BPS, pekerja informal mencakup yang berusaha sendiri, dibantu buruh tidak tetap, pekerja bebas, dan pekerja keluarga tak dibayar. Pedagang kaki lima dan buruh tani umumnya masuk di sini."
+        },
+        {
+          "heading": "Maknanya",
+          "body": "Informal bukan berarti malas atau gagal. Artinya: bekerja tanpa kontrak, tanpa upah tetap, sering tanpa jaminan sosial. Risiko sakit dan hari tua ditanggung sendiri — atau ditanggung keluarga."
+        },
+        {
+          "heading": "Tanya balik",
+          "body": "Pada rilis yang sama, tingkat pengangguran terbuka turun ke 4,75%. Jadi pertanyaannya bukan hanya “ada kerja atau tidak”, tapi “kerja yang seperti apa?” Di sekitarmu, siapa yang bekerja tanpa jaring pengaman?"
+        }
+      ],
+      "quote": null,
+      "chart": {
+        "type": "bar",
+        "title": "Pekerja informal, % dari penduduk bekerja",
+        "unit": "%",
+        "series": [
+          {
+            "label": "Feb 2025",
+            "value": 59.4,
+            "display": "59,4%"
+          },
+          {
+            "label": "Agu 2025",
+            "value": 57.8,
+            "display": "57,8%"
+          },
+          {
+            "label": "Feb 2026",
+            "value": 59.42,
+            "display": "59,42%"
+          },
+          {
+            "label": "Agu 2026",
+            "value": 57.93,
+            "display": "57,93%"
+          }
+        ],
+        "source": "Sumber: BPS, Sakernas Februari 2025 – Agustus 2026. Angka Februari dihitung redaksi dari jumlah pekerja formal dan informal dalam rilis BPS."
+      },
+      "references": [
+        {
+          "text": "Badan Pusat Statistik (2026). Keadaan Ketenagakerjaan Indonesia Agustus 2026 (rilis 5 November 2026), sebagaimana diberitakan CNA Indonesia. BPS.",
+          "url": "https://www.cna.id/indonesia/pengangguran-indonesia-2026-bps-pekerja-informal-52711"
+        },
+        {
+          "text": "Badan Pusat Statistik (2026). Ekonomi Indonesia Resilien dan Tumbuh Solid pada Triwulan I-2026 — memuat jumlah pekerja formal dan informal Februari 2025 dan Februari 2026. Siaran pers BPS, 6 Mei 2026.",
+          "url": "https://www.bps.go.id/id/news/2026/05/06/910/ekonomi-indonesia-resilien-dan-tumbuh-solid--pada-triwulan-1-2026.html"
+        }
+      ],
+      "tags": [
+        "DataBicara",
+        "PekerjaInformal",
+        "Sosiografis",
+        "LiterasiSosial"
+      ]
+    },
+    {
+      "slug": "kenapa-kita-ikut-antre-tanpa-disuruh",
+      "type": "slides",
+      "rubric": "bedah-gejala",
+      "edition": "001",
+      "number": "01",
+      "date": "2026-11-17",
+      "title": "Kenapa Kita Ikut Antre Tanpa Disuruh?",
+      "kicker": "",
+      "summary": "Norma bekerja diam-diam. Sosiologi membocorkannya.",
+      "status": "published",
+      "featured": false,
+      "cover": {
+        "image": "img/antre.webp",
+        "alt": "Ilustrasi halftone: orang-orang berdiri berjajar rapi dalam antrean di sebuah peron.",
+        "caption": "Antre: kontrak sosial yang tak tertulis."
+      },
+      "slides": [
+        {
+          "heading": "Gejalanya",
+          "body": "Pernah sadar, kita otomatis antre walau tak ada papan “silakan antre”? Di peron, di kasir, di depan gerobak gorengan. Tak ada yang menyuruh, tak ada yang menandatangani apa pun."
+        },
+        {
+          "heading": "Konsepnya",
+          "body": "Itu norma bekerja — aturan yang kita patuhi tanpa pernah menandatanganinya. William Graham Sumner (1906) menyebut kebiasaan semacam ini folkways: tata cara yang terasa “memang begitu seharusnya”."
+        },
+        {
+          "heading": "Buktinya",
+          "body": "Pada 1980-an, Stanley Milgram dan rekan-rekannya meminta orang menyerobot antrean di New York. Hasilnya: penyerobot paling sering ditegur oleh orang yang berdiri tepat di belakangnya."
+        },
+        {
+          "heading": "Kenapa patuh",
+          "body": "Tak ada polisi antrean. Yang ada tatapan, dehem, dan rasa tak enak. Sosiolog menyebutnya sanksi sosial — hukuman kecil yang membuat aturan tak tertulis tetap berdiri."
+        },
+        {
+          "heading": "Coba amati",
+          "body": "Lain kali kamu antre, perhatikan: siapa yang menjaga barisan tetap rapi? Dan kapan terakhir kali kamu sendiri jadi “penjaganya”?"
+        }
+      ],
+      "quote": null,
+      "chart": null,
+      "references": [
+        {
+          "text": "Sumner, William Graham (1906). Folkways: A Study of the Sociological Importance of Usages, Manners, Customs, Mores, and Morals. Ginn and Company.",
+          "url": ""
+        },
+        {
+          "text": "Milgram, S., Liberty, H. J., Toledo, R., & Wackenhut, J. (1986). Response to Intrusion into Waiting Lines. Journal of Personality and Social Psychology, 51(4), 683–689.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "BedahGejala",
+        "Norma",
+        "Sosiografis",
+        "SosiologiUntukSemua"
+      ]
+    },
+    {
+      "slug": "imajinasi-sosiologis",
+      "type": "slides",
+      "rubric": "kamus-saku",
+      "edition": "001",
+      "number": "01",
+      "date": "2026-11-16",
+      "title": "Imajinasi Sosiologis",
+      "kicker": "",
+      "summary": "Cara melihat bahwa masalah pribadimu sering kali berakar pada persoalan bersama.",
+      "status": "published",
+      "featured": false,
+      "cover": {
+        "image": "img/jendela.webp",
+        "alt": "Ilustrasi halftone: seseorang memandang keluar jendela kamarnya, terlihat atap-atap rumah di sebuah kampung.",
+        "caption": "Jendela: dari meja sendiri, terlihat seluruh kampung."
+      },
+      "slides": [
+        {
+          "heading": "Mulai dari sini",
+          "body": "Kamu sudah melamar ke puluhan tempat dan belum juga diterima. Wajar kalau yang pertama muncul: “aku yang kurang.” Tapi bagaimana kalau ribuan orang seangkatanmu mengalami hal yang sama?"
+        },
+        {
+          "heading": "Namanya",
+          "body": "Imajinasi sosiologis — sebut saja kemampuan menghubungkan cerita hidupmu dengan cerita zamanmu. C. Wright Mills memperkenalkannya pada 1959."
+        },
+        {
+          "heading": "Keresahan vs isu",
+          "body": "Mills membedakan dua hal. Keresahan pribadi terjadi dalam lingkup hidup satu orang. Isu publik menyangkut cara masyarakat diatur. Satu orang menganggur: keresahan. Jutaan orang menganggur: isu."
+        },
+        {
+          "heading": "Analoginya",
+          "body": "Seperti menggeser peta dari tampilan jalan ke tampilan satelit. Rumahmu tetap di sana — tapi kini terlihat sungainya, jalan tolnya, dan kenapa gangmu selalu banjir."
+        },
+        {
+          "heading": "Yang bukan maksudnya",
+          "body": "Ini bukan alasan menyalahkan “sistem” atas segalanya. Pilihan pribadi tetap ada. Imajinasi sosiologis hanya menambahkan satu pertanyaan: pilihan itu tersedia untuk siapa saja?"
+        },
+        {
+          "heading": "Coba amati",
+          "body": "Ambil satu keresahanmu pekan ini. Berapa banyak orang di sekitarmu yang mengalaminya juga? Kalau banyak, mungkin itu bukan cuma soal kamu."
+        }
+      ],
+      "quote": null,
+      "chart": null,
+      "references": [
+        {
+          "text": "Mills, C. Wright (1959). The Sociological Imagination. Oxford University Press.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "KamusSaku",
+        "ImajinasiSosiologis",
+        "Sosiografis",
+        "MembacaMasyarakat"
+      ]
+    }
+  ]
+}

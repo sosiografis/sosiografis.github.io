@@ -1,0 +1,23 @@
+name: Periksa konten
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v5
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Bangun situs
+        run: node build.js

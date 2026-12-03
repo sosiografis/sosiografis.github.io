@@ -1,0 +1,41 @@
+{
+  "rubrics": [
+    {
+      "id": "kamus-saku",
+      "name": "Kamus Saku",
+      "monogram": "K",
+      "description": "Satu konsep sosiologi per edisi, dengan analogi sehari-hari."
+    },
+    {
+      "id": "bedah-gejala",
+      "name": "Bedah Gejala",
+      "monogram": "B",
+      "description": "Fenomena viral atau sehari-hari dibaca dengan satu teori."
+    },
+    {
+      "id": "data-bicara",
+      "name": "Data Bicara",
+      "monogram": "D",
+      "description": "Satu data sosial, satu grafik, satu makna."
+    },
+    {
+      "id": "jejak-pemikir",
+      "name": "Jejak Pemikir",
+      "monogram": "J",
+      "description": "Satu tokoh, satu gagasan, satu relevansi hari ini."
+    },
+    {
+      "id": "kutipan-redaksi",
+      "name": "Kutipan Redaksi",
+      "monogram": "“",
+      "description": "Kutipan tokoh, sumbernya, dan terjemahan redaksi."
+    },
+    {
+      "id": "surat-pembaca",
+      "name": "Surat Pembaca",
+      "monogram": "S",
+      "description": "Pertanyaan pembaca dijawab redaksi.",
+      "external": true
+    }
+  ]
+}
