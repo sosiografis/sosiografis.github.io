@@ -51,8 +51,15 @@ jobs:
         if: steps.pages.outputs.enabled == 'true'
         env:
           SITE_BASE: ${{ steps.cfg.outputs.base_path }}/
-          SITE_URL: ${{ steps.cfg.outputs.origin }}${{ steps.cfg.outputs.base_path }}
+          PAGES_URL: ${{ steps.cfg.outputs.origin }}${{ steps.cfg.outputs.base_path }}
         run: |
+          # Domain *.github.io selalu menyajikan HTTPS; pakai skema itu untuk
+          # URL kanonik, og:image, dan sitemap. Domain sendiri mengikuti
+          # pengaturan "Enforce HTTPS" di GitHub Pages.
+          case "$PAGES_URL" in
+            http://*.github.io|http://*.github.io/*) SITE_URL="https://${PAGES_URL#http://}" ;;
+            *) SITE_URL="$PAGES_URL" ;;
+          esac
           echo "Basis path : $SITE_BASE"
           echo "URL situs  : $SITE_URL"
           node build.js
