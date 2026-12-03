@@ -2,6 +2,7 @@
 
 import { createClient, GitHubError } from './api.js';
 import { processImage } from './image.js';
+import { BASE } from './base.js';
 import { normalizeEdition, sortEditions, cleanLetter, sortLetters } from '../../shared/model.js';
 
 export const DEFAULT_REPO = 'syaifuddinsholehts/sosiografis.github.io';
@@ -273,7 +274,7 @@ function mimeOf(name) {
  * URL gambar untuk ditampilkan di dashboard.
  * - Pustaka media sudah dimuat: berkas diambil dari repositori (blob), sehingga
  *   gambar yang baru diunggah langsung tampil tanpa menunggu deploy.
- * - Belum dimuat: pakai path publik (/img/nama). Bila gagal dimuat, pemanggil
+ * - Belum dimuat: pakai path publik (<basis>/img/nama). Bila gagal dimuat, pemanggil
  *   dapat mencoba lagi dengan { repo: true }.
  */
 export function mediaUrl(path, { repo = false } = {}) {
@@ -281,7 +282,7 @@ export function mediaUrl(path, { repo = false } = {}) {
   if (/^(https?:|data:|blob:)/.test(path)) return Promise.resolve(path);
   const name = path.replace(/^\/?(img\/)?/, '');
   const item = store.media.find((m) => m.name === name);
-  if (!item) return Promise.resolve(!repo && !store.mediaLoaded ? `/img/${name}` : '');
+  if (!item) return Promise.resolve(!repo && !store.mediaLoaded ? `${BASE}img/${name}` : '');
   const key = `img/${name}@${item.sha}`;
   if (!store.blobs.has(key)) {
     store.blobs.set(

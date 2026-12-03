@@ -5,6 +5,7 @@ import { renderField, renderFields, renderList } from '../form.js';
 import { createPreview } from '../preview.js';
 import { openMediaPicker } from '../media.js';
 import { store, saveEdition, deleteEdition, mediaUrl } from '../store.js';
+import { BASE, sitePath } from '../base.js';
 import {
   EDITION_TYPES,
   CHART_TYPES,
@@ -79,7 +80,7 @@ export function editionListView() {
         { class: 'adm-row__actions' },
         h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: `#/edisi/${ed.slug}` }, 'Edit'),
         ed.status === 'published'
-          ? h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: `/edisi/${ed.slug}/`, target: '_blank', rel: 'noopener' }, 'Lihat', icon('external', 14))
+          ? h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: sitePath(`edisi/${ed.slug}/`), target: '_blank', rel: 'noopener' }, 'Lihat', icon('external', 14))
           : null,
       );
       list.append(
@@ -200,7 +201,7 @@ export function editionEditorView({ slug, navigate }) {
   };
 
   function previewHtml() {
-    const pctx = { site, rubrics, base: '/' };
+    const pctx = { site, rubrics, base: BASE };
     const ed = normalizeEdition(draft);
     const parts = [];
     if (ed.type === 'data') {
@@ -412,7 +413,7 @@ export function editionEditorView({ slug, navigate }) {
 
   const topActions = [backLink('#/edisi', 'Semua edisi')];
   if (original && original.status === 'published') {
-    topActions.push(h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: `/edisi/${original.slug}/`, target: '_blank', rel: 'noopener' }, 'Lihat halaman', icon('external', 14)));
+    topActions.push(h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: sitePath(`edisi/${original.slug}/`), target: '_blank', rel: 'noopener' }, 'Lihat halaman', icon('external', 14)));
   }
   if (original) {
     topActions.push(h('button', { type: 'button', class: 'adm-btn adm-btn--ghost adm-btn--sm adm-btn--danger-text', onclick: remove }, icon('trash', 15), 'Hapus'));

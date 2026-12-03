@@ -2,13 +2,17 @@
 
 import { h } from './ui.js';
 import { mediaUrl } from './store.js';
+import { BASE } from './base.js';
+
+const IMG_PREFIX = `${BASE}img/`;
+const imgRe = new RegExp(`src="${BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}img/([^"]+)"`, 'g');
 
 const SHELL = `<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="../css/site.css">
 <style>
   html { scroll-behavior: auto; }
   body { margin: 0; padding: 1.25rem 1rem 2rem; background: var(--paper); overflow-x: hidden; }
@@ -25,7 +29,7 @@ const SHELL = `<!doctype html>
 <body>
 <div id="pv"></div>
 <script type="module">
-import { fitBands, watchBands } from '/shared/dom.js';
+import { fitBands, watchBands } from '../shared/dom.js';
 const root = document.getElementById('pv');
 watchBands(document);
 document.addEventListener('error', (event) => {
@@ -55,11 +59,11 @@ parent.postMessage({ type: 'pv:ready' }, '*');
 
 /** Ganti path gambar repo dengan URL blob agar pratinjau tidak bergantung pada situs publik. */
 async function localizeImages(html) {
-  const names = [...html.matchAll(/src="\/img\/([^"]+)"/g)].map((m) => m[1]);
+  const names = [...html.matchAll(imgRe)].map((m) => m[1]);
   if (!names.length) return html;
   const urls = await Promise.all([...new Set(names)].map((name) => mediaUrl(`img/${name}`).catch(() => '')));
   const map = new Map([...new Set(names)].map((name, i) => [name, urls[i]]));
-  return html.replace(/src="\/img\/([^"]+)"/g, (match, name) => {
+  return html.replace(imgRe, (match, name) => {
     const url = map.get(name);
     return url ? `src="${url}"` : match;
   });
@@ -86,9 +90,8 @@ export function createPreview(label = 'Pratinjau') {
     }
     if (event.data?.type === 'pv:img-error') {
       const src = String(event.data.src || '');
-      const match = src.match(/^\/img\/(.+)$/);
-      if (!match) return;
-      mediaUrl(`img/${match[1]}`, { repo: true })
+      if (!src.startsWith(IMG_PREFIX)) return;
+      mediaUrl(`img/${src.slice(IMG_PREFIX.length)}`, { repo: true })
         .then((url) => {
           if (url) frame.contentWindow.postMessage({ type: 'pv:img-fix', src, url }, '*');
         })

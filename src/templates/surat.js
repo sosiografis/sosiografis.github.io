@@ -8,7 +8,7 @@ export function renderSurat(ctx) {
   const p = ctx.site.lettersPage;
   const letters = publishedLetters(ctx.letters);
   const figureHtml = p.image
-    ? figure(p.image, { alt: p.imageAlt, caption: p.imageCaption, className: 'page-head__figure', eager: true })
+    ? figure(p.image, { alt: p.imageAlt, caption: p.imageCaption, className: 'page-head__figure', eager: true, base: ctx.base })
     : '';
   const items = letters.map((l) => letterArticle(l, ctx, { headingTag: 'h3' })).join('\n');
 

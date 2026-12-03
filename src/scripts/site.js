@@ -239,7 +239,10 @@ import { watchBands } from '../shared/dom.js';
       });
     };
 
-    const pathFor = (f) => (f === 'all' || f === 'saved' ? '/arsip/' : `/arsip/${f}/`);
+    // Akar situs diturunkan dari lokasi modul ini (<basis>/js/site.js), sehingga
+    // tetap benar untuk GitHub Pages proyek (<basis> = /nama-repo/).
+    const siteRoot = new URL('../', import.meta.url);
+    const pathFor = (f) => new URL(f === 'all' || f === 'saved' ? 'arsip/' : `arsip/${f}/`, siteRoot).pathname;
 
     chips.forEach((chip) => {
       chip.addEventListener('click', (e) => {

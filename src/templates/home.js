@@ -8,7 +8,7 @@ import { renderChart } from '../shared/chart.js';
 function hero(ed, ctx) {
   const r = getRubric(ctx.rubrics, ed.rubric);
   const media = ed.cover?.image
-    ? figure(ed.cover.image, { alt: ed.cover.alt || ed.title, caption: ed.cover.caption, className: 'hero__figure', eager: true })
+    ? figure(ed.cover.image, { alt: ed.cover.alt || ed.title, caption: ed.cover.caption, className: 'hero__figure', eager: true, base: ctx.base })
     : `<div class="hero__band">${band(ctx)}</div>`;
   const kicker = ed.kicker
     ? `<p class="hero__kicker"><span aria-hidden="true">↘</span> ${inline(ed.kicker)}</p>`

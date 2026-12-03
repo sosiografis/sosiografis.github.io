@@ -4,6 +4,7 @@ import { h, icon, toast, confirmDialog, clone, withBusy } from '../ui.js';
 import { renderFields } from '../form.js';
 import { createPreview } from '../preview.js';
 import { store, saveLetter, deleteLetter } from '../store.js';
+import { BASE, sitePath } from '../base.js';
 import { emptyLetter, validateLetter } from '../../../shared/model.js';
 import { slugify, todayISO, formatDateLong, padNumber } from '../../../shared/text.js';
 import { letterArticle } from '../../../shared/cards.js';
@@ -37,7 +38,7 @@ export function letterListView() {
           { class: 'adm-row__actions' },
           h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: `#/surat/${letter.id}` }, 'Edit'),
           letter.status === 'published'
-            ? h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: `/surat-pembaca/#surat-${letter.number}`, target: '_blank', rel: 'noopener' }, 'Lihat', icon('external', 14))
+            ? h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: sitePath(`surat-pembaca/#surat-${letter.number}`), target: '_blank', rel: 'noopener' }, 'Lihat', icon('external', 14))
             : null,
         ),
       ),
@@ -112,7 +113,7 @@ export function letterEditorView({ id, navigate }) {
 
   const refresh = debounceLocal(() => {
     updateIssues();
-    preview.update(letterArticle(check().letter, { site, rubrics, base: '/' }));
+    preview.update(letterArticle(check().letter, { site, rubrics, base: BASE }));
   }, 180);
 
   async function save() {
@@ -182,7 +183,7 @@ export function letterEditorView({ id, navigate }) {
 
   const topActions = [backLink('#/surat', 'Semua surat')];
   if (original && original.status === 'published') {
-    topActions.push(h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: `/surat-pembaca/#surat-${original.number}`, target: '_blank', rel: 'noopener' }, 'Lihat halaman', icon('external', 14)));
+    topActions.push(h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: sitePath(`surat-pembaca/#surat-${original.number}`), target: '_blank', rel: 'noopener' }, 'Lihat halaman', icon('external', 14)));
   }
   if (original) topActions.push(h('button', { type: 'button', class: 'adm-btn adm-btn--ghost adm-btn--sm adm-btn--danger-text', onclick: remove }, icon('trash', 15), 'Hapus'));
 
@@ -221,7 +222,7 @@ export function letterEditorView({ id, navigate }) {
   );
 
   updateIssues();
-  preview.update(letterArticle(check().letter, { site, rubrics, base: '/' }));
+  preview.update(letterArticle(check().letter, { site, rubrics, base: BASE }));
 
   return {
     title: isNew ? 'Surat baru' : `Surat No. ${original.number}`,

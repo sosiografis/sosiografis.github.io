@@ -4,10 +4,11 @@ import { h, icon, toast, clone, withBusy, debounce } from '../ui.js';
 import { renderFields } from '../form.js';
 import { openMediaPicker } from '../media.js';
 import { store, saveSite, mediaUrl } from '../store.js';
+import { sitePath } from '../base.js';
 import { SITE_SECTIONS } from '../site-schema.js';
 import { card, issuesBox, saveBar, errorText } from './common.js';
 
-const PAGE_OF = { identitas: '/', sosial: '/', beranda: '/', tentang: '/tentang/', surat: '/surat-pembaca/', footer: '/' };
+const PAGE_OF = { identitas: '', sosial: '', beranda: '', tentang: 'tentang/', surat: 'surat-pembaca/', footer: '' };
 
 function isUrl(value) {
   return /^https?:\/\/[^\s]+$/.test(String(value || '').trim());
@@ -119,7 +120,7 @@ export function siteView({ section, navigate }) {
   return {
     title: 'Situs',
     subtitle: 'Semua teks di luar edisi dan surat: masthead, beranda, halaman Tentang, dan halaman Surat Pembaca.',
-    actions: [h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: PAGE_OF[active.id] || '/', target: '_blank', rel: 'noopener' }, 'Lihat halaman', icon('external', 14))],
+    actions: [h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: sitePath(PAGE_OF[active.id] || ''), target: '_blank', rel: 'noopener' }, 'Lihat halaman', icon('external', 14))],
     el,
     canLeave: async () => {
       if (!dirty) return true;

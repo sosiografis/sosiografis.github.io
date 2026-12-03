@@ -101,8 +101,9 @@ export function layout({
   const { site } = ctx;
   const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.tagline}`;
   const desc = description || site.description;
-  const canonical = new URL(pagePath, site.url).toString();
-  const image = ogImage ? new URL(ogImage, site.url).toString() : new URL('img/kerumunan.webp', site.url).toString();
+  const siteUrl = `${site.url.replace(/\/+$/, '')}/`;
+  const canonical = new URL(pagePath.replace(/^\//, ''), siteUrl).toString();
+  const image = new URL((ogImage || 'img/kerumunan.webp').replace(/^\//, ''), siteUrl).toString();
   return `<!doctype html>
 <html lang="id">
 <head>

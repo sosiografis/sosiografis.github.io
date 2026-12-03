@@ -2,8 +2,8 @@
 
 Jurnal visual masyarakat: membaca gejala sehari-hari dengan kacamata sosiologi, lalu mencetaknya kembali sebagai grafis.
 
-- **Situs:** <https://sosiografis.github.io>
-- **Dashboard redaksi:** <https://sosiografis.github.io/admin/>
+- **Situs:** <https://syaifuddinsholehts.github.io/sosiografis.github.io/>
+- **Dashboard redaksi:** <https://syaifuddinsholehts.github.io/sosiografis.github.io/admin/>
 
 Situs ini statis dan dihosting gratis di GitHub Pages. Seluruh konten lives in `content/*.json`; dashboard redaksi menyimpan perubahan langsung ke repositori ini lewat GitHub API, lalu GitHub Actions membangun ulang situs dan menerbitkannya.
 
@@ -46,6 +46,12 @@ npm run serve   # hanya menjalankan server
 ```
 
 Dashboard lokal: <http://localhost:3000/admin/>. Karena memakai modul ES, situs harus dibuka lewat server HTTP, bukan berkas `file://`.
+
+Untuk menguji hasil build di bawah basis path lain (seperti GitHub Pages proyek), tentukan `SITE_BASE` dan `SITE_URL`:
+
+```bash
+SITE_BASE=/nama-repo/ SITE_URL=https://pengguna.github.io/nama-repo SITE_OUT=/tmp/uji/nama-repo npm run build
+```
 
 ## Struktur
 

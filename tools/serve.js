@@ -52,7 +52,14 @@ const server = http.createServer((req, res) => {
     return;
   }
   fs.stat(file, (err, stat) => {
-    if (!err && stat.isDirectory()) file = path.join(file, 'index.html');
+    if (!err && stat.isDirectory()) {
+      if (!pathname.endsWith('/')) {
+        res.writeHead(301, { Location: `${pathname}/${new URL(req.url, 'http://localhost').search}` });
+        res.end();
+        return;
+      }
+      file = path.join(file, 'index.html');
+    }
     fs.readFile(file, (readErr, data) => {
       if (!readErr) {
         const type = TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';

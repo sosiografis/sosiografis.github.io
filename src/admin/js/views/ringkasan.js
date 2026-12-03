@@ -2,6 +2,7 @@
 
 import { h, icon, formatDateTime } from '../ui.js';
 import { store, loadMedia, repoUrl, actionsUrl, pagesSettingsUrl } from '../store.js';
+import { BASE, sitePath } from '../base.js';
 import { getRubric, slideCount, readingTime } from '../../../shared/model.js';
 import { formatDateShort } from '../../../shared/text.js';
 import { card, badge, emptyState } from './common.js';
@@ -77,7 +78,7 @@ export function overviewView() {
     h('dt', {}, 'Deploy terakhir'),
     h('dd', {}, runEl),
     h('dt', {}, 'Halaman publik'),
-    h('dd', {}, h('a', { href: site.url || '/', target: '_blank', rel: 'noopener noreferrer' }, site.url || '/', ' ↗')),
+    h('dd', {}, h('a', { href: site.url || BASE, target: '_blank', rel: 'noopener noreferrer' }, site.url || BASE, ' ↗')),
   );
 
   const quick = h(
@@ -105,7 +106,7 @@ export function overviewView() {
           'div',
           { class: 'adm-toolbar' },
           h('a', { class: 'adm-btn adm-btn--primary adm-btn--sm', href: `#/edisi/${latest.slug}` }, 'Edit'),
-          h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: `/edisi/${latest.slug}/`, target: '_blank', rel: 'noopener' }, 'Lihat halaman', icon('external', 14)),
+          h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: sitePath(`edisi/${latest.slug}/`), target: '_blank', rel: 'noopener' }, 'Lihat halaman', icon('external', 14)),
         ),
       )
     : card('Edisi terbaru', null, emptyState('Belum ada edisi yang terbit.', h('a', { class: 'adm-btn adm-btn--primary adm-btn--sm', href: '#/edisi/baru' }, 'Buat edisi pertama')));
