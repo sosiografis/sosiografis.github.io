@@ -21,7 +21,7 @@ const OUT = process.env.SITE_OUT ? path.resolve(process.env.SITE_OUT) : path.joi
 
 // Basis path: "/" untuk domain sendiri, "/nama-repo/" untuk GitHub Pages proyek.
 const BASE = (() => {
-  let b = process.env.SITE_BASE || '/';
+  let b = (process.env.SITE_BASE || '/').trim().replace(/\/{2,}/g, '/');
   if (!b.startsWith('/')) b = `/${b}`;
   if (!b.endsWith('/')) b += '/';
   return b;
