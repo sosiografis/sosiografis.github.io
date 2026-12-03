@@ -3,6 +3,7 @@
 import { h, icon, toast, confirmDialog, clone, withBusy } from '../ui.js';
 import { store, saveRubrics } from '../store.js';
 import { slugify } from '../../../shared/text.js';
+import { LESSON_RUBRIC_ID } from '../../../shared/model.js';
 import { card, issuesBox, saveBar, emptyState, errorText } from './common.js';
 
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -27,7 +28,7 @@ function validate(rubrics) {
 }
 
 export function rubricView({ navigate }) {
-  const { rubrics, editions } = store.content;
+  const { rubrics, editions, lessons } = store.content;
   const draft = clone(rubrics);
   let existing = new Set(rubrics.map((r) => r.id));
   let newItems = new WeakSet();
@@ -38,6 +39,7 @@ export function rubricView({ navigate }) {
   const bar = saveBar({ saveLabel: 'Simpan rubrik', onSave: save, onCancel: () => navigate('#/') });
 
   const usage = (id) => editions.filter((e) => e.rubric === id).length;
+  const lessonUsage = (id) => (id === LESSON_RUBRIC_ID ? lessons.length : 0);
 
   function updateIssues() {
     const res = validate(draft);
@@ -100,13 +102,14 @@ export function rubricView({ navigate }) {
         mark();
       });
 
-      const locked = count > 0 || Boolean(item.external);
+      const lessonCount = lessonUsage(item.id);
+      const locked = count > 0 || lessonCount > 0 || Boolean(item.external);
       const removeBtn = h(
         'button',
         {
           type: 'button',
           class: 'adm-icon-btn adm-icon-btn--danger',
-          title: locked ? (item.external ? 'Rubrik eksternal tidak bisa dihapus.' : `Masih dipakai ${count} edisi.`) : 'Hapus rubrik',
+          title: locked ? (item.external ? 'Rubrik eksternal tidak bisa dihapus.' : lessonCount ? 'Rubrik Pelajaran tidak bisa dihapus.' : `Masih dipakai ${count} edisi.`) : 'Hapus rubrik',
           'aria-label': `Hapus rubrik ${item.name || index + 1}`,
           disabled: locked,
           onclick: async () => {
@@ -136,7 +139,7 @@ export function rubricView({ navigate }) {
               'p',
               { class: 'adm-row__meta' },
               h('span', { class: 'adm-monogram' }, item.monogram || '?'),
-              h('span', {}, `${count} edisi${item.external ? ' · eksternal (tidak punya halaman arsip)' : ''}${isNew ? ' · baru' : ''}`),
+              h('span', {}, `${count} edisi${lessonCount ? ` · ${lessonCount} materi Pelajaran` : ''}${item.external ? ' · eksternal (tidak punya halaman arsip)' : ''}${isNew ? ' · baru' : ''}`),
             ),
             h(
               'div',

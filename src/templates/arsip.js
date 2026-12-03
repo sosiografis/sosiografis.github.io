@@ -2,7 +2,7 @@
 
 import { esc, inline, pad } from '../shared/text.js';
 import { url, archiveItem } from '../shared/cards.js';
-import { getRubric, publishedEditions } from '../shared/model.js';
+import { getRubric, publishedEditions, isEditionRubric, rubricHref } from '../shared/model.js';
 
 export function renderArsip(ctx, rubricId = '') {
   const published = publishedEditions(ctx.editions);
@@ -13,12 +13,14 @@ export function renderArsip(ctx, rubricId = '') {
   const chips = [
     `<a class="chip${rubricId ? '' : ' is-active'}" href="${esc(url(ctx, 'arsip/'))}" data-filter="all"${rubricId ? '' : ' aria-current="page"'}>Semua <span>${published.length}</span></a>`,
     ...ctx.rubrics
-      .filter((r) => !r.external && r.id !== 'surat-pembaca')
+      .filter(isEditionRubric)
       .map((r) => {
         const active = r.id === rubricId;
         return `<a class="chip${active ? ' is-active' : ''}" href="${esc(url(ctx, `arsip/${r.id}/`))}" data-filter="${esc(r.id)}"${active ? ' aria-current="page"' : ''}>${esc(r.name)} <span>${counts.get(r.id) ?? 0}</span></a>`;
       }),
-    `<a class="chip chip--ext" href="${esc(url(ctx, 'surat-pembaca/'))}">Surat Pembaca <span aria-hidden="true">↗</span></a>`,
+    ...ctx.rubrics
+      .filter((r) => !isEditionRubric(r))
+      .map((r) => `<a class="chip chip--ext" href="${esc(url(ctx, rubricHref(r)))}">${esc(r.name)} <span aria-hidden="true">↗</span></a>`),
   ].join('');
 
   const items = published

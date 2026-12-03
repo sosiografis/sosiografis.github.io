@@ -9,6 +9,9 @@ import {
   sortLetters,
   validateEdition,
   validateLetter,
+  normalizeLesson,
+  sortLessons,
+  validateLesson,
 } from '../shared/model.js';
 
 export const CONTENT_FILES = {
@@ -16,27 +19,44 @@ export const CONTENT_FILES = {
   rubrics: 'rubrics.json',
   editions: 'editions.json',
   letters: 'letters.json',
+  lessons: 'lessons.json',
 };
 
 export async function loadContent(root) {
   const dir = path.join(root, 'content');
   const read = async (name) => JSON.parse(await fs.readFile(path.join(dir, name), 'utf8'));
+  const readOptional = async (name) => {
+    try {
+      return await read(name);
+    } catch (err) {
+      if (err.code === 'ENOENT') return null;
+      throw err;
+    }
+  };
   let raw;
   try {
-    raw = await Promise.all(Object.values(CONTENT_FILES).map(read));
+    raw = await Promise.all([
+      read(CONTENT_FILES.site),
+      read(CONTENT_FILES.rubrics),
+      read(CONTENT_FILES.editions),
+      read(CONTENT_FILES.letters),
+      readOptional(CONTENT_FILES.lessons),
+    ]);
   } catch (err) {
     throw new Error(`Gagal membaca content/: ${err.message}`);
   }
-  const [site, rubricsRaw, editionsRaw, lettersRaw] = raw;
+  const [site, rubricsRaw, editionsRaw, lettersRaw, lessonsRaw] = raw;
   return {
     site,
     rubrics: Array.isArray(rubricsRaw?.rubrics) ? rubricsRaw.rubrics : [],
     editions: sortEditions((editionsRaw?.editions ?? []).map(normalizeEdition)),
     letters: sortLetters((lettersRaw?.letters ?? []).map(cleanLetter)),
+    lessons: sortLessons((lessonsRaw?.lessons ?? []).map(normalizeLesson)),
+    lessonsMissing: lessonsRaw === null,
   };
 }
 
-export function validateContent({ site, rubrics, editions, letters }) {
+export function validateContent({ site, rubrics, editions, letters, lessons = [] }) {
   const errors = [];
   const warnings = [];
   if (!site?.name) errors.push('site.json: "name" wajib diisi.');
@@ -60,6 +80,12 @@ export function validateContent({ site, rubrics, editions, letters }) {
     const res = validateLetter(l, { letters: letters.filter((_, j) => j !== i) });
     res.errors.forEach((m) => errors.push(`Surat “${label}”: ${m}`));
     res.warnings.forEach((m) => warnings.push(`Surat “${label}”: ${m}`));
+  });
+  lessons.forEach((lesson, i) => {
+    const label = lesson.title || lesson.slug || `#${i + 1}`;
+    const res = validateLesson(lesson, { lessons: lessons.filter((_, j) => j !== i) });
+    res.errors.forEach((m) => errors.push(`Materi “${label}”: ${m}`));
+    res.warnings.forEach((m) => warnings.push(`Materi “${label}”: ${m}`));
   });
   return { errors, warnings };
 }

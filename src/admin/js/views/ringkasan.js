@@ -3,8 +3,8 @@
 import { h, icon, formatDateTime } from '../ui.js';
 import { store, loadMedia, repoUrl, actionsUrl, pagesSettingsUrl } from '../store.js';
 import { BASE, sitePath } from '../base.js';
-import { getRubric, slideCount, readingTime } from '../../../shared/model.js';
-import { formatDateShort } from '../../../shared/text.js';
+import { getRubric, slideCount, readingTime, categoryInfo } from '../../../shared/model.js';
+import { formatDateShort, pad } from '../../../shared/text.js';
 import { card, badge, emptyState } from './common.js';
 
 function stat(label, value, sub) {
@@ -26,11 +26,13 @@ function runBadge(run) {
 }
 
 export function overviewView() {
-  const { editions, letters, rubrics, site } = store.content;
+  const { editions, letters, lessons, rubrics, site } = store.content;
   const published = editions.filter((e) => e.status === 'published');
   const drafts = editions.filter((e) => e.status !== 'published');
   const lettersPublished = letters.filter((l) => l.status === 'published');
   const lettersDraft = letters.filter((l) => l.status !== 'published');
+  const lessonsPublished = lessons.filter((l) => l.status === 'published');
+  const lessonsDraft = lessons.filter((l) => l.status !== 'published');
   const latest = published[0];
 
   const media = stat('Gambar', '…', 'di assets/img');
@@ -85,6 +87,7 @@ export function overviewView() {
     'div',
     { class: 'adm-quick' },
     h('a', { class: 'adm-btn adm-btn--primary', href: '#/edisi/baru' }, icon('plus', 16), 'Edisi baru'),
+    h('a', { class: 'adm-btn adm-btn--ghost', href: '#/pelajaran/baru' }, icon('book', 16), 'Materi baru'),
     h('a', { class: 'adm-btn adm-btn--ghost', href: '#/surat/baru' }, icon('mail', 16), 'Surat baru'),
     h('a', { class: 'adm-btn adm-btn--ghost', href: '#/media' }, icon('upload', 16), 'Unggah gambar'),
     h('a', { class: 'adm-btn adm-btn--ghost', href: '#/situs' }, icon('settings', 16), 'Pengaturan situs'),
@@ -92,6 +95,7 @@ export function overviewView() {
 
   const pending = [
     ...drafts.map((ed) => ({ kind: 'Edisi', title: ed.title || '(tanpa judul)', href: `#/edisi/${ed.slug}`, meta: `${getRubric(rubrics, ed.rubric).name} · ${formatDateShort(ed.date)}` })),
+    ...lessonsDraft.map((l) => ({ kind: 'Materi', title: l.title || '(tanpa judul)', href: `#/pelajaran/${l.slug}`, meta: `${categoryInfo(l.category).name} · Materi ${pad(l.order)}` })),
     ...lettersDraft.map((l) => ({ kind: 'Surat', title: l.question || '(tanpa pertanyaan)', href: `#/surat/${l.id}`, meta: `No. ${l.number} · ${l.name || 'tanpa nama'}` })),
   ];
 
@@ -121,6 +125,7 @@ export function overviewView() {
         'div',
         { class: 'adm-stats' },
         stat('Edisi terbit', published.length, drafts.length ? `${drafts.length} draf` : 'tanpa draf').el,
+        stat('Materi Pelajaran', lessonsPublished.length, lessonsDraft.length ? `${lessonsDraft.length} draf` : 'semua terbit').el,
         stat('Surat Pembaca', lettersPublished.length, lettersDraft.length ? `${lettersDraft.length} menunggu jawaban` : 'semua terjawab').el,
         stat('Rubrik', rubrics.length, 'termasuk Surat Pembaca').el,
         media.el,
