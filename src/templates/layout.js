@@ -1,7 +1,8 @@
 // Kerangka halaman: <head>, masthead, footer.
 
 import { esc } from '../shared/text.js';
-import { url, band } from '../shared/cards.js';
+import { url } from '../shared/cards.js';
+import { logoUrl } from '../shared/brand.js';
 import { latestEditionNumber, rubricHref } from '../shared/model.js';
 
 export const NAV = [
@@ -24,12 +25,11 @@ function masthead(ctx, active, latestEdition) {
   ).join('');
   return `<header class="masthead">
     <div class="masthead__dateline">
+      <span class="masthead__vol">Vol. ${esc(site.volume)} · Edisi ${esc(latestEdition)}</span>
       <time class="masthead__date" datetime="${iso}">${esc(dateText)}</time>
-      <span class="masthead__tag">${esc(site.tagline)}</span>
-      <span class="masthead__vol">Vol. ${esc(site.volume)} — Edisi ${esc(latestEdition)}</span>
     </div>
     <div class="masthead__brand">
-      <a class="wordmark" href="${esc(url(ctx, ''))}">${esc(site.name)}</a>
+      <a class="wordmark" href="${esc(url(ctx, ''))}"><img src="${esc(logoUrl(ctx, 'wordmark'))}" alt="${esc(site.name)}" width="743" height="186"></a>
       <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-utama">
         <span>Menu</span>
         <span class="nav-toggle__bars" aria-hidden="true"></span>
@@ -57,8 +57,7 @@ function footer(ctx) {
   return `<footer class="footer">
     <div class="footer__top">
       <div class="footer__brand">
-        <a class="footer__wordmark" href="${esc(url(ctx, ''))}">${esc(site.name)}</a>
-        <p class="footer__tagline">${esc(site.tagline)}</p>
+        <a class="footer__wordmark" href="${esc(url(ctx, ''))}"><img src="${esc(logoUrl(ctx, 'wordmarkReversed'))}" alt="${esc(site.name)}" width="743" height="186"></a>
         <p class="footer__note">${esc(site.footer?.note ?? '')}</p>
       </div>
       <nav class="footer__col" aria-label="Navigasi">
@@ -74,9 +73,9 @@ function footer(ctx) {
         <ul>${socials}</ul>
       </div>
     </div>
-    <div class="footer__mark" aria-hidden="true">${band(ctx).replace(/<span class="band__est">[\s\S]*?<\/span>/, '')}</div>
+    <div class="footer__mark"><img src="${esc(logoUrl(ctx, 'lockupReversed'))}" alt="" width="1200" height="400" loading="lazy"></div>
     <div class="footer__bottom">
-      <span>© ${year} ${esc(site.name)} · SEST. ${esc(site.established)}</span>
+      <span>© ${year} ${esc(site.name)} · EST. ${esc(site.established)}</span>
       <span class="footer__links">
         <a href="${esc(url(ctx, 'feed.xml'))}">RSS</a>
         <a href="${esc(url(ctx, 'admin/'))}">Ruang Redaksi</a>
@@ -123,10 +122,11 @@ export function layout({
   <meta name="twitter:title" content="${esc(fullTitle)}">
   <meta name="twitter:description" content="${esc(desc)}">
   <meta name="twitter:image" content="${esc(image)}">
-  <meta name="theme-color" content="#f3eee4">
+  <meta name="theme-color" content="#f4eee1">
   <link rel="icon" href="${esc(url(ctx, 'favicon.svg'))}" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="${esc(site.name)}" href="${esc(url(ctx, 'feed.xml'))}">
-  <link rel="preload" href="${esc(url(ctx, 'fonts/fraunces-variable.woff2'))}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${esc(url(ctx, 'fonts/fraunces-900.woff2'))}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${esc(url(ctx, 'fonts/space-grotesk-400.woff2'))}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${esc(url(ctx, 'css/site.css'))}">
   ${jsonLd ? `<script type="application/ld+json">${jsonLd}</script>` : ''}
 </head>

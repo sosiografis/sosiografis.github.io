@@ -3,6 +3,7 @@
 import { esc, inline, paragraphs, pad, numberWord } from '../shared/text.js';
 import { url, figure } from '../shared/cards.js';
 import { getRubric, rubricHref } from '../shared/model.js';
+import { icon } from '../shared/icons.js';
 
 export function renderTentang(ctx) {
   const a = ctx.site.about;
@@ -149,7 +150,7 @@ export function renderTentang(ctx) {
   </section>
 
   <section class="section cta">
-    <a class="btn btn--primary" href="${esc(url(ctx, 'arsip/'))}">${esc(a.ctaPrimary)} <span aria-hidden="true">→</span></a>
+    <a class="btn btn--primary" href="${esc(url(ctx, 'arsip/'))}">${esc(a.ctaPrimary)} ${icon('arrow-right')}</a>
     <a class="btn btn--ghost" href="${esc(url(ctx, 'surat-pembaca/#kirim'))}">${esc(a.ctaSecondary)}</a>
   </section>`;
 }

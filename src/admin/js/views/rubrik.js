@@ -4,9 +4,17 @@ import { h, icon, toast, confirmDialog, clone, withBusy } from '../ui.js';
 import { store, saveRubrics } from '../store.js';
 import { slugify } from '../../../shared/text.js';
 import { LESSON_RUBRIC_ID } from '../../../shared/model.js';
+import { rubricMark } from '../../../shared/brand.js';
 import { card, issuesBox, saveBar, emptyState, errorText } from './common.js';
 
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** Mark rubrik dari kit (SVG sebaris). */
+function mark(id, monogram) {
+  const el = h('span', { class: 'adm-monogram' });
+  el.innerHTML = rubricMark(id, monogram, { className: 'adm-monogram', small: true });
+  return el.firstElementChild;
+}
 
 function validate(rubrics) {
   const errors = [];
@@ -138,7 +146,7 @@ export function rubricView({ navigate }) {
             h(
               'p',
               { class: 'adm-row__meta' },
-              h('span', { class: 'adm-monogram' }, item.monogram || '?'),
+              mark(item.id, item.monogram),
               h('span', {}, `${count} edisi${lessonCount ? ` · ${lessonCount} materi Pelajaran` : ''}${item.external ? ' · eksternal (tidak punya halaman arsip)' : ''}${isNew ? ' · baru' : ''}`),
             ),
             h(

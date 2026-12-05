@@ -37,7 +37,7 @@
 
 .adm-eyebrow {
   margin: 0 0 0.5rem;
-  font: 500 0.72rem/1 var(--font-mono);
+  font: 700 0.72rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--red);
@@ -60,7 +60,7 @@
 }
 
 code {
-  font: 500 0.85em/1.4 var(--font-mono);
+  font: 400 0.85em/1.4 var(--font-mono);
   padding: 0.1em 0.3em;
   background: var(--paper-lo);
 }
@@ -110,14 +110,13 @@ code {
 }
 
 .adm-brand__name {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  display: block;
+  width: 10rem;
+  height: auto;
 }
 
 .adm-brand__sub {
-  font: 500 0.62rem/1 var(--font-mono);
+  font: 700 0.62rem/1 var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--red);
@@ -137,7 +136,7 @@ code {
   padding: 0.55rem 0.75rem;
   border: 1.5px solid transparent;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -167,7 +166,7 @@ code {
 }
 
 .adm-user__name {
-  font: 500 0.78rem/1 var(--font-mono);
+  font: 400 0.78rem/1 var(--font-mono);
   margin-right: 0.25rem;
 }
 
@@ -219,7 +218,7 @@ code {
   align-items: center;
   gap: 0.4rem;
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -239,7 +238,7 @@ code {
   border-radius: 0;
   background: transparent;
   color: var(--ink);
-  font: 600 0.875rem/1 var(--font-body);
+  font: 700 0.875rem/1 var(--font-body);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -305,6 +304,11 @@ code {
   display: inline-flex;
   flex: none;
 }
+/* Ikon di dalam tautan (mis. "buka di tab baru"). */
+a > .adm-icon {
+  margin-left: 0.3rem;
+  vertical-align: -0.15em;
+}
 
 .adm-icon-btn {
   display: inline-flex;
@@ -364,7 +368,7 @@ code {
 .adm-label {
   display: block;
   margin-bottom: 0.35rem;
-  font: 500 0.7rem/1.3 var(--font-mono);
+  font: 700 0.7rem/1.3 var(--font-mono);
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--ink-2);
@@ -456,7 +460,7 @@ select.adm-input {
 
 .adm-group__legend {
   padding: 0;
-  font: 600 1.1rem/1.2 var(--font-display);
+  font: 900 1.1rem/1.2 var(--font-display);
 }
 
 .adm-group > .adm-grid {
@@ -493,7 +497,7 @@ select.adm-input {
 .adm-list__title {
   min-width: 0;
   overflow: hidden;
-  font: 500 0.72rem/1.3 var(--font-mono);
+  font: 700 0.72rem/1.3 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-overflow: ellipsis;
@@ -555,7 +559,7 @@ select.adm-input {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font: 600 0.75rem/1 var(--font-mono);
+  font: 700 0.75rem/1 var(--font-mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -598,7 +602,7 @@ select.adm-input {
   display: grid;
   place-content: center;
   height: 100%;
-  font: 500 0.65rem/1 var(--font-mono);
+  font: 400 0.65rem/1 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -706,7 +710,7 @@ select.adm-input {
   align-items: center;
   gap: 0.5rem;
   margin: 0 0 0.4rem;
-  font: 500 0.72rem/1.4 var(--font-mono);
+  font: 400 0.72rem/1.4 var(--font-mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -754,26 +758,26 @@ select.adm-input {
 
 .adm-monogram {
   display: inline-grid;
-  place-content: center;
   width: 1.9rem;
   height: 1.9rem;
-  border: 1.5px solid var(--ink);
-  background: var(--paper-hi);
-  font: 600 1rem/1 var(--font-display);
-  text-transform: none;
+}
+.adm-monogram svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .adm-badge {
   display: inline-block;
   padding: 0.18rem 0.45rem;
   border: 1.5px solid currentColor;
-  font: 600 0.64rem/1.2 var(--font-mono);
+  font: 700 0.64rem/1.2 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .adm-badge--ok {
-  color: #1f6b3a;
+  color: var(--carbon);
 }
 
 .adm-badge--draft {
@@ -781,7 +785,9 @@ select.adm-input {
 }
 
 .adm-badge--run {
-  color: #8a5a00;
+  border-color: var(--ink);
+  background: var(--clipping);
+  color: var(--ink);
 }
 
 .adm-badge--fail {
@@ -815,7 +821,7 @@ select.adm-input {
 
 .adm-stat__label {
   margin: 0;
-  font: 500 0.7rem/1.3 var(--font-mono);
+  font: 700 0.7rem/1.3 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -823,7 +829,7 @@ select.adm-input {
 
 .adm-stat__value {
   margin: 0.35rem 0 0;
-  font: 600 2.6rem/1 var(--font-display);
+  font: 900 2.6rem/1 var(--font-display);
   letter-spacing: -0.03em;
 }
 
@@ -859,7 +865,7 @@ select.adm-input {
 }
 
 .adm-dl dt {
-  font: 500 0.7rem/1.6 var(--font-mono);
+  font: 700 0.7rem/1.6 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -904,7 +910,7 @@ select.adm-input {
 }
 
 .adm-issues__group--warn .adm-issues__title {
-  color: #8a5a00;
+  background: linear-gradient(transparent 58%, var(--clipping) 58%);
 }
 
 .adm-issues ul {
@@ -925,7 +931,7 @@ select.adm-input {
   padding: 0.8rem 1rem;
   border: 1.5px solid var(--ink);
   background: var(--paper-hi);
-  box-shadow: 0 6px 0 rgba(21, 18, 15, 0.08);
+  box-shadow: 0 6px 0 rgba(33, 28, 21, 0.08);
 }
 
 .adm-savebar.is-dirty {
@@ -934,7 +940,7 @@ select.adm-input {
 }
 
 .adm-savebar__status {
-  font: 500 0.72rem/1.3 var(--font-mono);
+  font: 400 0.72rem/1.3 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -984,7 +990,7 @@ select.adm-input {
 }
 
 .adm-preview__note {
-  font: 500 0.66rem/1 var(--font-mono);
+  font: 400 0.66rem/1 var(--font-mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -1013,7 +1019,7 @@ select.adm-input {
   border: 1.5px solid transparent;
   border-bottom: 0;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -1068,7 +1074,7 @@ select.adm-input {
 
 .adm-media__name {
   margin: 0;
-  font: 500 0.8rem/1.3 var(--font-mono);
+  font: 400 0.8rem/1.3 var(--font-mono);
   overflow-wrap: anywhere;
 }
 
@@ -1103,7 +1109,7 @@ select.adm-input {
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: rgba(21, 18, 15, 0.55);
+  background: rgba(33, 28, 21, 0.55);
 }
 
 .adm-modal__dialog {
@@ -1113,7 +1119,7 @@ select.adm-input {
   max-height: calc(100vh - 2rem);
   border: 1.5px solid var(--ink);
   background: var(--paper);
-  box-shadow: 0 14px 0 rgba(21, 18, 15, 0.18);
+  box-shadow: 0 14px 0 rgba(33, 28, 21, 0.18);
 }
 
 .adm-modal__dialog--small {
@@ -1175,7 +1181,7 @@ select.adm-input {
   border: 1.5px solid var(--ink);
   background: var(--ink);
   color: var(--paper);
-  box-shadow: 0 6px 0 rgba(21, 18, 15, 0.16);
+  box-shadow: 0 6px 0 rgba(33, 28, 21, 0.16);
 }
 
 .adm-toast__item--error {
@@ -1197,7 +1203,7 @@ select.adm-input {
 .adm-toast__body a {
   display: inline-block;
   margin-top: 0.3rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .adm-toast__close {
@@ -1228,7 +1234,7 @@ select.adm-input {
   padding: clamp(1.5rem, 4vw, 2.5rem);
   border: 1.5px solid var(--ink);
   background: var(--paper-hi);
-  box-shadow: 0 10px 0 rgba(21, 18, 15, 0.08);
+  box-shadow: 0 10px 0 rgba(33, 28, 21, 0.08);
 }
 
 .adm-login__title {
@@ -1274,7 +1280,7 @@ select.adm-input {
 }
 
 .adm-login__help summary {
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 

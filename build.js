@@ -307,6 +307,7 @@ async function main() {
   await copyDir(path.join(ROOT, 'src/scripts'), path.join(OUT, 'js'));
   await copyDir(path.join(ROOT, 'assets/img'), path.join(OUT, 'img'));
   await copyDir(path.join(ROOT, 'assets/fonts'), path.join(OUT, 'fonts'));
+  await copyDir(path.join(ROOT, 'assets/logo'), path.join(OUT, 'logo'));
   await copyDir(path.join(ROOT, 'src/shared'), path.join(OUT, 'shared'));
   if (await exists(path.join(ROOT, 'src/static'))) {
     await copyDir(path.join(ROOT, 'src/static'), OUT);

@@ -221,7 +221,7 @@ function renderShell() {
     h(
       'div',
       { class: 'adm-topbar__inner' },
-      h('a', { class: 'adm-brand', href: '#/' }, h('span', { class: 'adm-brand__name' }, 'Sosiografis'), h('span', { class: 'adm-brand__sub' }, 'Dashboard Redaksi')),
+      h('a', { class: 'adm-brand', href: '#/' }, h('img', { class: 'adm-brand__name', src: `${BASE}logo/wordmark.svg`, alt: 'Sosiografis', width: 743, height: 186 }), h('span', { class: 'adm-brand__sub' }, 'Dashboard Redaksi')),
       nav,
       tools,
     ),

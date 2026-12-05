@@ -5,6 +5,7 @@ import { esc, inline } from '../shared/text.js';
 import { url } from '../shared/cards.js';
 import { categoryInfo, groupLessonsByCategory, publishedLessons, lessonPosition, relatedLessons } from '../shared/model.js';
 import { lessonCard, lessonArticle } from '../shared/lessons.js';
+import { icon } from '../shared/icons.js';
 
 function summaryBlock(total, scoped = false) {
   return `<div class="lesson-progress" data-lesson-summary>
@@ -56,7 +57,7 @@ export function renderPelajaran(ctx, activeCategory = '') {
       <div class="archive__tools">
         <label class="search">
           <span class="sr-only">Cari materi</span>
-          <span class="search__icon" aria-hidden="true">⌕</span>
+          <span class="search__icon">${icon('search')}</span>
           <input type="search" id="pelajaran-cari" placeholder="Cari materi" autocomplete="off" spellcheck="false">
         </label>
         <button type="button" class="chip chip--saved" data-filter-status aria-pressed="false">Belum selesai</button>

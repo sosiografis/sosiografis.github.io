@@ -72,7 +72,7 @@ export function overviewView() {
     'dl',
     { class: 'adm-dl' },
     h('dt', {}, 'Repositori'),
-    h('dd', {}, h('a', { href: repoUrl(), target: '_blank', rel: 'noopener noreferrer' }, store.config.repo, ' ↗')),
+    h('dd', {}, h('a', { href: repoUrl(), target: '_blank', rel: 'noopener noreferrer' }, store.config.repo, icon('external', 14))),
     h('dt', {}, 'Branch'),
     h('dd', {}, h('code', {}, store.config.branch)),
     h('dt', {}, 'Commit terakhir'),
@@ -80,7 +80,7 @@ export function overviewView() {
     h('dt', {}, 'Deploy terakhir'),
     h('dd', {}, runEl),
     h('dt', {}, 'Halaman publik'),
-    h('dd', {}, h('a', { href: site.url || BASE, target: '_blank', rel: 'noopener noreferrer' }, site.url || BASE, ' ↗')),
+    h('dd', {}, h('a', { href: site.url || BASE, target: '_blank', rel: 'noopener noreferrer' }, site.url || BASE, icon('external', 14))),
   );
 
   const quick = h(
