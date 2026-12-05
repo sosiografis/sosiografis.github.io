@@ -1,26 +1,29 @@
 // Halaman beranda.
 
 import { esc, inline, formatDateShort, pad, numberWord } from '../shared/text.js';
-import { url, figure, band, monogram, letterArticle, editionRow, titleSize } from '../shared/cards.js';
+import { url, figure, monogram, letterArticle, editionRow, titleSize } from '../shared/cards.js';
 import { getRubric, slideCount, readingTime, publishedEditions, publishedLetters, publishedLessons, rubricHref, LESSON_RUBRIC_ID } from '../shared/model.js';
 import { renderChart } from '../shared/chart.js';
+import { logoUrl, stamp } from '../shared/brand.js';
+import { icon } from '../shared/icons.js';
 
 function hero(ed, ctx) {
   const r = getRubric(ctx.rubrics, ed.rubric);
   const media = ed.cover?.image
     ? figure(ed.cover.image, { alt: ed.cover.alt || ed.title, caption: ed.cover.caption, className: 'hero__figure', eager: true, base: ctx.base })
-    : `<div class="hero__band">${band(ctx)}</div>`;
-  const kicker = ed.kicker
-    ? `<p class="hero__kicker"><span aria-hidden="true">↘</span> ${inline(ed.kicker)}</p>`
-    : '';
+    : stamp({ className: 'stamp stamp--tilted' });
+  // Marginalia: catatan pinggir redaksi, satu per kanvas.
+  const marginalia = ed.kicker ? `<p class="marginalia">${icon('arrow-down-right')}${inline(ed.kicker)}</p>` : '';
   return `<section class="hero">
     <div class="hero__text">
-      <p class="eyebrow">Edisi ${esc(ed.edition)} · ${esc(r.name)} · No. ${esc(ed.number)}</p>
-      ${kicker}
+      <div class="hero__top">
+        <p class="eyebrow">Edisi ${esc(ed.edition)} · ${esc(r.name)} · No. ${esc(ed.number)}</p>
+        ${marginalia}
+      </div>
       <h1 class="hero__title hero__title--${titleSize(ed.title)}"><a href="${esc(url(ctx, `edisi/${ed.slug}/`))}">${inline(ed.title)}</a></h1>
       <p class="hero__summary">${inline(ed.summary)}</p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="${esc(url(ctx, `edisi/${ed.slug}/`))}">Baca edisi ini <span aria-hidden="true">→</span></a>
+        <a class="btn btn--primary" href="${esc(url(ctx, `edisi/${ed.slug}/`))}">Baca edisi ini ${icon('arrow-right')}</a>
         <p class="hero__meta">${slideCount(ed)} slide · ${readingTime(ed)} menit baca · ${esc(formatDateShort(ed.date))}</p>
       </div>
     </div>
@@ -46,7 +49,7 @@ function rubricsSection(ctx, published) {
           ${monogram(r, 'monogram--lg')}
           <span class="rubric__name">${esc(r.name)}</span>
           <span class="rubric__desc">${inline(r.description)}</span>
-          <span class="rubric__count">${pad(n)} ${unit} <span aria-hidden="true">→</span></span>
+          <span class="rubric__count">${pad(n)} ${unit} ${icon('arrow-right')}</span>
         </a>
       </li>`;
     })
@@ -67,9 +70,9 @@ function aboutSection(ctx) {
       <p class="eyebrow">${esc(h.aboutLabel)}</p>
       <h2 class="section__title">${inline(h.aboutTitle)}</h2>
       <p class="about-band__body">${inline(h.aboutBody)}</p>
-      <a class="link" href="${esc(url(ctx, 'tentang/'))}">${esc(h.aboutCta)} <span aria-hidden="true">→</span></a>
+      <a class="link" href="${esc(url(ctx, 'tentang/'))}">${esc(h.aboutCta)} ${icon('arrow-right')}</a>
     </div>
-    <div class="about-band__mark">${band(ctx)}</div>
+    <div class="about-band__mark"><img src="${esc(logoUrl(ctx, 'masthead'))}" alt="" width="1400" height="360" loading="lazy"></div>
   </section>`;
 }
 
@@ -84,7 +87,7 @@ function dataSection(ed, ctx) {
       <p class="data__meta">Edisi ${esc(ed.edition)} · No. ${esc(ed.number)} · ${esc(formatDateShort(ed.date))}</p>
       <h2 class="section__title"><a href="${esc(url(ctx, `edisi/${ed.slug}/`))}">${inline(ed.title)}</a></h2>
       <p class="data__summary">${inline(ed.summary)}</p>
-      <a class="btn" href="${esc(url(ctx, `edisi/${ed.slug}/`))}">${esc(h.dataCta)} <span aria-hidden="true">→</span></a>
+      <a class="btn" href="${esc(url(ctx, `edisi/${ed.slug}/`))}">${esc(h.dataCta)} ${icon('arrow-right')}</a>
     </div>
     <div class="data__chart">${renderChart(ed.chart)}</div>
   </section>`;
@@ -101,7 +104,7 @@ function quoteSection(ed, ctx) {
       <blockquote class="quote-band__text"><p>${inline(q.text)}</p></blockquote>
       <p class="quote-band__author">${esc(q.author)}</p>
       <p class="quote-band__source">${esc([q.source, q.note].filter(Boolean).join(' · '))}</p>
-      <span class="quote-band__cta">${esc(ctx.site.home.quoteCta)} <span aria-hidden="true">→</span></span>
+      <span class="quote-band__cta">${esc(ctx.site.home.quoteCta)} ${icon('arrow-right')}</span>
     </a>
   </section>`;
 }
@@ -130,7 +133,7 @@ function archiveSection(list, ctx) {
         <p class="eyebrow">Dari arsip</p>
         <h2 class="section__title">${list.length} edisi sejak perdana</h2>
       </div>
-      <a class="link" href="${esc(url(ctx, 'arsip/'))}">${esc(h.archiveCta)} <span aria-hidden="true">→</span></a>
+      <a class="link" href="${esc(url(ctx, 'arsip/'))}">${esc(h.archiveCta)} ${icon('arrow-right')}</a>
     </header>
     <div class="rows">${rows}</div>
   </section>`;

@@ -213,11 +213,9 @@ export function initLessonPage({ root = document, storage = null, win = window, 
     meter?.setAttribute('aria-valuenow', String(percent));
     if (progressLabel) progressLabel.textContent = String(percent);
     if (stateEl) stateEl.dataset.state = entry.done ? 'done' : percent > 0 ? 'reading' : 'todo';
-    if (stateLabel) stateLabel.textContent = entry.done ? 'Selesai dibaca ✓' : percent > 0 ? `Sedang dibaca · ${percent}%` : 'Belum dibaca';
+    if (stateLabel) stateLabel.textContent = entry.done ? 'Selesai dibaca' : percent > 0 ? `Sedang dibaca · ${percent}%` : 'Belum dibaca';
     for (const button of doneButtons) {
       button.setAttribute('aria-pressed', String(entry.done));
-      const icon = button.querySelector('.done-icon');
-      if (icon) icon.textContent = entry.done ? '✓' : '○';
       const label = button.querySelector('[data-done-label]');
       if (label) label.textContent = entry.done ? label.dataset.on : label.dataset.off;
     }

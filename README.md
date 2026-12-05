@@ -88,8 +88,9 @@ SITE_BASE=/nama-repo/ SITE_URL=https://pengguna.github.io/nama-repo SITE_OUT=/tm
 ```
 content/           sumber kebenaran: site, rubrics, editions, letters, lessons (JSON)
 assets/img/        gambar (WebP) → disalin ke /img/
-assets/fonts/      Fraunces, Plus Jakarta Sans, IBM Plex Mono (woff2)
-src/shared/        modul bersama: model, teks, kartu, grafik, materi pelajaran, progres, utilitas DOM
+assets/fonts/      Fraunces, Space Grotesk, Space Mono (woff2) dari kit merek
+assets/logo/       logo SVG (wordmark, stempel, lockup, masthead) dan sampul rubrik → disalin ke /logo/
+src/shared/        modul bersama: model, teks, kartu, grafik, materi pelajaran, progres, merek (brand.js), ikon (icons.js)
 src/templates/     halaman: layout, beranda, arsip, edisi, surat, pelajaran, tentang
 src/styles/        css/site.css
 src/scripts/       js/site.js (interaksi situs)

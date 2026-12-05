@@ -4,6 +4,7 @@ import { esc, inline, formatDateShort, pad, paragraphs } from '../shared/text.js
 import { url, coverSlide, contentSlide, quoteCard, editionCard, referenceList } from '../shared/cards.js';
 import { getRubric, slideCount, relatedEditions } from '../shared/model.js';
 import { renderChart } from '../shared/chart.js';
+import { icon, stateIcon } from '../shared/icons.js';
 
 function deck(ed, ctx) {
   const total = slideCount(ed);
@@ -19,9 +20,9 @@ ${slides}
       </div>
     </div>
     <div class="deck__controls">
-      <button type="button" class="deck__btn" data-deck-prev aria-label="Slide sebelumnya"><span aria-hidden="true">←</span></button>
+      <button type="button" class="deck__btn" data-deck-prev aria-label="Slide sebelumnya">${icon('arrow-left')}</button>
       <p class="deck__status" aria-live="polite">Slide <span data-deck-current>01</span> / ${pad(total)}</p>
-      <button type="button" class="deck__btn" data-deck-next aria-label="Slide berikutnya"><span aria-hidden="true">→</span></button>
+      <button type="button" class="deck__btn" data-deck-next aria-label="Slide berikutnya">${icon('arrow-right')}</button>
       <button type="button" class="deck__toggle" data-deck-toggle aria-pressed="false">Lihat semua slide</button>
     </div>
     <div class="deck__dots">${dots}</div>
@@ -70,9 +71,9 @@ export function renderEdition(ed, ctx) {
     ${isQuote ? quoteNotes(ed) : ''}
     <div class="edisi__actions">
       <button type="button" class="btn btn--ghost" data-save="${esc(ed.slug)}" aria-pressed="false">
-        <span class="save-icon" aria-hidden="true">☆</span> <span data-save-label>Simpan edisi</span>
+        ${stateIcon('star-solid', 'star')} <span data-save-label data-off="Simpan edisi" data-on="Tersimpan">Simpan edisi</span>
       </button>
-      <button type="button" class="btn btn--ghost" data-share>Bagikan <span aria-hidden="true">↗</span></button>
+      <button type="button" class="btn btn--ghost" data-share>Bagikan ${icon('arrow-up-right')}</button>
     </div>
     <section class="edisi__refs">
       <header class="edisi__refs-head">

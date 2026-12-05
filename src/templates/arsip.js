@@ -3,6 +3,7 @@
 import { esc, inline, pad } from '../shared/text.js';
 import { url, archiveItem } from '../shared/cards.js';
 import { getRubric, publishedEditions, isEditionRubric, rubricHref } from '../shared/model.js';
+import { icon } from '../shared/icons.js';
 
 export function renderArsip(ctx, rubricId = '') {
   const published = publishedEditions(ctx.editions);
@@ -20,7 +21,7 @@ export function renderArsip(ctx, rubricId = '') {
       }),
     ...ctx.rubrics
       .filter((r) => !isEditionRubric(r))
-      .map((r) => `<a class="chip chip--ext" href="${esc(url(ctx, rubricHref(r)))}">${esc(r.name)} <span aria-hidden="true">↗</span></a>`),
+      .map((r) => `<a class="chip chip--ext" href="${esc(url(ctx, rubricHref(r)))}">${esc(r.name)} ${icon('arrow-right')}</a>`),
   ].join('');
 
   const items = published
@@ -48,7 +49,7 @@ export function renderArsip(ctx, rubricId = '') {
       <div class="archive__tools">
         <label class="search">
           <span class="sr-only">Cari edisi</span>
-          <span class="search__icon" aria-hidden="true">⌕</span>
+          <span class="search__icon">${icon('search')}</span>
           <input type="search" id="arsip-cari" placeholder="Cari edisi" autocomplete="off" spellcheck="false">
         </label>
         <button type="button" class="chip chip--saved" data-filter="saved" aria-pressed="false">Tersimpan <span data-saved-count>0</span></button>

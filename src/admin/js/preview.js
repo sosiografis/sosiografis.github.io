@@ -31,9 +31,7 @@ const SHELL = `<!doctype html>
 <body>
 <div id="pv"></div>
 <script type="module">
-import { fitBands, watchBands } from '../shared/dom.js';
 const root = document.getElementById('pv');
-watchBands(document);
 document.addEventListener('error', (event) => {
   const img = event.target;
   if (!img || img.tagName !== 'IMG' || img.dataset.retried) return;
@@ -50,8 +48,6 @@ window.addEventListener('message', (event) => {
   }
   if (event.data.type !== 'pv:update') return;
   root.innerHTML = event.data.html;
-  fitBands(document);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => fitBands(document));
   window.scrollTo(0, 0);
 });
 parent.postMessage({ type: 'pv:ready' }, '*');

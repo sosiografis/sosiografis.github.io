@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sosiografis">
-  <rect width="64" height="64" rx="8" fill="#15120f"/>
-  <rect x="14" y="16" width="36" height="7" fill="#f3eee4"/>
-  <rect x="14" y="28.5" width="28" height="7" fill="#f3eee4"/>
-  <rect x="14" y="41" width="18" height="7" fill="#d4311f"/>
-  <circle cx="44" cy="44.5" r="3.5" fill="#d4311f"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#F4EEE1" rx="10"/><g transform="matrix(.11 0 0 .11 5 5)"><defs><pattern id="ht-s3" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.6" fill="#211C15"/><circle cx="12" cy="12" r="2.6" fill="#211C15"/></pattern></defs><g><circle cx="240" cy="240" r="216" fill="none" stroke="#211C15" stroke-width="14"/><circle cx="240" cy="240" r="180" fill="none" stroke="#211C15" stroke-width="5"/><circle cx="240" cy="240" r="172" fill="url(#ht-s3)" opacity=".08"/><path fill="#C43B2A" d="M235.9 324.3q-11.3 0-18.3-2.7-7-2.6-11-6.1-3.9-3.5-5.6-6.1-1.7-2.7-2.4-2.7-.8 0-4 2.2-3.4 2.2-7.3 5l-7.2 5q-3.2 2.2-4 2.2-.6 0-.8-.5t0-1.6l13.9-54.6q.3-1.4.6-2 .3-.5.9-.5.5 0 .8.4l.4 1.7 5.7 28.6q2.5 12.8 9.8 19.7 7.4 7 17 7 5.3 0 9.3-1.9t7-5.5 4.4-9.2q2.8-11-1.6-21.2t-18.6-20q-17-11.8-23-23.5-5.8-11.7-4.3-27 1.3-14.6 10.6-26.5t25.2-19.1 37.3-7.2q17.5 0 27.8 5.4 10.3 5.3 14.5 13.8t3.5 17.9q-.6 9.2-5 14.5-4.6 5.4-11.8 5.4-5.2 0-7.9-3.9-2.7-3.8-4-11.9l-2.6-14.6q-2.3-13.5-6.6-18.6t-11.1-5.2-12.3 3.5-8.8 9.3q-3.4 5.7-4.3 12.5-1.7 13 2.3 22.1t16.5 19.3q14.4 11.6 21.8 21.7t9.4 19.6-.1 19.3q-2.2 10.6-10 18.8-8 8.1-19.8 12.7t-26.3 4.5Z"/></g></g></svg>

@@ -1,5 +1,4 @@
 /* Sosiografis — interaksi situs. Tanpa dependensi. Dimuat sebagai modul ES. */
-import { watchBands } from '../shared/dom.js';
 import { initLessonIndex, initLessonPage } from '../shared/lesson-ui.js';
 
 (() => {
@@ -107,11 +106,8 @@ import { initLessonIndex, initLessonPage } from '../shared/lesson-ui.js';
     $$('[data-save]').forEach((btn) => {
       const on = saved.includes(btn.getAttribute('data-save'));
       btn.setAttribute('aria-pressed', String(on));
-      const icon = $('.save-icon, .card__save-icon', btn);
-      if (icon) icon.textContent = on ? '★' : '☆';
       const label = $('[data-save-label]', btn);
       if (label) label.textContent = on ? label.dataset.on || 'Tersimpan' : label.dataset.off || 'Simpan edisi';
-      if (btn.classList.contains('slide__hint--button')) btn.textContent = on ? 'TERSIMPAN ✓' : 'SIMPAN ↓';
     });
     $$('[data-saved-count]').forEach((el) => {
       const scope = el.getAttribute('data-saved-count');
@@ -398,7 +394,7 @@ import { initLessonIndex, initLessonPage } from '../shared/lesson-ui.js';
         `<h3>Langkah terakhir</h3>
         <p>Situs ini statis, jadi suratmu dikirim lewat GitHub atau email. Pilih salah satu:</p>
         <pre>${escapeHtml(lastText)}</pre>
-        ${issueUrl ? `<a class="btn btn--primary" href="${escapeHtml(issueUrl)}" target="_blank" rel="noopener">Kirim lewat GitHub <span aria-hidden="true">↗</span></a>` : ''}
+        ${issueUrl ? `<a class="btn btn--primary" href="${escapeHtml(issueUrl)}" target="_blank" rel="noopener">Kirim lewat GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg></a>` : ''}
         ${mailUrl ? `<a class="btn" href="${escapeHtml(mailUrl)}">Kirim lewat email</a>` : ''}
         <button type="button" class="btn btn--ghost" data-copy>Salin teks</button>`,
       );
@@ -409,7 +405,7 @@ import { initLessonIndex, initLessonPage } from '../shared/lesson-ui.js';
       if (!btn || !lastText) return;
       try {
         await navigator.clipboard.writeText(lastText);
-        btn.textContent = 'Tersalin ✓';
+        btn.textContent = 'Tersalin';
       } catch {
         toast('Tidak bisa menyalin otomatis. Silakan salin dari kotak teks.');
       }
@@ -463,7 +459,6 @@ import { initLessonIndex, initLessonPage } from '../shared/lesson-ui.js';
     initLessonPage({ root: document, storage, win: window, toast });
     refreshSaveUi();
     initReveal();
-    watchBands();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

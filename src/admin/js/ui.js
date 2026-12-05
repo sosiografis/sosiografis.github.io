@@ -108,7 +108,7 @@ export function toast(message, { type = 'ok', link, timeout = 5200 } = {}) {
     'div',
     { class: `adm-toast__item adm-toast__item--${type}`, role: type === 'error' ? 'alert' : 'status' },
     icon(type === 'error' ? 'alert' : 'check'),
-    h('div', { class: 'adm-toast__body' }, h('p', {}, message), link ? h('a', { href: link.href, target: '_blank', rel: 'noopener noreferrer' }, link.label, ' ↗') : null),
+    h('div', { class: 'adm-toast__body' }, h('p', {}, message), link ? h('a', { href: link.href, target: '_blank', rel: 'noopener noreferrer' }, link.label, icon('external', 14)) : null),
     h('button', { type: 'button', class: 'adm-toast__close', 'aria-label': 'Tutup', onclick: () => el.remove() }, icon('x', 16)),
   );
   root.replaceChildren(el);

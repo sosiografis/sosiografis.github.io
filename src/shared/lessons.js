@@ -6,6 +6,7 @@
 
 import { esc, inline, paragraphs, pad, formatDateShort } from './text.js';
 import { url, monogram, referenceList } from './cards.js';
+import { icon, stateIcon } from './icons.js';
 import { LESSON_RUBRIC_ID, categoryInfo, getRubric, lessonReadingTime } from './model.js';
 
 /** Keterangan ringkas sebuah materi: jenjang, waktu baca, jumlah bagian, jumlah soal. */
@@ -62,13 +63,13 @@ export function lessonCard(lesson, ctx, { index = 1, plain = false } = {}) {
           <span class="card__progress-quiz" data-quiz-status></span>
         </span>
       </span>
-      <span class="card__arrow" aria-hidden="true">→</span>
+      <span class="card__arrow" aria-hidden="true">${icon('arrow-right')}</span>
     </a>`;
   if (plain) return `<article class="card" data-lesson="${esc(lesson.slug)}" data-state="todo">${inner}</article>`;
   return `<article class="card card--archive" data-lesson="${esc(lesson.slug)}" data-slug="${esc(lesson.slug)}" data-category="${esc(info.id)}" data-search="${esc(search)}" data-state="todo">
     ${inner}
     <button type="button" class="card__save" data-save="${esc(lessonSaveKey(lesson.slug))}" aria-pressed="false" aria-label="Simpan “${esc(lesson.title)}”">
-      <span class="card__save-icon" aria-hidden="true">☆</span>
+      ${stateIcon('star-solid', 'star')}
     </button>
   </article>`;
 }
@@ -125,7 +126,7 @@ function finishBlock() {
       <h2 class="lesson-finish__title">Sudah selesai membaca?</h2>
       <p class="lesson-finish__text">Tandai selesai supaya progresmu tercatat di perangkat ini. Tandanya bisa kamu cabut kapan saja.</p>
       <button type="button" class="btn btn--primary" data-lesson-done aria-pressed="false">
-        <span class="done-icon" aria-hidden="true">○</span>
+        ${stateIcon('check', 'circle')}
         <span data-done-label data-off="Tandai selesai dibaca" data-on="Selesai dibaca">Tandai selesai dibaca</span>
       </button>
       <p class="lesson-finish__note" data-done-note></p>
@@ -212,9 +213,9 @@ export function lessonArticle(lesson, ctx, { position = 1, related = [] } = {}) 
     </div>
     <div class="edisi__actions">
       <button type="button" class="btn btn--ghost" data-save="${esc(lessonSaveKey(lesson.slug))}" aria-pressed="false">
-        <span class="save-icon" aria-hidden="true">☆</span> <span data-save-label data-off="Simpan materi" data-on="Tersimpan">Simpan materi</span>
+        ${stateIcon('star-solid', 'star')} <span data-save-label data-off="Simpan materi" data-on="Tersimpan">Simpan materi</span>
       </button>
-      <button type="button" class="btn btn--ghost" data-share>Bagikan <span aria-hidden="true">↗</span></button>
+      <button type="button" class="btn btn--ghost" data-share>Bagikan ${icon('arrow-up-right')}</button>
     </div>
     ${refsBlock(lesson, ctx)}
     ${
