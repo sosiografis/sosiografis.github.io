@@ -2,8 +2,8 @@
 
 Jurnal visual masyarakat: membaca gejala sehari-hari dengan kacamata sosiologi, lalu mencetaknya kembali sebagai grafis.
 
-- **Situs:** <https://syaifuddinsholehts.github.io/sosiografis.github.io/>
-- **Dashboard redaksi:** <https://syaifuddinsholehts.github.io/sosiografis.github.io/admin/>
+- **Situs:** <https://sosiografis.github.io/>
+- **Dashboard redaksi:** <https://sosiografis.github.io/admin/>
 
 Situs ini statis dan dihosting gratis di GitHub Pages. Seluruh konten lives in `content/*.json`; dashboard redaksi menyimpan perubahan langsung ke repositori ini lewat GitHub API, lalu GitHub Actions membangun ulang situs dan menerbitkannya.
 
@@ -13,7 +13,7 @@ Buka `/admin/`, lalu hubungkan dengan token GitHub:
 
 1. Buka [pengaturan token GitHub](https://github.com/settings/personal-access-tokens/new) (fine-grained).
 2. **Repository access:** *Only select repositories* → pilih `sosiografis.github.io`.
-3. **Permissions → Repository permissions → Contents:** *Read and write*.
+3. **Permissions → Repository permissions → Contents:** *Read and write* (tambahkan **Issues:** *Read-only* bila repositori privat, supaya Kotak Masuk dapat membaca issue).
 4. Buat token, salin, lalu tempel di dashboard. Token hanya disimpan di browser perangkat itu dan dikirim langsung ke `api.github.com`.
 
 Di dashboard tersedia:
@@ -24,6 +24,7 @@ Di dashboard tersedia:
 | **Edisi** | Daftar, pencarian, filter rubrik dan status; editor slide, Data Bicara (grafik), dan Kutipan Redaksi lengkap dengan pratinjau langsung. |
 | **Pelajaran** | Daftar materi per kategori; editor tujuan belajar, bagian materi, istilah kunci, kuis pilihan ganda, dan rujukan, lengkap dengan pratinjau langsung. |
 | **Surat Pembaca** | Daftar surat, status draf atau terbit, jawaban redaksi. |
+| **Kotak Masuk** | Issue GitHub dari formulir Surat Pembaca (label `surat-pembaca`) yang belum ditutup; satu klik “Jadikan draf surat” membuka editor surat yang sudah terisi nama, asal, dan pertanyaan. |
 | **Rubrik** | Nama, monogram, dan deskripsi rubrik. |
 | **Situs** | Teks masthead, beranda, halaman Tentang, halaman Surat Pembaca, dan footer. |
 | **Media** | Unggah gambar (diperkecil dan dikonversi ke WebP di browser), salin path, hapus. |

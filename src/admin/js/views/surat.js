@@ -3,17 +3,48 @@
 import { h, icon, toast, confirmDialog, clone, withBusy } from '../ui.js';
 import { renderFields } from '../form.js';
 import { createPreview } from '../preview.js';
-import { store, saveLetter, deleteLetter } from '../store.js';
+import { store, saveLetter, deleteLetter, repoUrl } from '../store.js';
 import { BASE, sitePath } from '../base.js';
 import { emptyLetter, validateLetter } from '../../../shared/model.js';
 import { slugify, todayISO, formatDateLong, padNumber } from '../../../shared/text.js';
 import { letterArticle } from '../../../shared/cards.js';
 import { card, badge, issuesBox, saveBar, backLink, emptyState, errorText } from './common.js';
+import { loadInbox, letterForIssue } from '../inbox.js';
 
 const STATUS_OPTIONS = [
   { value: 'draft', label: 'Draf — belum tampil' },
   { value: 'published', label: 'Terbit — tampil di halaman Surat Pembaca' },
 ];
+
+let pendingPrefill = null;
+
+/** Isi awal untuk surat baru (mis. dari Kotak Masuk). Hanya dipakai sekali. */
+export function prefillLetter(data) {
+  pendingPrefill = data || null;
+}
+
+function takePrefill() {
+  const data = pendingPrefill;
+  pendingPrefill = null;
+  return data;
+}
+
+/** Tautan ke issue asal surat (bila ada). */
+function issueLink(number, className = 'adm-btn adm-btn--ghost adm-btn--sm') {
+  return h('a', { class: className, href: `${repoUrl()}/issues/${number}`, target: '_blank', rel: 'noopener noreferrer' }, `Issue #${number}`, icon('external', 14));
+}
+
+/** Kartu kecil di daftar surat: jumlah pertanyaan baru di Kotak Masuk. */
+function inboxCard() {
+  const text = h('p', { class: 'adm-muted' });
+  const update = () => {
+    const pending = store.inbox ? store.inbox.items.filter((issue) => !letterForIssue(issue.number)).length : null;
+    text.textContent = pending == null ? 'Memuat pertanyaan baru…' : pending ? `${pending} pertanyaan baru dari formulir situs menunggu dijawab.` : 'Belum ada pertanyaan baru dari formulir situs.';
+  };
+  update();
+  if (!store.inbox) loadInbox().then(update);
+  return h('div', { class: 'adm-card' }, text, h('div', { class: 'adm-toolbar' }, h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: '#/kotak-masuk' }, icon('inbox', 14), 'Buka Kotak Masuk')));
+}
 
 export function letterListView() {
   const { letters } = store.content;
@@ -29,7 +60,13 @@ export function letterListView() {
         h(
           'div',
           { class: 'adm-row__main' },
-          h('p', { class: 'adm-row__meta' }, badge(letter.status), h('span', {}, `No. ${letter.number} · ${letter.name}${letter.from ? `, ${letter.from}` : ''}`)),
+          h(
+            'p',
+            { class: 'adm-row__meta' },
+            badge(letter.status),
+            h('span', {}, `No. ${letter.number} · ${letter.name}${letter.from ? `, ${letter.from}` : ''}`),
+            letter.issueNumber ? issueLink(letter.issueNumber, 'adm-meta-link') : null,
+          ),
           h('h3', { class: 'adm-row__title' }, h('a', { href: `#/surat/${letter.id}` }, `“${letter.question}”`)),
           h('p', { class: 'adm-row__sub' }, letter.status === 'published' ? `Terbit ${formatDateLong(letter.publishedAt)}` : 'Menunggu jawaban redaksi'),
         ),
@@ -48,7 +85,7 @@ export function letterListView() {
     title: 'Surat Pembaca',
     subtitle: 'Semua surat di content/letters.json.',
     actions: [h('a', { class: 'adm-btn adm-btn--primary', href: '#/surat/baru' }, icon('plus', 16), 'Surat baru')],
-    el: h('div', { class: 'adm-stack' }, list),
+    el: h('div', { class: 'adm-stack' }, inboxCard(), list),
   };
 }
 
@@ -62,8 +99,9 @@ export function letterEditorView({ id, navigate }) {
     };
   }
   let isNew = !original;
+  const prefill = isNew ? takePrefill() : null;
   const nextNumber = padNumber(letters.reduce((m, l) => Math.max(m, parseInt(l.number, 10) || 0), 0) + 1, 2);
-  const draft = clone(original || emptyLetter({ number: nextNumber, status: 'draft' }));
+  const draft = clone(original || emptyLetter({ number: nextNumber, status: 'draft', ...(prefill || {}) }));
   if (isNew) draft.id = '';
 
   let dirty = false;
@@ -108,6 +146,9 @@ export function letterEditorView({ id, navigate }) {
     const res = check();
     issues.update(res);
     bar.saveBtn.disabled = res.errors.length > 0;
+    const issue = Number(draft.issueNumber);
+    issueRef.hidden = !issue;
+    if (issue) issueRef.replaceChildren(issueLink(issue));
     return res;
   }
 
@@ -174,6 +215,7 @@ export function letterEditorView({ id, navigate }) {
         { key: 'name', label: 'Nama pengirim', type: 'text', required: true },
         { key: 'from', label: 'Kota atau kesibukan', type: 'text', hint: 'Mis. “Mahasiswa, Yogyakarta”.' },
         { key: 'publishedAt', label: 'Tanggal terbit', type: 'date', hint: 'Wajib bila status Terbit.' },
+        { key: 'issueNumber', label: 'Nomor issue GitHub', type: 'number', hint: 'Opsional. Issue asal surat ini.' },
       ],
       draft,
       ctx,
@@ -181,7 +223,8 @@ export function letterEditorView({ id, navigate }) {
   );
   publishedAtInput = identity.querySelector('[data-key="publishedAt"] input');
 
-  const topActions = [backLink('#/surat', 'Semua surat')];
+  const issueRef = h('span', { hidden: true });
+  const topActions = [backLink('#/surat', 'Semua surat'), issueRef];
   if (original && original.status === 'published') {
     topActions.push(h('a', { class: 'adm-btn adm-btn--ghost adm-btn--sm', href: sitePath(`surat-pembaca/#surat-${original.number}`), target: '_blank', rel: 'noopener' }, 'Lihat halaman', icon('external', 14)));
   }
@@ -226,7 +269,11 @@ export function letterEditorView({ id, navigate }) {
 
   return {
     title: isNew ? 'Surat baru' : `Surat No. ${original.number}`,
-    subtitle: isNew ? 'Isi formulir, lalu simpan.' : `Dari ${original.name}${original.from ? `, ${original.from}` : ''}`,
+    subtitle: isNew
+      ? prefill?.issueNumber
+        ? `Draf dari issue #${prefill.issueNumber}. Tulis jawaban, lalu simpan.`
+        : 'Isi formulir, lalu simpan.'
+      : `Dari ${original.name}${original.from ? `, ${original.from}` : ''}`,
     actions: topActions,
     el,
     canLeave: async () => {

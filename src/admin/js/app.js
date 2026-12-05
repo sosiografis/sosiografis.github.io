@@ -11,11 +11,14 @@ import {
   loadContent,
   repoUrl,
   actionsUrl,
+  subscribe,
 } from './store.js';
+import { loadInbox, letterForIssue } from './inbox.js';
 import { mediaView } from './media.js';
 import { editionListView, editionEditorView } from './views/edisi.js';
 import { overviewView } from './views/ringkasan.js';
 import { letterListView, letterEditorView } from './views/surat.js';
+import { inboxView } from './views/kotak-masuk.js';
 import { lessonListView, lessonEditorView } from './views/pelajaran.js';
 import { rubricView } from './views/rubrik.js';
 import { siteView } from './views/situs.js';
@@ -29,6 +32,7 @@ const NAV = [
   { id: 'edisi', href: '#/edisi', label: 'Edisi', icon: 'editions', match: /^#\/edisi/ },
   { id: 'pelajaran', href: '#/pelajaran', label: 'Pelajaran', icon: 'book', match: /^#\/pelajaran/ },
   { id: 'surat', href: '#/surat', label: 'Surat Pembaca', icon: 'mail', match: /^#\/surat/ },
+  { id: 'kotak-masuk', href: '#/kotak-masuk', label: 'Kotak Masuk', icon: 'inbox', match: /^#\/kotak-masuk/, count: true },
   { id: 'rubrik', href: '#/rubrik', label: 'Rubrik', icon: 'tag', match: /^#\/rubrik/ },
   { id: 'situs', href: '#/situs', label: 'Situs', icon: 'site', match: /^#\/situs/ },
   { id: 'media', href: '#/media', label: 'Media', icon: 'image', match: /^#\/media/ },
@@ -98,6 +102,7 @@ function loginView({ error = '' } = {}) {
           await connect();
           renderShell();
           await route();
+          loadInbox();
           toast(`Selamat datang, ${store.user?.login || 'redaksi'}.`);
         } catch (err) {
           if (err.status === 401) clearToken();
@@ -150,7 +155,7 @@ function loginView({ error = '' } = {}) {
       { class: 'adm-login__steps' },
       h('li', {}, 'Buka ', h('a', { href: 'https://github.com/settings/personal-access-tokens/new', target: '_blank', rel: 'noopener noreferrer' }, 'pengaturan token GitHub'), '.'),
       h('li', {}, 'Pada “Repository access”, pilih ', h('strong', {}, 'Only select repositories'), ' lalu centang ', h('code', {}, 'sosiografis.github.io'), '.'),
-      h('li', {}, 'Pada “Permissions” → “Repository permissions”, ubah ', h('strong', {}, 'Contents'), ' menjadi ', h('strong', {}, 'Read and write'), '.'),
+      h('li', {}, 'Pada “Permissions” → “Repository permissions”, ubah ', h('strong', {}, 'Contents'), ' menjadi ', h('strong', {}, 'Read and write'), '. Untuk repositori privat, tambahkan juga ', h('strong', {}, 'Issues'), ' → ', h('strong', {}, 'Read-only'), ' agar Kotak Masuk bisa membaca issue.'),
       h('li', {}, 'Buat token, salin, lalu tempel di kolom di atas.'),
     ),
     h(
@@ -197,7 +202,15 @@ function renderShell() {
   const nav = h(
     'nav',
     { class: 'adm-nav', 'aria-label': 'Menu dashboard' },
-    NAV.map((item) => h('a', { class: 'adm-nav__link', href: item.href, dataset: { nav: item.id } }, icon(item.icon, 16), h('span', {}, item.label))),
+    NAV.map((item) =>
+      h(
+        'a',
+        { class: 'adm-nav__link', href: item.href, dataset: { nav: item.id } },
+        icon(item.icon, 16),
+        h('span', {}, item.label),
+        item.count ? h('span', { class: 'adm-nav__count', dataset: { inboxCount: '' }, hidden: true }) : null,
+      ),
+    ),
   );
   const tools = h(
     'div',
@@ -228,6 +241,20 @@ function renderShell() {
   );
   main = h('main', { class: 'adm-main', id: 'adm-main', tabindex: '-1' });
   app.replaceChildren(topbar, main);
+}
+
+function updateInboxCount() {
+  const el = app.querySelector('[data-inbox-count]');
+  if (!el) return;
+  const items = store.inbox?.items;
+  const n = Array.isArray(items) ? items.filter((issue) => !letterForIssue(issue.number)).length : null;
+  if (!n) {
+    el.hidden = true;
+    return;
+  }
+  el.hidden = false;
+  el.textContent = String(n);
+  el.title = `${n} pertanyaan belum dibuatkan surat`;
 }
 
 function updateNav(hash) {
@@ -278,6 +305,8 @@ function resolve(hash) {
     case 'surat':
       if (!second) return () => letterListView();
       return () => letterEditorView({ id: second === 'baru' ? '' : second, navigate });
+    case 'kotak-masuk':
+      return () => inboxView({ navigate });
     case 'rubrik':
       return () => rubricView({ navigate });
     case 'situs':
@@ -336,6 +365,7 @@ async function reload() {
   if (current?.view.canLeave && !(await current.view.canLeave())) return;
   try {
     await loadContent();
+    updateInboxCount();
     toast('Konten dimuat ulang dari GitHub.');
     await route();
   } catch (err) {
@@ -359,6 +389,7 @@ async function logout() {
 
 /* ---------- Mulai ---------- */
 
+subscribe(updateInboxCount);
 window.addEventListener('hashchange', () => route());
 window.addEventListener('beforeunload', (event) => {
   if (current?.view.isDirty?.()) {
@@ -379,6 +410,7 @@ async function boot() {
     if (!location.hash) history.replaceState(null, '', `${location.pathname}${location.search}#/`);
     renderShell();
     await route();
+    loadInbox();
   } catch (err) {
     if (err.status === 401) clearToken();
     renderLogin({ error: `Gagal terhubung otomatis: ${err.message}` });
