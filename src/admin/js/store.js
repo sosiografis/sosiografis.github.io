@@ -5,7 +5,7 @@ import { processImage } from './image.js';
 import { BASE } from './base.js';
 import { normalizeEdition, sortEditions, cleanLetter, sortLetters, normalizeLesson, sortLessons } from '../../shared/model.js';
 
-export const DEFAULT_REPO = 'syaifuddinsholehts/sosiografis.github.io';
+export const DEFAULT_REPO = 'sosiografis/sosiografis.github.io';
 export const DEFAULT_BRANCH = 'main';
 
 const CONFIG_KEY = 'sosiografis:admin';
@@ -34,6 +34,7 @@ export const store = {
   media: [],
   mediaLoaded: false,
   blobs: new Map(), // "img/nama@sha" → Promise<objectURL>
+  inbox: null, // { label, items, error, loadedAt } — issue Surat Pembaca yang belum ditangani
   listeners: new Set(),
 };
 
@@ -86,6 +87,7 @@ export function clearToken() {
   store.sha = {};
   store.media = [];
   store.mediaLoaded = false;
+  store.inbox = null;
   localStorage.removeItem(TOKEN_KEY);
   sessionStorage.removeItem(TOKEN_KEY);
 }

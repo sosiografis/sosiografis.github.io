@@ -114,6 +114,24 @@ export function createClient({ token, repo, branch }) {
     listDir(path) {
       return request(`${repoPath}/contents/${path}?${ref}`);
     },
+    /** Issue repositori (pull request tidak ikut). */
+    async listIssues({ labels = '', state = 'open', perPage = 50 } = {}) {
+      const query = new URLSearchParams({ state, per_page: String(perPage) });
+      if (labels) query.set('labels', labels);
+      const data = await request(`${repoPath}/issues?${query}`);
+      return (Array.isArray(data) ? data : [])
+        .filter((item) => !item.pull_request)
+        .map((item) => ({
+          number: item.number,
+          title: item.title || '',
+          body: item.body || '',
+          url: item.html_url || '',
+          createdAt: item.created_at || '',
+          user: item.user?.login || '',
+          comments: item.comments || 0,
+          labels: (item.labels || []).map((label) => (typeof label === 'string' ? label : label.name)).filter(Boolean),
+        }));
+    },
     /** Commit terakhir di branch. */
     async lastCommit() {
       const data = await request(`${repoPath}/commits?sha=${encodeURIComponent(branch)}&per_page=1`);
