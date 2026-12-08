@@ -36,9 +36,6 @@ export function validateSite(site) {
   });
   if (!(Number(site.home?.archiveCount) >= 1)) errors.push('Jumlah edisi di beranda minimal 1.');
   if (!(site.about?.missions ?? []).filter((m) => String(m).trim()).length) errors.push('Misi minimal satu baris.');
-  (site.about?.schedule ?? []).forEach((row, i) => {
-    if (!row.day?.trim()) errors.push(`Jadwal ${i + 1}: nama hari wajib diisi.`);
-  });
   if (site.lettersPage?.repo && !/^[^/\s]+\/[^/\s]+$/.test(site.lettersPage.repo.trim())) {
     errors.push('Repositori tujuan surat harus berformat “pemilik/nama-repo”.');
   }

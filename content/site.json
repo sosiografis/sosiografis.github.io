@@ -124,67 +124,7 @@
         "badNote": "Klaim tanpa sumber + merendahkan pembaca."
       }
     ],
-    "scheduleLabel": "Jadwal terbit pekanan",
-    "scheduleSubtitle": "Tujuh hari · enam rubrik",
-    "scheduleColumns": [
-      "Hari",
-      "Rubrik",
-      "Instagram",
-      "TikTok",
-      "X"
-    ],
-    "schedule": [
-      {
-        "day": "Senin",
-        "rubric": "kamus-saku",
-        "instagram": "Carousel 7 slide",
-        "tiktok": "—",
-        "x": "Thread 6 tweet"
-      },
-      {
-        "day": "Selasa",
-        "rubric": "bedah-gejala",
-        "instagram": "Reels (repurpose)",
-        "tiktok": "Video 60 dtk",
-        "x": "Kutipan pembuka"
-      },
-      {
-        "day": "Rabu",
-        "rubric": "data-bicara",
-        "instagram": "Infografis",
-        "tiktok": "—",
-        "x": "Gambar + utas pendek"
-      },
-      {
-        "day": "Kamis",
-        "rubric": "surat-pembaca",
-        "instagram": "Story Q&A",
-        "tiktok": "—",
-        "x": "Reply thread"
-      },
-      {
-        "day": "Jumat",
-        "rubric": "bedah-gejala",
-        "instagram": "Reels (repurpose)",
-        "tiktok": "Video 60 dtk",
-        "x": "Thread 5 tweet"
-      },
-      {
-        "day": "Sabtu",
-        "rubric": "jejak-pemikir",
-        "instagram": "Carousel 5 slide",
-        "tiktok": "—",
-        "x": "Thread 5 tweet"
-      },
-      {
-        "day": "Minggu",
-        "rubric": "kutipan-redaksi",
-        "instagram": "Quote card",
-        "tiktok": "—",
-        "x": "Quote card"
-      }
-    ],
-    "scheduleNote": "Sistem edisi: “Edisi” menghitung pekan berjalan sejak unggahan pertama; “No.” menghitung unggahan per rubrik. Contoh: Edisi 003 · Kamus Saku · No. 03.",
+    "rubricsLabel": "Rubrik",
     "channelsLabel": "Di mana membaca",
     "channelsSubtitle": "@sosiografis",
     "channels": [

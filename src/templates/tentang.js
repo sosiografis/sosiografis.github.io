@@ -1,8 +1,7 @@
 // Halaman Tentang.
 
-import { esc, inline, paragraphs, pad, numberWord } from '../shared/text.js';
-import { url, figure } from '../shared/cards.js';
-import { getRubric, rubricHref } from '../shared/model.js';
+import { esc, inline, paragraphs, pad, numberWord, capitalize } from '../shared/text.js';
+import { url, figure, rubricGrid } from '../shared/cards.js';
 import { icon } from '../shared/icons.js';
 
 export function renderTentang(ctx) {
@@ -54,22 +53,7 @@ export function renderTentang(ctx) {
     )
     .join('');
 
-  const columns = a.scheduleColumns ?? ['Hari', 'Rubrik', 'Instagram', 'TikTok', 'X'];
-  const rows = (a.schedule ?? [])
-    .map((row) => {
-      const r = getRubric(ctx.rubrics, row.rubric);
-      const rubricCell = ctx.rubrics.some((x) => x.id === row.rubric)
-        ? `<a href="${esc(url(ctx, rubricHref(r)))}">${esc(r.name)}</a>`
-        : esc(row.rubric);
-      return `<tr>
-        <th scope="row">${esc(row.day)}</th>
-        <td>${rubricCell}</td>
-        <td>${esc(row.instagram)}</td>
-        <td>${esc(row.tiktok)}</td>
-        <td>${esc(row.x)}</td>
-      </tr>`;
-    })
-    .join('');
+  const rubricTitle = `${capitalize(numberWord(ctx.rubrics.length))} rubrik tetap`;
 
   const channels = (a.channels ?? [])
     .map(
@@ -127,18 +111,12 @@ export function renderTentang(ctx) {
     <div class="examples">${examples}</div>
   </section>
 
-  <section class="section schedule">
+  <section class="section rubrics">
     <header class="section__head">
-      <p class="eyebrow">${esc(a.scheduleLabel)}</p>
-      <h2 class="section__title">${esc(a.scheduleSubtitle)}</h2>
+      <p class="eyebrow">${esc(a.rubricsLabel)}</p>
+      <h2 class="section__title">${esc(rubricTitle)}</h2>
     </header>
-    <div class="table-wrap">
-      <table class="table">
-        <thead><tr>${columns.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead>
-        <tbody>${rows}</tbody>
-      </table>
-    </div>
-    <p class="schedule__note">${inline(a.scheduleNote)}</p>
+    ${rubricGrid(ctx)}
   </section>
 
   <section class="section channels">
@@ -154,5 +132,3 @@ export function renderTentang(ctx) {
     <a class="btn btn--ghost" href="${esc(url(ctx, 'surat-pembaca/#kirim'))}">${esc(a.ctaSecondary)}</a>
   </section>`;
 }
-
-export { numberWord };
