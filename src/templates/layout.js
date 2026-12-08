@@ -25,7 +25,7 @@ function masthead(ctx, active, latestEdition) {
   ).join('');
   return `<header class="masthead">
     <div class="masthead__dateline">
-      <span class="masthead__vol">Vol. ${esc(site.volume)} · Edisi ${esc(latestEdition)}</span>
+      <span class="masthead__vol">Vol. ${esc(site.volume)}${latestEdition ? ` · Edisi ${esc(latestEdition)}` : ''}</span>
       <time class="masthead__date" datetime="${iso}">${esc(dateText)}</time>
     </div>
     <div class="masthead__brand">

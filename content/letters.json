@@ -3,7 +3,7 @@
     {
       "id": "raka-debat-media-sosial",
       "number": "03",
-      "status": "published",
+      "status": "draft",
       "name": "Raka",
       "from": "Pekerja kantoran, Jakarta",
       "question": "Kenapa debat di media sosial jarang sekali mengubah pikiran orang?",
@@ -15,7 +15,7 @@
     {
       "id": "bu-sari-masyarakat",
       "number": "02",
-      "status": "published",
+      "status": "draft",
       "name": "Bu Sari",
       "from": "Guru SMA, Semarang",
       "question": "Bagaimana menjelaskan “masyarakat” kepada murid SMA dalam satu kalimat?",
@@ -27,7 +27,7 @@
     {
       "id": "dinda-sosiologi-psikologi",
       "number": "01",
-      "status": "published",
+      "status": "draft",
       "name": "Dinda",
       "from": "Mahasiswa, Yogyakarta",
       "question": "Apa bedanya sosiologi dan psikologi? Dua-duanya kan mempelajari manusia.",

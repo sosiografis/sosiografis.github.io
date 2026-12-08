@@ -180,7 +180,7 @@ async function main() {
   const published = publishedEditions(ctx.editions);
   const lessons = publishedLessons(ctx.lessons);
   const lessonGroups = groupLessonsByCategory(lessons);
-  const latestEdition = latestEditionNumber(published);
+  const latestEdition = published.length ? latestEditionNumber(published) : '';
   const base = site.url.replace(/\/$/, '');
   const lastmod = published[0]?.date ?? new Date().toISOString().slice(0, 10);
 

@@ -51,7 +51,7 @@ export function renderSurat(ctx) {
         <p class="eyebrow">${esc(p.answeredTitle)}</p>
         <h2 class="section__title">${pad(letters.length)} surat</h2>
       </header>
-${items}
+${letters.length ? items : '<p class="archive__empty">Belum ada surat yang dijawab redaksi.</p>'}
     </div>
   </section>`;
 }

@@ -56,10 +56,14 @@ export function renderArsip(ctx, rubricId = '') {
       </div>
     </div>
     <p class="archive__count"><span data-visible-count>${visible}</span> edisi</p>
-    <div class="cards cards--archive" id="arsip-daftar">
+    ${
+      published.length
+        ? `<div class="cards cards--archive" id="arsip-daftar">
 ${items}
     </div>
-    <p class="archive__empty" hidden>Tidak ada edisi yang cocok dengan pilihanmu.</p>
+    <p class="archive__empty" hidden>Tidak ada edisi yang cocok dengan pilihanmu.</p>`
+        : `<p class="archive__empty">Belum ada edisi${rubric ? ' di rubrik ini' : ''}. Edisi baru ditambahkan lewat dashboard redaksi.</p>`
+    }
   </section>`;
 }
 
