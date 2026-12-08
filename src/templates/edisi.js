@@ -2,7 +2,7 @@
 
 import { esc, inline, formatDateShort, pad, paragraphs } from '../shared/text.js';
 import { url, coverSlide, contentSlide, quoteCard, editionCard, referenceList } from '../shared/cards.js';
-import { getRubric, slideCount, relatedEditions } from '../shared/model.js';
+import { getRubric, rubricHref, slideCount, relatedEditions } from '../shared/model.js';
 import { renderChart } from '../shared/chart.js';
 import { icon, stateIcon } from '../shared/icons.js';
 
@@ -63,7 +63,7 @@ export function renderEdition(ed, ctx) {
     <nav class="crumb" aria-label="Remah roti">
       <a href="${esc(url(ctx, 'arsip/'))}">Arsip</a>
       <span aria-hidden="true">/</span>
-      <a href="${esc(url(ctx, `arsip/${r.id}/`))}">${esc(r.name)}</a>
+      <a href="${esc(url(ctx, rubricHref(r)))}">${esc(r.name)}</a>
       <span class="crumb__date">Edisi ${esc(ed.edition)} · No. ${esc(ed.number)} · ${esc(formatDateShort(ed.date))}</span>
     </nav>
     ${chart}

@@ -22,6 +22,14 @@ export const CHART_TYPES = [
 
 const FALLBACK_RUBRIC = { id: 'lainnya', name: 'Lainnya', monogram: '•', description: '' };
 
+/**
+ * Rubrik khusus: di luar rubrik tetap. Edisinya tampil di beranda dan arsip,
+ * tetapi rubrik ini tidak masuk kisi "rubrik tetap" di beranda dan halaman Tentang.
+ */
+export const SPECIAL_RUBRICS = [
+  { id: 'perkenalan', name: 'Perkenalan', monogram: 'P', description: 'Edisi pengantar Sosiografis: siapa kami, kenapa ada, dan cara kami membaca masyarakat.', special: true },
+];
+
 /** Rubrik Pelajaran: materinya disimpan di content/lessons.json, bukan di editions.json. */
 export const LESSON_RUBRIC_ID = 'pelajaran';
 
@@ -41,19 +49,29 @@ export function rubricMap(rubrics = []) {
 }
 
 export function getRubric(rubrics, id) {
-  return rubricMap(rubrics).get(id) ?? FALLBACK_RUBRIC;
+  return rubricMap([...SPECIAL_RUBRICS, ...rubrics]).get(id) ?? FALLBACK_RUBRIC;
 }
 
 /** Rubrik yang isinya berupa edisi (punya halaman arsip). */
 export function isEditionRubric(rubric) {
-  return Boolean(rubric) && !rubric.external && rubric.id !== 'surat-pembaca' && rubric.id !== LESSON_RUBRIC_ID;
+  return Boolean(rubric) && !rubric.external && !rubric.special && rubric.id !== 'surat-pembaca' && rubric.id !== LESSON_RUBRIC_ID;
 }
 
-/** Halaman utama sebuah rubrik, relatif terhadap akar situs. */
+/** Rubrik yang boleh dipakai sebuah edisi: rubrik tetap (yang punya halaman arsip) + rubrik khusus. */
+export function editionRubrics(rubrics = []) {
+  return [...rubrics.filter(isEditionRubric), ...SPECIAL_RUBRICS];
+}
+
+/**
+ * Halaman utama sebuah rubrik, relatif terhadap akar situs.
+ * Rubrik khusus (mis. Perkenalan) tidak punya halaman arsip sendiri:
+ * arahkan ke arsip dengan filter nama rubriknya.
+ */
 export function rubricHref(rubric) {
   if (!rubric) return 'arsip/';
   if (rubric.id === LESSON_RUBRIC_ID) return 'pelajaran/';
   if (rubric.external || rubric.id === 'surat-pembaca') return 'surat-pembaca/';
+  if (rubric.special) return `arsip/?q=${encodeURIComponent(rubric.name)}`;
   return `arsip/${rubric.id}/`;
 }
 
@@ -78,7 +96,10 @@ export function slideCount(edition) {
 export function editionText(edition) {
   if (!edition) return '';
   const parts = [edition.title, edition.summary];
-  for (const s of edition.slides ?? []) parts.push(s.heading, s.body);
+  for (const s of edition.slides ?? []) {
+    parts.push(s.heading, s.body);
+    for (const p of s.pairs ?? []) parts.push(p.label, p.title, p.text);
+  }
   if (edition.quote) {
     parts.push(edition.quote.text, edition.quote.meaning, edition.quote.everyday);
   }
@@ -149,7 +170,7 @@ export function emptyEdition(overrides = {}) {
     summary: '',
     status: 'published',
     featured: false,
-    cover: { image: '', alt: '', caption: '' },
+    cover: { image: '', alt: '', caption: '', wide: false },
     slides: [{ heading: '', body: '' }],
     quote: { text: '', author: '', source: '', note: 'Terjemahan redaksi', meaning: '', everyday: '' },
     chart: { type: 'bar', title: '', unit: '', series: [{ label: '', value: 0, display: '' }], source: '' },
@@ -186,7 +207,17 @@ export function normalizeEdition(raw = {}) {
     cover: { ...base.cover, ...(raw.cover || {}) },
     quote: { ...base.quote, ...(raw.quote || {}) },
     chart: { ...base.chart, ...(raw.chart || {}) },
-    slides: Array.isArray(raw.slides) ? raw.slides.map((s) => ({ heading: s?.heading ?? '', body: s?.body ?? '' })) : [],
+    slides: Array.isArray(raw.slides)
+      ? raw.slides.map((s) => ({
+          heading: s?.heading ?? '',
+          body: s?.body ?? '',
+          label: s?.label ?? '',
+          marginalia: s?.marginalia ?? '',
+          pairs: Array.isArray(s?.pairs)
+            ? s.pairs.map((p) => ({ label: p?.label ?? '', title: p?.title ?? '', text: p?.text ?? '' }))
+            : [],
+        }))
+      : [],
     references: Array.isArray(raw.references) ? raw.references.map((r) => ({ text: r?.text ?? '', url: r?.url ?? '' })) : [],
     tags: Array.isArray(raw.tags) ? raw.tags.filter(Boolean) : [],
   };
@@ -220,8 +251,18 @@ export function cleanEdition(raw) {
       image: (ed.cover.image || '').trim(),
       alt: (ed.cover.alt || '').trim(),
       caption: (ed.cover.caption || '').trim(),
+      ...(ed.cover.wide ? { wide: true } : {}),
     },
-    slides: ed.slides.map((s) => ({ heading: s.heading.trim(), body: s.body.trim() })),
+    slides: ed.slides.map((s) => {
+      const slide = { heading: s.heading.trim(), body: s.body.trim() };
+      if (s.label) slide.label = s.label.trim();
+      if (s.marginalia) slide.marginalia = s.marginalia.trim();
+      const pairs = (s.pairs ?? [])
+        .map((p) => ({ label: p.label.trim(), title: p.title.trim(), text: p.text.trim() }))
+        .filter((p) => p.label || p.title || p.text);
+      if (pairs.length) slide.pairs = pairs;
+      return slide;
+    }),
     quote: null,
     chart: null,
     references: ed.references
@@ -265,7 +306,7 @@ export function validateEdition(raw, { rubrics = [], editions = [] } = {}) {
   else if (!SLUG_RE.test(ed.slug)) errors.push('Slug hanya boleh huruf kecil, angka, dan tanda hubung.');
   else if (editions.some((e) => e.slug === ed.slug)) errors.push(`Slug “${ed.slug}” sudah dipakai edisi lain.`);
   if (!ed.rubric) errors.push('Rubrik wajib dipilih.');
-  else if (!rubrics.some((r) => r.id === ed.rubric)) errors.push('Rubrik tidak dikenal.');
+  else if (!editionRubrics(rubrics).some((r) => r.id === ed.rubric)) errors.push('Rubrik tidak dikenal.');
   if (!ed.date || !DATE_RE.test(ed.date) || !parseDate(ed.date)) errors.push('Tanggal wajib diisi (format YYYY-MM-DD).');
   if (!/^\d+$/.test(String(ed.edition ?? ''))) errors.push('Nomor edisi harus berupa angka.');
   if (!/^\d+$/.test(String(ed.number ?? ''))) errors.push('Nomor rubrik harus berupa angka.');

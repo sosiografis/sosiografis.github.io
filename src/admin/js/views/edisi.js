@@ -15,6 +15,7 @@ import {
   suggestEditionNo,
   suggestRubricNo,
   getRubric,
+  editionRubrics,
   slideCount,
   readingTime,
 } from '../../../shared/model.js';
@@ -48,7 +49,7 @@ export function editionListView() {
     'select',
     { class: 'adm-input', 'aria-label': 'Filter rubrik' },
     h('option', { value: 'all' }, 'Semua rubrik'),
-    rubrics.map((r) => h('option', { value: r.id }, r.name)),
+    editionRubrics(rubrics).map((r) => h('option', { value: r.id }, r.name)),
   );
   const statusSel = h(
     'select',
@@ -137,7 +138,7 @@ export function editionListView() {
 
 export function editionEditorView({ slug, navigate }) {
   const { editions, rubrics, site } = store.content;
-  const rubricChoices = rubrics.filter((r) => !r.external);
+  const rubricChoices = editionRubrics(rubrics);
   let original = slug ? editions.find((e) => e.slug === slug) : null;
   if (slug && !original) {
     return {
@@ -242,12 +243,40 @@ export function editionEditorView({ slug, navigate }) {
           fields: [
             { key: 'heading', label: 'Judul slide', type: 'text', wide: true },
             {
+              key: 'label',
+              label: 'Label slide',
+              type: 'text',
+              hint: 'Opsional. Tampil sebagai kicker “01 · Label”. Kosong = rubrik · no.',
+            },
+            {
+              key: 'marginalia',
+              label: 'Catatan pinggir',
+              type: 'text',
+              hint: 'Opsional. Satu catatan miring di atas judul, mis. “imajinasi sosiologis”.',
+            },
+            {
               key: 'body',
               label: 'Isi slide',
               type: 'textarea',
-              rows: 4,
+              rows: 6,
               wide: true,
-              hint: 'Pisahkan paragraf dengan baris kosong. **tebal** dan *miring* didukung.',
+              hint: 'Paragraf dipisah baris kosong. Daftar bernomor: “01. **LABEL** teks”. Kotak tinta: “> **LABEL** teks”. **tebal** dan *miring* didukung.',
+            },
+            {
+              key: 'pairs',
+              label: 'Kartu pendamping',
+              type: 'list',
+              itemLabel: 'Kartu',
+              layout: 'row',
+              itemTitle: 'title',
+              addLabel: 'Tambah kartu',
+              hint: 'Opsional. Dua kartu tampil berdampingan dengan tanda +; tiga kartu atau lebih jadi kisi dua kolom.',
+              wide: true,
+              fields: [
+                { key: 'label', label: 'Label', type: 'text' },
+                { key: 'title', label: 'Judul', type: 'text' },
+                { key: 'text', label: 'Teks', type: 'text' },
+              ],
             },
           ],
         },
@@ -453,6 +482,14 @@ export function editionEditorView({ slug, navigate }) {
               { key: 'image', label: 'Gambar', type: 'image', wide: true },
               { key: 'alt', label: 'Teks alternatif', type: 'text', hint: 'Deskripsi singkat untuk pembaca layar.', wide: true },
               { key: 'caption', label: 'Keterangan gambar', type: 'text', hint: 'Tampil sebagai “Gbr. 1 — …”.', wide: true },
+              {
+                key: 'wide',
+                label: 'Gambar lebar (banner)',
+                type: 'checkbox',
+                checkLabel: 'Pakai rasio banner 16:5, bukan 3:2',
+                hint: 'Untuk gambar panorama seperti sampul edisi perkenalan.',
+                wide: true,
+              },
             ],
             draft.cover,
             ctx,

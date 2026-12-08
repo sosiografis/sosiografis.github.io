@@ -10,11 +10,18 @@ import { icon } from '../shared/icons.js';
 function hero(ed, ctx) {
   const r = getRubric(ctx.rubrics, ed.rubric);
   const media = ed.cover?.image
-    ? figure(ed.cover.image, { alt: ed.cover.alt || ed.title, caption: ed.cover.caption, className: 'hero__figure', eager: true, base: ctx.base })
+    ? figure(ed.cover.image, {
+        alt: ed.cover.alt || ed.title,
+        caption: ed.cover.caption,
+        className: 'hero__figure',
+        eager: true,
+        base: ctx.base,
+        wide: Boolean(ed.cover.wide),
+      })
     : stamp({ className: 'stamp stamp--tilted' });
   // Marginalia: catatan pinggir redaksi, satu per kanvas.
   const marginalia = ed.kicker ? `<p class="marginalia">${icon('arrow-down-right')}${inline(ed.kicker)}</p>` : '';
-  return `<section class="hero">
+  return `<section class="hero${ed.cover?.wide ? ' hero--wide' : ''}">
     <div class="hero__text">
       <div class="hero__top">
         <p class="eyebrow">Edisi ${esc(ed.edition)} · ${esc(r.name)} · No. ${esc(ed.number)}</p>
