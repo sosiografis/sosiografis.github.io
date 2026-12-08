@@ -1502,7 +1502,9 @@ mark {
 }
 .deck__track {
   display: flex;
-  align-items: stretch;
+  /* Tiap slide setinggi isinya sendiri: slide yang isinya sedikit tidak
+     disamakan dengan slide terpanjang (dulu menyisakan ruang kosong besar). */
+  align-items: flex-start;
   gap: clamp(1rem, 3vw, 2.5rem);
   padding: 0 calc(50% - var(--slide-w) / 2);
 }
@@ -1771,9 +1773,23 @@ mark {
   font-size: 0.8125rem;
   line-height: 1.3;
 }
+/* Di ponsel kartu tetap dua kolom: satu kolom membuat slide tujuh rubrik
+   jauh lebih tinggi daripada slide lain, sehingga semua slide ikut memanjang
+   dan menyisakan ruang kosong besar. */
 @media (max-width: 30rem) {
   .slide__grid {
-    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+  .slide__grid .slide__pair {
+    padding: 0.4rem 0.5rem;
+    gap: 0.1rem;
+  }
+  .slide__grid .slide__pair-title {
+    font-size: 0.98rem;
+  }
+  .slide__grid .slide__pair-text {
+    font-size: 0.78rem;
+    line-height: 1.28;
   }
 }
 /* Kotak penutup: bidang tinta dengan label mono dan teks Fraunces. */
@@ -1951,6 +1967,11 @@ mark {
   max-width: var(--container);
   margin: 0 auto;
   padding: 0 var(--gutter);
+}
+.deck.is-list .deck__track {
+  /* Tiap kartu setinggi isinya sendiri, tidak dipaksa sama dengan kartu
+     terpanjang di barisnya. */
+  align-items: start;
 }
 .deck.is-list .slide {
   width: auto;
