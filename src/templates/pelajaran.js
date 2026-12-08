@@ -49,7 +49,7 @@ export function renderPelajaran(ctx, activeCategory = '') {
 
   return `<section class="page-head">
     ${head}
-    ${summaryBlock(shown.length, Boolean(active))}
+    ${lessons.length ? summaryBlock(shown.length, Boolean(active)) : ''}
   </section>
   <section class="archive" data-lessons data-active="${esc(active ? active.category.id : 'all')}">
     <div class="archive__controls">

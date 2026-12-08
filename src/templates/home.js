@@ -103,6 +103,7 @@ function lettersSection(letter, ctx) {
 }
 
 function archiveSection(list, ctx) {
+  if (!list.length) return '';
   const h = ctx.site.home;
   const n = Math.max(1, parseInt(h.archiveCount, 10) || 8);
   const rows = list.slice(0, n).map((ed) => editionRow(ed, ctx)).join('');

@@ -10,7 +10,7 @@
       "title": "81,72% Sudah Daring. Siapa yang Belum?",
       "kicker": "",
       "summary": "Survei APJII 2026 mencatat 235 juta pengguna internet. Sosiologi mengajak melihat sisanya — dan melihat lebih dari sekadar sinyal.",
-      "status": "published",
+      "status": "draft",
       "featured": false,
       "cover": {
         "image": "",
@@ -95,7 +95,7 @@
       "title": "Pamer di Media Sosial: Kenapa Terasa Perlu?",
       "kicker": "",
       "summary": "Jauh sebelum ada unggahan liburan, seorang pemikir sudah menjelaskan kenapa orang membeli untuk dilihat.",
-      "status": "published",
+      "status": "draft",
       "featured": false,
       "cover": {
         "image": "",
@@ -149,7 +149,7 @@
       "title": "Habitus",
       "kicker": "istilah Pierre Bourdieu",
       "summary": "Selera bukan sekadar selera — ia jejak lingkungan yang mengendap jadi kebiasaan.",
-      "status": "published",
+      "status": "draft",
       "featured": true,
       "cover": {
         "image": "img/kerumunan.webp",
@@ -212,7 +212,7 @@
       "title": "Kutipan: C. Wright Mills",
       "kicker": "",
       "summary": "Hidup seseorang maupun sejarah suatu masyarakat tak dapat dipahami tanpa memahami keduanya.",
-      "status": "published",
+      "status": "draft",
       "featured": false,
       "cover": {
         "image": "",
@@ -251,7 +251,7 @@
       "title": "Selo Soemardjan: Perubahan Sosial",
       "kicker": "",
       "summary": "Sosiolog yang membaca perubahan masyarakat dari Yogyakarta — dan ikut membangun sosiologi di Indonesia.",
-      "status": "published",
+      "status": "draft",
       "featured": false,
       "cover": {
         "image": "",
@@ -305,7 +305,7 @@
       "title": "Kenapa Kita Ikut Tren Tanpa Diminta?",
       "kicker": "",
       "summary": "Dari minuman viral sampai potongan rambut: ikut tren adalah cara menjadi sama dan berbeda sekaligus.",
-      "status": "published",
+      "status": "draft",
       "featured": false,
       "cover": {
         "image": "",
@@ -359,7 +359,7 @@
       "title": "Rasio Gini 0,368: Kemiskinan Turun, Jarak Melebar",
       "kicker": "",
       "summary": "Pada Maret 2026 jumlah penduduk miskin turun, tetapi ketimpangan pengeluaran naik tipis. Dua angka, dua cerita.",
-      "status": "published",
+      "status": "draft",
       "featured": false,
       "cover": {
         "image": "",
@@ -439,7 +439,7 @@
       "title": "Grup WA Keluarga: Satu Ruang, Banyak Panggung",
       "kicker": "",
       "summary": "Kenapa membalas pesan di grup keluarga terasa lebih rumit daripada di grup teman?",
-      "status": "published",
+      "status": "draft",
       "featured": false,
       "cover": {
         "image": "img/keluarga.webp",
@@ -497,7 +497,7 @@
       "title": "Norma",
       "kicker": "",
       "summary": "Aturan yang tak pernah kamu tanda tangani, tapi kamu patuhi setiap hari.",
-      "status": "published",
+      "status": "draft",
       "featured": false,
       "cover": {
         "image": "",
@@ -555,7 +555,7 @@
       "title": "Kutipan: Émile Durkheim",
       "kicker": "",
       "summary": "Aturan pertama dan paling mendasar: perlakukan fakta sosial sebagai benda.",
-      "status": "published",
+      "status": "draft",
       "featured": false,
       "cover": {
         "image": "",
@@ -594,7 +594,7 @@
       "title": "Durkheim: Fakta Sosial",
       "kicker": "",
       "summary": "Satu tokoh, satu gagasan: ada kekuatan di luar diri kita yang ikut mengatur cara kita bertindak.",
-      "status": "published",
+      "status": "draft",
       "featured": false,
       "cover": {
         "image": "",
@@ -644,7 +644,7 @@
       "title": "Angkringan: Ruang Publik",
       "kicker": "",
       "summary": "Di bangku kayu itu, mahasiswa, pegawai, dan tukang becak duduk sama rendah. Sosiologi punya nama untuk tempat seperti ini.",
-      "status": "published",
+      "status": "draft",
       "featured": false,
       "cover": {
         "image": "img/angkringan.webp",
@@ -702,7 +702,7 @@
       "title": "Hampir Enam dari Sepuluh Pekerja Kita Informal",
       "kicker": "",
       "summary": "BPS mencatat 57,93% penduduk bekerja berada di kegiatan informal per Agustus 2026. Apa artinya buat masa depanmu?",
-      "status": "published",
+      "status": "draft",
       "featured": false,
       "cover": {
         "image": "",
@@ -783,7 +783,7 @@
       "title": "Kenapa Kita Ikut Antre Tanpa Disuruh?",
       "kicker": "",
       "summary": "Norma bekerja diam-diam. Sosiologi membocorkannya.",
-      "status": "published",
+      "status": "draft",
       "featured": false,
       "cover": {
         "image": "img/antre.webp",
@@ -841,7 +841,7 @@
       "title": "Imajinasi Sosiologis",
       "kicker": "",
       "summary": "Cara melihat bahwa masalah pribadimu sering kali berakar pada persoalan bersama.",
-      "status": "published",
+      "status": "draft",
       "featured": false,
       "cover": {
         "image": "img/jendela.webp",

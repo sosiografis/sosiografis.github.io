@@ -2,7 +2,7 @@
   "lessons": [
     {
       "slug": "sosiologi-membaca-yang-biasa",
-      "status": "published",
+      "status": "draft",
       "category": "Pengantar",
       "order": 1,
       "level": "Kelas X",
@@ -133,7 +133,7 @@
     },
     {
       "slug": "penelitian-sosial-kuantitatif-kualitatif-campuran",
-      "status": "published",
+      "status": "draft",
       "category": "Pengantar",
       "order": 2,
       "level": "Kelas X",
@@ -247,7 +247,7 @@
     },
     {
       "slug": "tindakan-sosial-dan-interaksi-sosial",
-      "status": "published",
+      "status": "draft",
       "category": "Konsep Dasar",
       "order": 1,
       "level": "Kelas X",
@@ -365,7 +365,7 @@
     },
     {
       "slug": "sosialisasi-belajar-menjadi-kita",
-      "status": "published",
+      "status": "draft",
       "category": "Konsep Dasar",
       "order": 2,
       "level": "Kelas XI",
@@ -492,7 +492,7 @@
     },
     {
       "slug": "kemiskinan-bukan-sekadar-kurang-uang",
-      "status": "published",
+      "status": "draft",
       "category": "Sosiologi Tematik",
       "order": 1,
       "level": "Kelas XI",
@@ -610,7 +610,7 @@
     },
     {
       "slug": "kriminalitas-mengapa-orang-melanggar-aturan",
-      "status": "published",
+      "status": "draft",
       "category": "Sosiologi Tematik",
       "order": 2,
       "level": "Kelas XI",
@@ -729,7 +729,7 @@
     },
     {
       "slug": "agama-sebagai-fakta-sosial",
-      "status": "published",
+      "status": "draft",
       "category": "Sosiologi Agama",
       "order": 1,
       "level": "Lintas kelas",
