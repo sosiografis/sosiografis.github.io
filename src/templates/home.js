@@ -1,8 +1,8 @@
 // Halaman beranda.
 
-import { esc, inline, formatDateShort, pad, numberWord } from '../shared/text.js';
-import { url, figure, monogram, letterArticle, editionRow, titleSize } from '../shared/cards.js';
-import { getRubric, slideCount, readingTime, publishedEditions, publishedLetters, publishedLessons, rubricHref, LESSON_RUBRIC_ID } from '../shared/model.js';
+import { esc, inline, formatDateShort, numberWord } from '../shared/text.js';
+import { url, figure, letterArticle, editionRow, titleSize, rubricGrid } from '../shared/cards.js';
+import { getRubric, slideCount, readingTime, publishedEditions, publishedLetters } from '../shared/model.js';
 import { renderChart } from '../shared/chart.js';
 import { logoUrl, stamp } from '../shared/brand.js';
 import { icon } from '../shared/icons.js';
@@ -31,35 +31,14 @@ function hero(ed, ctx) {
   </section>`;
 }
 
-function rubricsSection(ctx, published) {
+function rubricsSection(ctx) {
   const count = ctx.rubrics.length;
-  const items = ctx.rubrics
-    .map((r) => {
-      const isLetters = r.external || r.id === 'surat-pembaca';
-      const isLessons = r.id === LESSON_RUBRIC_ID;
-      const n = isLessons
-        ? publishedLessons(ctx.lessons).length
-        : isLetters
-          ? publishedLetters(ctx.letters).length
-          : published.filter((e) => e.rubric === r.id).length;
-      const href = rubricHref(r);
-      const unit = isLessons ? 'pelajaran' : isLetters ? 'surat' : 'edisi';
-      return `<li class="rubric">
-        <a class="rubric__link" href="${esc(url(ctx, href))}">
-          ${monogram(r, 'monogram--lg')}
-          <span class="rubric__name">${esc(r.name)}</span>
-          <span class="rubric__desc">${inline(r.description)}</span>
-          <span class="rubric__count">${pad(n)} ${unit} ${icon('arrow-right')}</span>
-        </a>
-      </li>`;
-    })
-    .join('');
   return `<section class="section rubrics">
     <header class="section__head">
       <p class="eyebrow">${esc(numberWord(count))} rubrik tetap</p>
       <h2 class="section__title">${esc(ctx.site.home.rubricsTitle)}</h2>
     </header>
-    <ul class="rubric-grid">${items}</ul>
+    ${rubricGrid(ctx)}
   </section>`;
 }
 
@@ -147,7 +126,7 @@ export function renderHome(ctx) {
   const letter = publishedLetters(ctx.letters)[0];
   const parts = [];
   if (featured) parts.push(hero(featured, ctx));
-  parts.push(rubricsSection(ctx, published));
+  parts.push(rubricsSection(ctx));
   parts.push(aboutSection(ctx));
   if (data) parts.push(dataSection(data, ctx));
   if (quote) parts.push(quoteSection(quote, ctx));

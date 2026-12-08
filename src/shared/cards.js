@@ -1,7 +1,7 @@
 // Komponen HTML bersama — dipakai build (Node) dan dashboard admin (pratinjau).
 
 import { esc, inline, paragraphs, formatDateShort, formatDateLong, pad } from './text.js';
-import { getRubric, slideCount } from './model.js';
+import { getRubric, slideCount, publishedEditions, publishedLetters, publishedLessons, rubricHref, LESSON_RUBRIC_ID } from './model.js';
 import { rubricMark, stamp } from './brand.js';
 import { icon, stateIcon } from './icons.js';
 
@@ -23,6 +23,35 @@ export function titleSize(title) {
 export function monogram(rubric, className = '') {
   const cls = `monogram${className ? ` ${className}` : ''}`;
   return rubricMark(rubric.id, rubric.monogram, { className: cls, small: className.includes('--sm') });
+}
+
+/**
+ * Kisi rubrik: mark, nama, deskripsi, jumlah isi, dan tautan ke arsip rubrik.
+ * Dipakai di beranda dan halaman Tentang.
+ */
+export function rubricGrid(ctx) {
+  const published = publishedEditions(ctx.editions);
+  const items = (ctx.rubrics ?? [])
+    .map((r) => {
+      const isLetters = r.external || r.id === 'surat-pembaca';
+      const isLessons = r.id === LESSON_RUBRIC_ID;
+      const n = isLessons
+        ? publishedLessons(ctx.lessons).length
+        : isLetters
+          ? publishedLetters(ctx.letters).length
+          : published.filter((e) => e.rubric === r.id).length;
+      const unit = isLessons ? 'pelajaran' : isLetters ? 'surat' : 'edisi';
+      return `<li class="rubric">
+        <a class="rubric__link" href="${esc(url(ctx, rubricHref(r)))}">
+          ${monogram(r, 'monogram--lg')}
+          <span class="rubric__name">${esc(r.name)}</span>
+          <span class="rubric__desc">${inline(r.description)}</span>
+          <span class="rubric__count">${pad(n)} ${unit} ${icon('arrow-right')}</span>
+        </a>
+      </li>`;
+    })
+    .join('');
+  return `<ul class="rubric-grid">${items}</ul>`;
 }
 
 export function figure(src, { alt = '', caption = '', number = 1, className = '', eager = false, base = '/' } = {}) {

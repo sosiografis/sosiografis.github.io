@@ -126,6 +126,12 @@ export function numberWord(n) {
   return NUMBER_WORDS[n] ?? String(n);
 }
 
+/** Huruf pertama menjadi kapital: "tujuh rubrik" → "Tujuh rubrik". */
+export function capitalize(value) {
+  const s = String(value ?? '');
+  return s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+}
+
 /** "01", "02", … */
 export function padNumber(value, length = 2) {
   const n = parseInt(String(value ?? '').replace(/\D/g, ''), 10);
