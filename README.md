@@ -37,6 +37,22 @@ Setiap tombol simpan membuat satu commit di branch `main`. Deploy berjalan otoma
 - `**tebal**` dan `*miring*` didukung di judul slide, isi slide, ringkasan, jawaban surat, dan isi bagian materi.
 - Setiap edisi sebaiknya memiliki rujukan: nama, tahun, judul, dan tautan sumber.
 
+### Blok slide
+
+Selain paragraf biasa, isi slide bisa memuat tiga blok khusus:
+
+| Tulis | Tampil |
+| --- | --- |
+| `01. **Fenomena** Kita antre walau tak ada yang menyuruh.` (satu blok, satu baris per poin) | Daftar bernomor: angka di kotak tinta, label mono merah, teks di sebelahnya. |
+| `> **Punya pertanyaan?** Kirim lewat Surat Pembaca.` | Kotak tinta penutup, label mono merah di atas teks Fraunces. |
+| `> C. Wright Mills, *The Sociological Imagination* (1959).` | Kotak tinta tanpa label, untuk kutipan atau sumber. |
+
+Field tambahan per slide (opsional): `label` (kicker “01 · Label”, mengganti “Rubrik · No.”), `marginalia` (catatan miring di atas judul), dan `pairs` (kartu pendamping `{ label, title, text }` — dua kartu tampil berdampingan dengan tanda +, tiga kartu atau lebih menjadi kisi dua kolom). Sampul bisa memakai `cover.wide: true` untuk gambar panorama (rasio 16:5, bukan 3:2).
+
+### Rubrik khusus
+
+Rubrik tetap (Kamus Saku, Bedah Gejala, Data Bicara, Jejak Pemikir, Kutipan Redaksi) punya halaman arsip sendiri; Pelajaran dan Surat Pembaca punya halaman tersendiri. Di luar itu ada **rubrik khusus** yang tidak masuk kisi “tujuh rubrik tetap” di beranda dan Tentang, tetapi edisinya tetap tampil di beranda dan arsip: saat ini `perkenalan` (*Perkenalan*, edisi pengantar). Daftarnya ada di `SPECIAL_RUBRICS` (`src/shared/model.js`).
+
 ## Rubrik Pelajaran
 
 Rubrik **Pelajaran** berisi materi sosiologi yang disusun sistematis sesuai kurikulum. Materinya disimpan di `content/lessons.json` (berbeda dari `content/editions.json`) dan diterbitkan sebagai halaman `/pelajaran/`, `/pelajaran/kategori/<id>/`, dan `/pelajaran/<slug>/`.

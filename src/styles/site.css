@@ -425,6 +425,11 @@ mark {
   border: 2px solid var(--ink);
   background: var(--paper-lo);
 }
+/* Gambar lebar (16:5): tidak dipotong menjadi 3:2. */
+.figure--wide img {
+  aspect-ratio: 16 / 5;
+}
+
 /* Caption: Space Mono Italic, selalu diawali "Gbr. n —". */
 .figure figcaption {
   margin-top: 0.65rem;
@@ -716,6 +721,21 @@ mark {
 .hero__media .stamp {
   --stamp-size: min(100%, 22rem);
   margin: 0 auto;
+}
+/* Sampul panorama: gambar pindah ke bawah teks dan melebar penuh. */
+.hero--wide {
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+.hero--wide .hero__media {
+  order: 1;
+  margin-top: clamp(1rem, 2.5vw, 2rem);
+}
+.hero--wide .hero__title {
+  font-size: clamp(2.9rem, 7.5vw, 6.5rem);
+}
+.hero--wide .hero__summary {
+  max-width: 48ch;
 }
 
 /* ---------- Rubrik ---------- */
@@ -1349,6 +1369,10 @@ mark {
   border: 2px solid var(--ink);
   background: var(--paper-lo);
 }
+/* Gambar sampul panorama: kartu memakai rasio yang lebih lebar. */
+.card__thumb--wide {
+  aspect-ratio: 16 / 9;
+}
 .card__img {
   display: block;
   width: 100%;
@@ -1616,6 +1640,171 @@ mark {
 .slide__text + .slide__text {
   margin-top: 0.75rem;
 }
+/* Daftar bernomor: angka di kotak tinta, label mono merah, teks grotesk. */
+.slide__items {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.slide__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, auto) minmax(0, 1fr);
+  border: 1.5px solid var(--ink);
+  background: var(--paper-hi);
+}
+.slide__item-num {
+  display: grid;
+  place-items: center;
+  min-width: 2.25rem;
+  padding: 0.4rem 0.35rem;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 0.875rem/1 var(--font-mono);
+}
+.slide__item-label {
+  display: flex;
+  align-items: center;
+  padding: 0.4rem 0.6rem;
+  border-right: 1.5px solid var(--ink);
+  font: 700 0.6875rem/1.25 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.slide__item-text {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.9375rem;
+  line-height: 1.38;
+}
+/* Layar sempit: label naik ke atas teks supaya teks tetap lega. */
+@media (max-width: 40rem) {
+  .slide__item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .slide__item-num {
+    grid-row: 1 / span 2;
+  }
+  .slide__item-label {
+    padding: 0.4rem 0.6rem 0;
+    border-right: 0;
+  }
+  .slide__item-text {
+    padding: 0.1rem 0.6rem 0.4rem;
+  }
+}
+/* Dua kartu berdampingan: kotak bergaris dengan tanda + di antaranya. */
+.slide__pairs {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+.slide__pair {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper-hi);
+}
+.slide__pair-label {
+  font: 700 0.6875rem/1.25 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.slide__pair-title {
+  font: 900 1.4rem/1.05 var(--font-display);
+  letter-spacing: -0.025em;
+}
+.slide__pair-text {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.slide__pair-plus {
+  align-self: center;
+  flex: none;
+  font: 900 1.5rem/1 var(--font-display);
+  color: var(--red);
+}
+/* Kisi dua kolom untuk tiga kartu atau lebih; kartu pertama dibalik jadi bidang tinta. */
+.slide__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.slide__pair--lead {
+  background: var(--ink);
+  color: var(--paper);
+}
+.slide__pair--lead .slide__pair-title {
+  color: var(--paper);
+}
+/* Banyak kartu (mis. tujuh rubrik): rapatkan supaya semuanya muat satu slide. */
+.slide__grid--dense {
+  gap: 0.35rem;
+}
+/* Jumlah kartu ganjil: kartu terakhir melebar penuh, tidak menggantung di kiri. */
+.slide__grid > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.slide__grid--dense .slide__pair {
+  gap: 0.15rem;
+  padding: 0.45rem 0.55rem;
+}
+.slide__grid--dense .slide__pair-label {
+  font-size: 0.625rem;
+}
+.slide__grid--dense .slide__pair-title {
+  font-size: 1.05rem;
+}
+.slide__grid--dense .slide__pair-text {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+@media (max-width: 30rem) {
+  .slide__grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Kotak penutup: bidang tinta dengan label mono dan teks Fraunces. */
+.slide__band {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.slide__band-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font: 700 0.6875rem/1.25 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.slide__band-label::before {
+  content: '';
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  background: var(--red);
+  transform: rotate(45deg);
+}
+.slide__band-text {
+  font: 700 1.1875rem/1.24 var(--font-display);
+  letter-spacing: -0.01em;
+}
 .slide__closing {
   margin: 0.5rem 0 0;
   padding-top: 0.9rem;
@@ -1625,6 +1814,10 @@ mark {
 }
 .slide__figure {
   margin: 0.25rem 0 0;
+}
+/* Sampul panorama di slide: sedikit lebih tinggi supaya tidak terlihat kecil. */
+.slide__figure.figure--wide img {
+  aspect-ratio: 16 / 7;
 }
 .slide__body > .stamp--tilted {
   --stamp-size: min(60%, 11rem);

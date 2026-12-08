@@ -54,11 +54,11 @@ export function rubricGrid(ctx) {
   return `<ul class="rubric-grid">${items}</ul>`;
 }
 
-export function figure(src, { alt = '', caption = '', number = 1, className = '', eager = false, base = '/' } = {}) {
+export function figure(src, { alt = '', caption = '', number = 1, className = '', eager = false, base = '/', wide = false } = {}) {
   const cap = caption
     ? `<figcaption><span class="fig-num">Gbr. ${number}</span> — ${inline(caption)}</figcaption>`
     : '';
-  return `<figure class="figure${className ? ` ${className}` : ''}">
+  return `<figure class="figure${wide ? ' figure--wide' : ''}${className ? ` ${className}` : ''}">
     <img src="${esc(url({ base }, src))}" alt="${esc(alt)}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">
     ${cap}
   </figure>`;
@@ -89,6 +89,76 @@ function slideKicker(ed, ctx) {
   return `<p class="slide__kicker">${esc(r.name)} · No. ${esc(ed.number)}</p>`;
 }
 
+/** Kicker slide isi: label slide ("01 · APA ITU SOSIOGRAFIS") bila ada, selain itu rubrik · no. */
+function contentKicker(ed, slide, i, ctx) {
+  return slide.label ? `<p class="slide__kicker">${pad(i + 1)} · ${esc(slide.label)}</p>` : slideKicker(ed, ctx);
+}
+
+const ITEM_RE = /^(\d{1,2})[.)]\s+\*\*(.+?)\*\*\s*(.*)$/;
+const BAND_RE = /^>\s*([\s\S]*)$/;
+const BAND_LABEL_RE = /^\*\*(.+?)\*\*\s*([\s\S]*)$/;
+
+/**
+ * Isi slide menjadi blok HTML:
+ * - paragraf biasa — baris kosong memisahkan paragraf;
+ * - daftar bernomor — setiap baris "01. **LABEL** teks";
+ * - kotak penutup — paragraf yang diawali "> ", boleh berlabel "**LABEL**".
+ */
+export function slideBlocks(value) {
+  const out = [];
+  for (const block of String(value ?? '')
+    .split(/\n\s*\n/)
+    .map((b) => b.trim())
+    .filter(Boolean)) {
+    const items = block
+      .split('\n')
+      .map((line) => ITEM_RE.exec(line.trim()))
+      .filter(Boolean);
+    const lines = block.split('\n').filter((line) => line.trim());
+    if (lines.length && items.length === lines.length) {
+      out.push(
+        `<ol class="slide__items">${items
+          .map(
+            (m) =>
+              `<li class="slide__item"><span class="slide__item-num" aria-hidden="true">${pad(m[1])}</span><span class="slide__item-main"><span class="slide__item-label">${inline(m[2])}</span><span class="slide__item-text">${inline(m[3])}</span></span></li>`,
+          )
+          .join('')}</ol>`,
+      );
+      continue;
+    }
+    const band = BAND_RE.exec(block);
+    if (band) {
+      const labelled = BAND_LABEL_RE.exec(band[1].trim());
+      const label = labelled ? `<span class="slide__band-label">${inline(labelled[1])}</span>` : '';
+      const text = (labelled ? labelled[2] : band[1]).trim();
+      out.push(`<p class="slide__band">${label}<span class="slide__band-text">${inline(text).replace(/\n/g, '<br>')}</span></p>`);
+      continue;
+    }
+    out.push(`<p class="slide__text">${inline(block).replace(/\n/g, '<br>')}</p>`);
+  }
+  return out.join('');
+}
+
+/** Dua kartu berdampingan — dipakai slide "Sosiologi + Grafis". */
+function slidePairs(pairs = []) {
+  if (pairs.length > 2) {
+    const items = pairs
+      .map((p, i) => {
+        const lead = i === 0 ? ' slide__pair--lead' : '';
+        return `<li class="slide__pair${lead}"><span class="slide__pair-label">${esc(p.label || pad(i + 1))}</span><span class="slide__pair-title">${inline(p.title)}</span>${p.text ? `<span class="slide__pair-text">${inline(p.text)}</span>` : ''}</li>`;
+      })
+      .join('');
+    return `<ol class="slide__grid${pairs.length > 4 ? ' slide__grid--dense' : ''}">${items}</ol>`;
+  }
+  const cards = pairs
+    .map(
+      (p) =>
+        `<div class="slide__pair"><span class="slide__pair-label">${inline(p.label)}</span><span class="slide__pair-title">${inline(p.title)}</span>${p.text ? `<span class="slide__pair-text">${inline(p.text)}</span>` : ''}</div>`,
+    )
+    .join('<span class="slide__pair-plus" aria-hidden="true">+</span>');
+  return `<div class="slide__pairs">${cards}</div>`;
+}
+
 /** Slide sampul (slide 01). */
 export function coverSlide(ed, ctx, { headingTag = 'h1' } = {}) {
   const total = slideCount(ed);
@@ -104,6 +174,7 @@ export function coverSlide(ed, ctx, { headingTag = 'h1' } = {}) {
         className: 'slide__figure',
         eager: true,
         base: ctx.base,
+        wide: Boolean(ed.cover.wide),
       })
     : stamp({ className: 'stamp stamp--tilted' });
   return `<article class="slide slide--cover${hasImage ? '' : ' is-stamped'}" data-slide="1" aria-roledescription="slide" aria-label="Slide 1 dari ${total}">
@@ -125,14 +196,17 @@ export function contentSlide(ed, slide, i, ctx, { headingTag = 'h2' } = {}) {
   const index = i + 2;
   const last = index === total;
   const Tag = headingTag;
+  const marginalia = slide.marginalia ? `<p class="marginalia">${icon('arrow-down-right')}${inline(slide.marginalia)}</p>` : '';
   const closing =
     last && ctx.site.closingLine ? `<p class="slide__closing">${inline(ctx.site.closingLine)}</p>` : '';
   return `<article class="slide${last ? ' slide--last' : ''}" data-slide="${index}" aria-roledescription="slide" aria-label="Slide ${index} dari ${total}">
     ${slideHead(ed, ctx)}
     <div class="slide__body">
-      ${slideKicker(ed, ctx)}
+      ${contentKicker(ed, slide, i, ctx)}
       <${Tag} class="slide__heading">${inline(slide.heading)}</${Tag}>
-      ${paragraphs(slide.body, 'slide__text')}
+      ${marginalia}
+      ${slideBlocks(slide.body)}
+      ${slide.pairs?.length ? slidePairs(slide.pairs) : ''}
       ${closing}
     </div>
     ${slideFoot(ed, index, total, ctx, { last })}
@@ -171,7 +245,7 @@ function cardInner(ed, ctx) {
     ? `<img class="card__img" src="${esc(url(ctx, ed.cover.image))}" alt="" loading="lazy" decoding="async">`
     : monogram(r, 'monogram--card');
   return `<a class="card__link" href="${esc(url(ctx, `edisi/${ed.slug}/`))}">
-      <span class="card__thumb">${thumb}</span>
+      <span class="card__thumb${ed.cover?.wide ? ' card__thumb--wide' : ''}">${thumb}</span>
       <span class="card__main">
         <span class="card__rubric">${esc(r.name)}<span class="card__edition">Edisi ${esc(ed.edition)}</span></span>
         <strong class="card__title">${inline(ed.title)}</strong>

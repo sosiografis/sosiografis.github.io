@@ -1,6 +1,138 @@
 {
   "editions": [
     {
+      "slug": "perkenalan",
+      "type": "slides",
+      "rubric": "perkenalan",
+      "edition": "001",
+      "number": "01",
+      "date": "2026-12-08",
+      "title": "Yang sehari-hari, ternyata ada ilmunya.",
+      "kicker": "Edisi perkenalan — siapa kami dan cara kami membaca.",
+      "summary": "Kenalkan, Sosiografis — jurnal visual yang membaca masyarakat dengan kacamata sosiologi.",
+      "status": "published",
+      "featured": true,
+      "cover": {
+        "image": "img/perkenalan.webp",
+        "alt": "Ilustrasi halftone: kerumunan orang dari berbagai latar berjalan dan berkumpul di ruang kota; satu sosok merah membaca koran.",
+        "caption": "Masyarakat adalah teks yang tak selesai ditulis.",
+        "wide": true
+      },
+      "slides": [
+        {
+          "label": "Apa itu Sosiografis",
+          "heading": "Sosiologi + Grafis.",
+          "body": "Masyarakat adalah teks. Kami membacanya, lalu menerbitkannya kembali sebagai grafis.",
+          "marginalia": "metafora redaksi",
+          "pairs": [
+            {
+              "label": "Membaca",
+              "title": "Sosiologi",
+              "text": "Mencari pola di balik pengalaman sehari-hari."
+            },
+            {
+              "label": "Menerbitkan",
+              "title": "Grafis",
+              "text": "Menerjemahkan teori menjadi visual yang jernih."
+            }
+          ]
+        },
+        {
+          "label": "Kenapa ada",
+          "heading": "Masalah pribadi, pola masyarakat.",
+          "marginalia": "imajinasi sosiologis",
+          "body": "Sosiologi menghubungkan keresahan pribadi dengan isu publik.\n\n01. **Fenomena** Kita antre walau tak ada yang menyuruh.\n02. **Konsep** Norma — aturan tak tertulis yang kita patuhi.\n03. **Terjemahan** Kebiasaan kolektif yang terasa alami.\n\n*C. Wright Mills, The Sociological Imagination (1959).*"
+        },
+        {
+          "label": "Cara kami bicara",
+          "heading": "Jernih. Membumi. Berimbang. Bersumber.",
+          "body": "Bukan akademik yang kering. Bukan konten viral yang dangkal.",
+          "pairs": [
+            {
+              "label": "01",
+              "title": "Jernih",
+              "text": "Satu ide per edisi. Jargon selalu diterjemahkan."
+            },
+            {
+              "label": "02",
+              "title": "Membumi",
+              "text": "Berangkat dari antrean, angkringan, dan grup WA."
+            },
+            {
+              "label": "03",
+              "title": "Berimbang",
+              "text": "Lebih dari satu sudut pandang. Tanpa menghakimi."
+            },
+            {
+              "label": "04",
+              "title": "Bersumber",
+              "text": "Nama, tahun, judul. Setiap klaim punya rujukan."
+            }
+          ]
+        },
+        {
+          "label": "Tujuh rubrik",
+          "heading": "Pilih pintu masukmu.",
+          "body": "Satu pekan, banyak cara membaca masyarakat.",
+          "pairs": [
+            {
+              "label": "01",
+              "title": "Kamus Saku",
+              "text": "Satu konsep, satu analogi."
+            },
+            {
+              "label": "02",
+              "title": "Bedah Gejala",
+              "text": "Fenomena viral, satu teori."
+            },
+            {
+              "label": "03",
+              "title": "Data Bicara",
+              "text": "Satu data, satu makna."
+            },
+            {
+              "label": "04",
+              "title": "Jejak Pemikir",
+              "text": "Satu tokoh, satu relevansi."
+            },
+            {
+              "label": "05",
+              "title": "Kutipan Redaksi",
+              "text": "Satu kutipan, satu terjemahan."
+            },
+            {
+              "label": "06",
+              "title": "Pelajaran",
+              "text": "Materi kurikulum, bisa ditandai selesai."
+            },
+            {
+              "label": "07",
+              "title": "Surat Pembaca",
+              "text": "Pertanyaanmu, jawaban redaksi."
+            }
+          ]
+        },
+        {
+          "label": "Terakhir",
+          "heading": "Membaca Masyarakat.",
+          "body": "Mulai dari yang dekat.\n\n> **Punya pertanyaan?** Kirim lewat Surat Pembaca. Pertanyaanmu bisa jadi edisi berikutnya.\n\nIkuti **@sosiografis** — Instagram, TikTok, X."
+        }
+      ],
+      "quote": null,
+      "chart": null,
+      "references": [
+        {
+          "text": "Mills, C. Wright (1959). The Sociological Imagination. Oxford University Press.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "Perkenalan",
+        "Sosiografis",
+        "MembacaMasyarakat"
+      ]
+    },
+    {
       "slug": "8172-persen-sudah-daring-siapa-yang-belum",
       "type": "data",
       "rubric": "data-bicara",
