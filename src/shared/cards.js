@@ -35,18 +35,23 @@ export function rubricGrid(ctx) {
     .map((r) => {
       const isLetters = r.external || r.id === 'surat-pembaca';
       const isLessons = r.id === LESSON_RUBRIC_ID;
+      // Rubrik Pelajaran menghitung materi sekaligus edisi bergambarnya.
+      const lessonEditions = published.filter((e) => e.rubric === r.id).length;
       const n = isLessons
-        ? publishedLessons(ctx.lessons).length
+        ? publishedLessons(ctx.lessons).length + lessonEditions
         : isLetters
           ? publishedLetters(ctx.letters).length
           : published.filter((e) => e.rubric === r.id).length;
-      const unit = isLessons ? 'pelajaran' : isLetters ? 'surat' : 'edisi';
-      return `<li class="rubric">
+      const unit = !isLessons && !isLetters ? 'edisi' : n === 1 ? (isLessons ? 'materi' : 'surat') : isLessons ? 'materi' : 'surat';
+      // Rubrik kosong tidak menampilkan "00" — lebih baik jadi ajakan.
+      const count = n > 0 ? `<span class="rubric__count">${pad(n)} ${unit} ${icon('arrow-right')}</span>`
+        : `<span class="rubric__count rubric__count--soon">Segera hadir ${icon('arrow-right')}</span>`;
+      return `<li class="rubric${n > 0 ? ' rubric--has' : ''}">
         <a class="rubric__link" href="${esc(url(ctx, rubricHref(r)))}">
           ${monogram(r, 'monogram--lg')}
           <span class="rubric__name">${esc(r.name)}</span>
           <span class="rubric__desc">${inline(r.description)}</span>
-          <span class="rubric__count">${pad(n)} ${unit} ${icon('arrow-right')}</span>
+          ${count}
         </a>
       </li>`;
     })

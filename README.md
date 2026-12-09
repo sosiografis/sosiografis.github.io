@@ -54,6 +54,16 @@ Field tambahan per slide (opsional): `label` (kicker “01 · Label”, menggant
 
 Rubrik **Pelajaran** punya dua jenis isi: materi (`content/lessons.json`, halaman `/pelajaran/<slug>/`) dan **edisi bergambar** (`content/editions.json` dengan `rubric: "pelajaran"`, halaman `/edisi/<slug>/`). Edisi semacam ini tampil di beranda dan arsip berlabel “Pelajaran”, serta dikumpulkan di blok “Edisi Pelajaran” pada halaman `/pelajaran/` — pengantar bergambar sebelum materi. Penomoran `number` dihitung per rubrik, jadi edisi pertama Pelajaran memakai `01`.
 
+### Aksesibilitas & perilaku halaman
+
+- **Tanpa JavaScript**, `<html>` tetap memakai kelas `no-js` dan navigasi mobile tampil terbuka (tombol Menu disembunyikan). Skrip kecil di `<head>` menukar kelas itu menjadi `js` sebelum CSS selesai dimuat, jadi saat JS aktif menu bekerja seperti biasa.
+- **Target sentuh** minimal 44 px: tombol Menu, tautan navigasi, chip filter, tautan footer, tagar, dan tombol simpan kartu.
+- **Rubrik di ponsel**: kisi dua kolom dengan deskripsi dipangkas dua baris; deskripsi lengkap ada di halaman rubriknya.
+- **Rubrik tanpa isi** tidak menampilkan hitungan nol, melainkan “Segera hadir”. Rubrik Pelajaran menghitung materi **dan** edisi bergambarnya.
+- **Footer ponsel** meringkas daftar rubrik menjadi satu tautan “Semua rubrik”.
+- **Retensi**: setelah bagian Tentang, beranda menampilkan band “Terus membaca” — daftar edisi selain sorotan, tautan kanal sosial, dan RSS. Judulnya memakai `home.archiveTitle`, kalimatnya `home.keepLead`.
+- **Titik masuk** ada di hero: tombol kedua “Mulai dari edisi perdana” muncul selama edisi yang disorot bukan edisi perdana.
+
 ### Rubrik khusus
 
 Rubrik tetap (Kamus Saku, Bedah Gejala, Data Bicara, Jejak Pemikir, Kutipan Redaksi) punya halaman arsip sendiri; Pelajaran dan Surat Pembaca punya halaman tersendiri. Di luar itu ada **rubrik khusus** yang tidak masuk kisi “tujuh rubrik tetap” di beranda dan Tentang, tetapi edisinya tetap tampil di beranda dan arsip: saat ini `perkenalan` (*Perkenalan*, edisi pengantar). Daftarnya ada di `SPECIAL_RUBRICS` (`src/shared/model.js`).

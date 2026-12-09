@@ -59,6 +59,8 @@ export const SITE_SECTIONS = [
           text('lettersCtaPrimary', 'Tombol utama Surat Pembaca'),
           text('lettersCtaSecondary', 'Tombol kedua Surat Pembaca'),
           text('archiveCta', 'Tombol arsip'),
+          text('archiveTitle', 'Judul “Terus membaca”', 'Judul band ajakan kembali di akhiran beranda.', { wide: true }),
+          text('keepLead', 'Kalimat “Terus membaca”', 'Satu baris pengantar di bawah judul band.', { wide: true }),
           { key: 'archiveCount', label: 'Jumlah edisi di beranda', type: 'number', step: '1', min: '1', hint: 'Sisanya tersedia di halaman Arsip.' },
         ],
       },

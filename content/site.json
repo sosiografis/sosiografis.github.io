@@ -40,7 +40,9 @@
     "lettersCtaPrimary": "Kirim pertanyaanmu",
     "lettersCtaSecondary": "Baca jawaban redaksi",
     "archiveCta": "Lihat semua edisi",
-    "archiveCount": 8
+    "archiveCount": 8,
+    "archiveTitle": "Jelajahi edisi Sosiografis",
+    "keepLead": "Edisi baru tiap pekan. Simpan yang menarik, atau ikuti kanal kami supaya tidak lewat."
   },
   "about": {
     "label": "Tentang",

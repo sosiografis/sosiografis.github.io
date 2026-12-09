@@ -380,8 +380,9 @@ mark {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.1rem 0.2rem;
-  margin: 0 -0.2rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.2rem;
+  margin: -0.3rem -0.2rem;
   border-bottom: 1.5px solid var(--ink);
   color: var(--ink);
   font-weight: 700;
@@ -596,6 +597,8 @@ mark {
   display: none;
   align-items: center;
   gap: 0.6rem;
+  min-height: 2.75rem; /* 44px: target sentuh minimum */
+  min-width: 2.75rem;
   padding: 0.55rem 0.8rem;
   border: 1.5px solid var(--ink);
   background: transparent;
@@ -627,7 +630,9 @@ mark {
   list-style: none;
 }
 .nav a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
   padding: 0.4rem 0;
   border-bottom: 2px solid transparent;
   color: var(--ink);
@@ -812,6 +817,9 @@ mark {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink);
+}
+.rubric__count--soon {
+  color: var(--ink-3);
 }
 .rubric__count .icon {
   transition: transform 0.2s var(--ease);
@@ -1274,7 +1282,9 @@ mark {
 .chip {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
+  min-height: 2.75rem; /* target sentuh 44px */
   padding: 0.55rem 0.8rem;
   border: 1.5px solid var(--ink);
   border-radius: 0;
@@ -1435,8 +1445,8 @@ mark {
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
   padding: 0;
   border: 1.5px solid var(--ink);
   border-radius: 0;
@@ -1471,6 +1481,9 @@ mark {
   color: var(--ink-3);
 }
 .crumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--carbon);
   text-decoration: none;
   border-bottom: 1px solid transparent;
@@ -2161,6 +2174,9 @@ mark {
   font: 400 0.8125rem/1.3 var(--font-mono);
 }
 .tags a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--carbon);
   text-decoration: none;
 }
@@ -2537,6 +2553,9 @@ mark {
   list-style: none;
 }
 .footer__col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   font-size: 0.95rem;
   color: var(--paper);
   text-decoration: none;
@@ -2544,6 +2563,9 @@ mark {
 .footer__col a:hover {
   background: var(--clipping);
   color: var(--ink);
+}
+.footer__more {
+  display: none;
 }
 .footer__handle {
   margin-left: 0.35rem;
@@ -2577,12 +2599,42 @@ mark {
   gap: 1.5rem;
 }
 .footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: inherit;
   text-decoration: none;
 }
 .footer__links a:hover {
   background: var(--clipping);
   color: var(--ink);
+}
+
+/* ---------- Terus membaca ---------- */
+
+.keep__follow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+.keep__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (max-width: 40rem) {
+  .keep__follow {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 
 /* ---------- Toast ---------- */
@@ -3061,11 +3113,28 @@ mark {
   .nav.is-open {
     display: block;
   }
+  /* Tanpa JavaScript tombol Menu tak bisa bekerja: navigasi dibuka apa adanya. */
+  .no-js .nav {
+    display: block;
+    position: static;
+    margin-top: 0.75rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .no-js .nav a {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .no-js .nav-toggle {
+    display: none;
+  }
   .nav ul {
     flex-direction: column;
     gap: 0;
   }
   .nav a {
+    min-height: 2.75rem;
     padding: 0.75rem 0;
     border-bottom: 1px solid var(--rule);
   }
@@ -3102,9 +3171,32 @@ mark {
   .steps {
     grid-template-columns: 1fr;
   }
+  /* Footer ponsel: dua kolom, wordmark selebar layar, tautan tidak menumpuk satu lajur. */
   .footer__top {
-    grid-template-columns: 1fr;
-    gap: 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1.5rem;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+  .footer__col[aria-label='Navigasi'] ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+  /* Footer ponsel: daftar rubrik diringkas jadi satu tautan, bukan diulang penuh. */
+  .footer__col--rubrik ul {
+    display: none;
+  }
+  .footer__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    border-bottom: 1px solid currentColor;
+  }
+  .footer__mark {
+    max-width: 18rem;
+    margin-top: 2rem;
   }
   .deck__toggle {
     width: 100%;
@@ -3114,9 +3206,30 @@ mark {
 }
 
 @media (max-width: 34rem) {
-  .rubric-grid,
   .value-grid {
     grid-template-columns: 1fr;
+  }
+  /* Rubrik: kisi dua kolom ringkas, deskripsi lengkap ada di halaman rubrik. */
+  .rubric-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rubric__link {
+    gap: 0.5rem;
+    padding: 1rem 0.85rem;
+  }
+  .rubric__desc {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+  .rubric__name {
+    font-size: 1.15rem;
+  }
+  .rubric__count {
+    font-size: 0.6875rem;
   }
   .card__summary {
     display: none;

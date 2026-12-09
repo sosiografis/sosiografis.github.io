@@ -21,6 +21,11 @@ function hero(ed, ctx) {
     : stamp({ className: 'stamp stamp--tilted' });
   // Marginalia: catatan pinggir redaksi, satu per kanvas.
   const marginalia = ed.kicker ? `<p class="marginalia">${icon('arrow-down-right')}${inline(ed.kicker)}</p>` : '';
+  // Titik masuk pembaca baru: edisi perdana, selama bukan edisi yang sedang disorot.
+  const first = publishedEditions(ctx.editions).slice().reverse()[0];
+  const startLink = first && first.slug !== ed.slug
+    ? `<a class="btn btn--ghost" href="${esc(url(ctx, `edisi/${first.slug}/`))}">Mulai dari edisi perdana</a>`
+    : '';
   return `<section class="hero${ed.cover?.wide ? ' hero--wide' : ''}">
     <div class="hero__text">
       <div class="hero__top">
@@ -31,6 +36,7 @@ function hero(ed, ctx) {
       <p class="hero__summary">${inline(ed.summary)}</p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="${esc(url(ctx, `edisi/${ed.slug}/`))}">Baca edisi ini ${icon('arrow-right')}</a>
+        ${startLink}
         <p class="hero__meta">${slideCount(ed)} slide · ${readingTime(ed)} menit baca · ${esc(formatDateShort(ed.date))}</p>
       </div>
     </div>
@@ -46,6 +52,33 @@ function rubricsSection(ctx) {
       <h2 class="section__title">${esc(ctx.site.home.rubricsTitle)}</h2>
     </header>
     ${rubricGrid(ctx)}
+  </section>`;
+}
+
+/** Band retensi: ajakan kembali setelah edisi utama (S-07). */
+function keepReadingSection(list, ctx) {
+  const picks = list.filter((ed) => ed.featured !== true).slice(0, 3);
+  if (picks.length < 1) return '';
+  const socials = (ctx.site.socials ?? []).filter((s) => s.url);
+  const follow = socials.length
+    ? `<ul class="keep__socials">${socials
+        .map((s) => `<li><a class="link" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.platform)} ${esc(s.handle)} ${icon('arrow-up-right')}</a></li>`)
+        .join('')}</ul>`
+    : '';
+  return `<section class="section section--tight keep">
+    <header class="section__head section__head--row">
+      <div>
+        <p class="eyebrow">Terus membaca</p>
+        <h2 class="section__title">${inline(ctx.site.home.archiveTitle || 'Jelajahi edisi Sosiografis')}</h2>
+        <p class="section__lead">${esc(ctx.site.home.keepLead || 'Simpan yang menarik, lalu ikuti kanal kami supaya edisi baru tidak lewat.')}</p>
+      </div>
+      <a class="link" href="${esc(url(ctx, 'arsip/'))}">Lihat semua edisi ${icon('arrow-right')}</a>
+    </header>
+    <div class="rows">${picks.map((ed) => editionRow(ed, ctx)).join('')}</div>
+    <div class="keep__follow">
+      ${follow}
+      <a class="link" href="${esc(url(ctx, 'feed.xml'))}">Ikuti lewat RSS ${icon('arrow-up-right')}</a>
+    </div>
   </section>`;
 }
 
@@ -109,23 +142,6 @@ function lettersSection(letter, ctx) {
   </section>`;
 }
 
-function archiveSection(list, ctx) {
-  if (!list.length) return '';
-  const h = ctx.site.home;
-  const n = Math.max(1, parseInt(h.archiveCount, 10) || 8);
-  const rows = list.slice(0, n).map((ed) => editionRow(ed, ctx)).join('');
-  return `<section class="section archive-home">
-    <header class="section__head section__head--row">
-      <div>
-        <p class="eyebrow">Dari arsip</p>
-        <h2 class="section__title">${list.length} edisi sejak perdana</h2>
-      </div>
-      <a class="link" href="${esc(url(ctx, 'arsip/'))}">${esc(h.archiveCta)} ${icon('arrow-right')}</a>
-    </header>
-    <div class="rows">${rows}</div>
-  </section>`;
-}
-
 export function renderHome(ctx) {
   const published = publishedEditions(ctx.editions);
   const featured = published.find((e) => e.featured) ?? published[0];
@@ -139,6 +155,6 @@ export function renderHome(ctx) {
   if (data) parts.push(dataSection(data, ctx));
   if (quote) parts.push(quoteSection(quote, ctx));
   if (letter) parts.push(lettersSection(letter, ctx));
-  parts.push(archiveSection(published, ctx));
+  parts.push(keepReadingSection(published, ctx));
   return parts.join('\n');
 }
