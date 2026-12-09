@@ -1,105 +1,6 @@
 {
   "editions": [
     {
-      "slug": "tujuan-sosiologi",
-      "type": "slides",
-      "rubric": "pelajaran",
-      "edition": "002",
-      "number": "01",
-      "date": "2026-12-09",
-      "title": "Tujuan Sosiologi.",
-      "kicker": "Lanjutan Edisi 001 — membaca masyarakat, lalu tahu untuk apa bacaan itu dipakai.",
-      "summary": "Membaca masyarakat — lalu tahu untuk apa bacaan itu dipakai.",
-      "status": "published",
-      "featured": true,
-      "cover": {
-        "image": "img/tujuan-sosiologi.webp",
-        "alt": "Ilustrasi halftone: empat orang dari berbagai latar bercakap di angkringan, lampu merah menyala di antara mereka.",
-        "caption": "Angkringan: tempat urusan pribadi dan isu publik menempel.",
-        "wide": true
-      },
-      "slides": [
-        {
-          "label": "Mula pelajaran",
-          "heading": "Bukan sekadar angka.",
-          "marginalia": "lanjutan Edisi 001",
-          "body": "Sosiologi tidak berhenti pada pengumpulan data statistik atau teori yang abstrak.\n\nComte, Martineau, dan Du Bois: keduanya jalan berbarengan.",
-          "pairs": [
-            {
-              "label": "Analisis",
-              "title": "Ilmu",
-              "text": "Pengetahuan tentang masyarakat, diperoleh dengan metode."
-            },
-            {
-              "label": "Reformasi",
-              "title": "Aksi",
-              "text": "Dipakai untuk memajukan kesejahteraan manusia."
-            }
-          ]
-        },
-        {
-          "label": "Tujuan praktis",
-          "tag": "Tujuan 01 dari 04",
-          "tagEn": "Cultural sensitivity",
-          "heading": "Melihat dunia dari banyak sudut.",
-          "body": "Sosiologi memperkenalkan cara hidup, latar belakang, dan masalah kelompok yang bukan kelompok kita.\n\n> **Praktisnya** Sadar budaya dulu, baru buat aturan."
-        },
-        {
-          "label": "Tujuan praktis",
-          "tag": "Tujuan 02 dari 04",
-          "tagEn": "Assessing policy effects",
-          "heading": "Mengukur hasil kebijakan.",
-          "body": "Riset sosiologis menguji apakah sebuah program benar-benar mencapai sasarannya, atau justru melahirkan dampak yang tidak dikehendaki.\n\n> **Praktisnya** Niat baik bukan bukti. Ukur hasilnya."
-        },
-        {
-          "label": "Tujuan praktis",
-          "tag": "Tujuan 03 dari 04",
-          "tagEn": "Self-enlightenment",
-          "heading": "Pencerahan diri.",
-          "body": "Makin kita paham alasan di balik perilaku sendiri dan cara sistem masyarakat bekerja, makin besar peluang kita menentukan masa depan.\n\n> **Praktisnya** Pahami diri, tentukan masa depan."
-        },
-        {
-          "label": "Tujuan praktis",
-          "tag": "Tujuan 04 dari 04",
-          "tagEn": "Enhancing human freedom",
-          "heading": "Bebas dari dogma.",
-          "body": "Mempelajari sosiologi adalah pengalaman yang membebaskan: ia menantang apa yang kita terima begitu saja dan melebarkan wawasan tentang keberagaman.\n\n> **Praktisnya** “Sepatutnya” belum tentu benar."
-        },
-        {
-          "label": "Tiga bentuk kerja",
-          "heading": "Dasar, terapan, atau publik.",
-          "body": "Tujuan sosiologi punya tiga wadah — dan di lapangan ketiganya sering bercampur.\n\n01. **Sosiologi dasar** | Basic (Pure) Sociology | Riset dan uji teori untuk menambah pengetahuan — tanpa target mengubah.\n02. **Sosiologi terapan** | Applied Sociology | Pengetahuan dipakai memecahkan masalah praktis: keluarga, kejahatan, polusi.\n03. **Sosiologi publik** | Public Sociology | Jalur tengah: perspektif sosiologis bagi publik dan perancang kebijakan."
-        },
-        {
-          "label": "Selesai",
-          "heading": "Membaca, lalu bertindak.",
-          "body": "Tujuan sosiologi baru sampai kalau kamu ikut membaca.\n\n> **Berikutnya** Empat konsep inti sosiologi."
-        }
-      ],
-      "quote": null,
-      "chart": null,
-      "references": [
-        {
-          "text": "**Giddens, Anthony, dkk.** Introduction to Sociology. Empat kegunaan praktis sosiologi — slide 03–06.",
-          "url": ""
-        },
-        {
-          "text": "**Henslin, James M.** Essentials of Sociology: A Down-to-Earth Approach. Tiga bentuk kerja — slide 07.",
-          "url": ""
-        },
-        {
-          "text": "**Mills, C. Wright** (1959). The Sociological Imagination. Jembatan dari Edisi 001 — slide 02.",
-          "url": ""
-        }
-      ],
-      "tags": [
-        "Pelajaran",
-        "PengantarSosiologi",
-        "TujuanSosiologi",
-        "MembacaMasyarakat"
-      ]
-    },
-    {
       "slug": "perkenalan",
       "type": "slides",
       "rubric": "perkenalan",
@@ -110,7 +11,7 @@
       "kicker": "Edisi perkenalan — siapa kami dan cara kami membaca.",
       "summary": "Kenalkan, Sosiografis — jurnal visual yang membaca masyarakat dengan kacamata sosiologi.",
       "status": "published",
-      "featured": false,
+      "featured": true,
       "cover": {
         "image": "img/perkenalan.webp",
         "alt": "Ilustrasi halftone: kerumunan orang dari berbagai latar berjalan dan berkumpul di ruang kota; satu sosok merah membaca koran.",
