@@ -44,15 +44,10 @@ Selain paragraf biasa, isi slide bisa memuat tiga blok khusus:
 | Tulis | Tampil |
 | --- | --- |
 | `01. **Fenomena** Kita antre walau tak ada yang menyuruh.` (satu blok, satu baris per poin) | Daftar bernomor: angka di kotak tinta, label mono merah, teks di sebelahnya. |
-| `01. **Sosiologi dasar** \| Basic (Pure) Sociology \| Riset dan uji teori.` | Poin bernomor dengan istilah asli: miring abu di bawah label. |
 | `> **Punya pertanyaan?** Kirim lewat Surat Pembaca.` | Kotak tinta penutup, label mono merah di atas teks Fraunces. |
 | `> C. Wright Mills, *The Sociological Imagination* (1959).` | Kotak tinta tanpa label, untuk kutipan atau sumber. |
 
-Field tambahan per slide (opsional): `label` (kicker “01 · Label”, mengganti “Rubrik · No.”), `tag` + `tagEn` (baris label tujuan, mis. “Tujuan 01 dari 04” dan “Cultural sensitivity”), `marginalia` (catatan miring di atas judul), dan `pairs` (kartu pendamping `{ label, title, text }` — dua kartu tampil berdampingan dengan tanda +, tiga kartu atau lebih menjadi kisi dua kolom). Sampul bisa memakai `cover.wide: true` untuk gambar panorama (rasio 16:5, bukan 3:2).
-
-### Edisi dari rubrik Pelajaran
-
-Rubrik **Pelajaran** punya dua jenis isi: materi (`content/lessons.json`, halaman `/pelajaran/<slug>/`) dan **edisi bergambar** (`content/editions.json` dengan `rubric: "pelajaran"`, halaman `/edisi/<slug>/`). Edisi semacam ini tampil di beranda dan arsip berlabel “Pelajaran”, serta dikumpulkan di blok “Edisi Pelajaran” pada halaman `/pelajaran/` — pengantar bergambar sebelum materi. Penomoran `number` dihitung per rubrik, jadi edisi pertama Pelajaran memakai `01`.
+Field tambahan per slide (opsional): `label` (kicker “01 · Label”, mengganti “Rubrik · No.”), `marginalia` (catatan miring di atas judul), dan `pairs` (kartu pendamping `{ label, title, text }` — dua kartu tampil berdampingan dengan tanda +, tiga kartu atau lebih menjadi kisi dua kolom). Sampul bisa memakai `cover.wide: true` untuk gambar panorama (rasio 16:5, bukan 3:2).
 
 ### Rubrik khusus
 

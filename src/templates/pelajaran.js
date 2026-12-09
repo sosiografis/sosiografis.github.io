@@ -3,8 +3,7 @@
 
 import { esc, inline } from '../shared/text.js';
 import { url } from '../shared/cards.js';
-import { categoryInfo, groupLessonsByCategory, publishedEditions, publishedLessons, lessonPosition, relatedLessons, LESSON_RUBRIC_ID } from '../shared/model.js';
-import { editionRow } from '../shared/cards.js';
+import { categoryInfo, groupLessonsByCategory, publishedLessons, lessonPosition, relatedLessons } from '../shared/model.js';
 import { lessonCard, lessonArticle } from '../shared/lessons.js';
 import { icon } from '../shared/icons.js';
 
@@ -48,24 +47,10 @@ export function renderPelajaran(ctx, activeCategory = '') {
     })
     .join('\n');
 
-  // Edisi yang membahas Pelajaran (mis. Pengantar Sosiologi) tampil di atas daftar materi.
-  const editions = publishedEditions(ctx.editions).filter((ed) => ed.rubric === LESSON_RUBRIC_ID);
-  const editionBlock = editions.length
-    ? `<section class="section section--tight lessons-editions">
-    <header class="section__head">
-      <p class="eyebrow">Edisi Pelajaran</p>
-      <h2 class="section__title">Pengantar lewat grafis</h2>
-      <p class="section__lead">Edisi bergambar yang membuka jalan sebelum masuk ke materi.</p>
-    </header>
-    <div class="rows">${editions.map((ed) => editionRow(ed, ctx)).join('')}</div>
-  </section>`
-    : '';
-
   return `<section class="page-head">
     ${head}
     ${lessons.length ? summaryBlock(shown.length, Boolean(active)) : ''}
   </section>
-  ${active ? '' : editionBlock}
   <section class="archive" data-lessons data-active="${esc(active ? active.category.id : 'all')}">
     <div class="archive__controls">
       <nav class="chips" aria-label="Filter kategori">${chips}</nav>
