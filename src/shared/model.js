@@ -57,9 +57,12 @@ export function isEditionRubric(rubric) {
   return Boolean(rubric) && !rubric.external && !rubric.special && rubric.id !== 'surat-pembaca' && rubric.id !== LESSON_RUBRIC_ID;
 }
 
-/** Rubrik yang boleh dipakai sebuah edisi: rubrik tetap (yang punya halaman arsip) + rubrik khusus. */
+/**
+ * Rubrik yang boleh dipakai sebuah edisi: rubrik tetap (yang punya halaman arsip),
+ * rubrik Pelajaran (halamannya sendiri), dan rubrik khusus.
+ */
 export function editionRubrics(rubrics = []) {
-  return [...rubrics.filter(isEditionRubric), ...SPECIAL_RUBRICS];
+  return [...rubrics.filter((r) => isEditionRubric(r) || r.id === LESSON_RUBRIC_ID), ...SPECIAL_RUBRICS];
 }
 
 /**
@@ -213,6 +216,8 @@ export function normalizeEdition(raw = {}) {
           body: s?.body ?? '',
           label: s?.label ?? '',
           marginalia: s?.marginalia ?? '',
+          tag: s?.tag ?? '',
+          tagEn: s?.tagEn ?? '',
           pairs: Array.isArray(s?.pairs)
             ? s.pairs.map((p) => ({ label: p?.label ?? '', title: p?.title ?? '', text: p?.text ?? '' }))
             : [],
@@ -257,6 +262,8 @@ export function cleanEdition(raw) {
       const slide = { heading: s.heading.trim(), body: s.body.trim() };
       if (s.label) slide.label = s.label.trim();
       if (s.marginalia) slide.marginalia = s.marginalia.trim();
+      if (s.tag) slide.tag = s.tag.trim();
+      if (s.tagEn) slide.tagEn = s.tagEn.trim();
       const pairs = (s.pairs ?? [])
         .map((p) => ({ label: p.label.trim(), title: p.title.trim(), text: p.text.trim() }))
         .filter((p) => p.label || p.title || p.text);
