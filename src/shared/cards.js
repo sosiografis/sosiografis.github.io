@@ -94,7 +94,7 @@ function contentKicker(ed, slide, i, ctx) {
   return slide.label ? `<p class="slide__kicker">${pad(i + 1)} · ${esc(slide.label)}</p>` : slideKicker(ed, ctx);
 }
 
-const ITEM_RE = /^(\d{1,2})[.)]\s+\*\*(.+?)\*\*\s*(.*)$/;
+const ITEM_RE = /^(\d{1,2})[.)]\s+\*\*(.+?)\*\*\s*(?:\|\s*([^|]+?)\s*\|\s*)?(.*)$/;
 const BAND_RE = /^>\s*([\s\S]*)$/;
 const BAND_LABEL_RE = /^\*\*(.+?)\*\*\s*([\s\S]*)$/;
 
@@ -120,7 +120,9 @@ export function slideBlocks(value) {
         `<ol class="slide__items">${items
           .map(
             (m) =>
-              `<li class="slide__item"><span class="slide__item-num" aria-hidden="true">${pad(m[1])}</span><span class="slide__item-main"><span class="slide__item-label">${inline(m[2])}</span><span class="slide__item-text">${inline(m[3])}</span></span></li>`,
+              `<li class="slide__item"><span class="slide__item-num" aria-hidden="true">${pad(m[1])}</span><span class="slide__item-main"><span class="slide__item-label">${inline(m[2])}${
+                m[3] ? `<span class="slide__item-en">${inline(m[3])}</span>` : ''
+              }</span><span class="slide__item-text">${inline(m[4])}</span></span></li>`,
           )
           .join('')}</ol>`,
       );
@@ -157,6 +159,14 @@ function slidePairs(pairs = []) {
     )
     .join('<span class="slide__pair-plus" aria-hidden="true">+</span>');
   return `<div class="slide__pairs">${cards}</div>`;
+}
+
+/** Label tujuan + istilah aslinya, mis. "Tujuan 01 dari 04" dan "Cultural Sensitivity". */
+function slideTag(slide) {
+  if (!slide.tag && !slide.tagEn) return '';
+  const tag = slide.tag ? `<span class="slide__tag">${inline(slide.tag)}</span>` : '';
+  const tagEn = slide.tagEn ? `<span class="slide__tag-en">${inline(slide.tagEn)}</span>` : '';
+  return `<p class="slide__tag-row">${tag}${tagEn}</p>`;
 }
 
 /** Slide sampul (slide 01). */
@@ -203,6 +213,7 @@ export function contentSlide(ed, slide, i, ctx, { headingTag = 'h2' } = {}) {
     ${slideHead(ed, ctx)}
     <div class="slide__body">
       ${contentKicker(ed, slide, i, ctx)}
+      ${slideTag(slide)}
       <${Tag} class="slide__heading">${inline(slide.heading)}</${Tag}>
       ${marginalia}
       ${slideBlocks(slide.body)}
