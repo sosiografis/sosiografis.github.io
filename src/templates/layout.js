@@ -3,6 +3,7 @@
 import { esc } from '../shared/text.js';
 import { url } from '../shared/cards.js';
 import { logoUrl } from '../shared/brand.js';
+import { icon } from '../shared/icons.js';
 import { latestEditionNumber, rubricHref } from '../shared/model.js';
 
 export const NAV = [
@@ -64,16 +65,17 @@ function footer(ctx) {
         <h2 class="footer__heading">Navigasi</h2>
         <ul>${nav}</ul>
       </nav>
-      <nav class="footer__col" aria-label="Rubrik">
+      <nav class="footer__col footer__col--rubrik" aria-label="Rubrik">
         <h2 class="footer__heading">Rubrik</h2>
         <ul>${rubrik}</ul>
+        <a class="footer__more" href="${esc(url(ctx, 'arsip/'))}">Semua rubrik ${icon('arrow-right', 'icon--sm')}</a>
       </nav>
       <div class="footer__col">
         <h2 class="footer__heading">Ikuti</h2>
         <ul>${socials}</ul>
       </div>
     </div>
-    <div class="footer__mark"><img src="${esc(logoUrl(ctx, 'lockupReversed'))}" alt="" width="1200" height="400" loading="lazy"></div>
+    <div class="footer__mark" aria-hidden="true"><img src="${esc(logoUrl(ctx, 'lockupReversed'))}" alt="" width="1200" height="400" loading="lazy" decoding="async"></div>
     <div class="footer__bottom">
       <span>© ${year} ${esc(site.name)} · EST. ${esc(site.established)}</span>
       <span class="footer__links">
@@ -104,9 +106,10 @@ export function layout({
   const canonical = new URL(pagePath.replace(/^\//, ''), siteUrl).toString();
   const image = new URL((ogImage || 'img/kerumunan.webp').replace(/^\//, ''), siteUrl).toString();
   return `<!doctype html>
-<html lang="id">
+<html lang="id" class="no-js">
 <head>
   <meta charset="utf-8">
+  <script>document.documentElement.classList.replace("no-js","js")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(fullTitle)}</title>
   <meta name="description" content="${esc(desc)}">
