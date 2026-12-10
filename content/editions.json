@@ -1,6 +1,106 @@
 {
   "editions": [
     {
+      "slug": "perilaku-menyimpang",
+      "type": "slides",
+      "rubric": "kamus-saku",
+      "edition": "003",
+      "number": "01",
+      "date": "2026-12-10",
+      "title": "Perilaku menyimpang.",
+      "kicker": "Siapa yang menilai?",
+      "summary": "Satu istilah, satu analogi — bedah sampai ke akarnya: istilah yang paling sering dipakai untuk menghakimi.",
+      "status": "published",
+      "featured": true,
+      "cover": {
+        "image": "img/perilaku-menyimpang.webp",
+        "alt": "Ilustrasi halftone kerumunan di jalan kampung: pedagang, pelajar, ibu bersepeda, dan orang tua berdiri berdekatan.",
+        "caption": "Kerumunan yang sama, ribuan aturan yang tak tertulis.",
+        "wide": true
+      },
+      "slides": [
+        {
+          "label": "Entri & bedah",
+          "tag": "Entri · nomina",
+          "tagEn": "deviance",
+          "heading": "Perilaku menyimpang.",
+          "pronounce": "pe·ri·la·ku me·nyim·pang / nomina",
+          "body": "Apa pun yang dilakukan, diyakini, atau diidap seseorang yang oleh anggota suatu kelompok dinilai melanggar norma penting mereka — sekecil apa pun.\n\n! Catatan redaksi: istilah netral, bukan vonis moral.\n\n> **Analoginya** Semua mata menoleh, tanpa ada yang salah.\n\n_ Yang datang terlambat: tak keliru, hanya jadi perhatian."
+        },
+        {
+          "label": "Entri & bedah",
+          "tag": "Bedah 01 dari 03",
+          "tagEn": "Relativity of deviance",
+          "heading": "Bukan sifat perbuatannya.",
+          "body": "Tiga sumbu yang mengubah penilaian:\n\n- **Tempat** sepatu di dalam rumah: biasa di London, janggal di Tokyo\n- **Waktu** rambut panjang pria: dulu bermasalah, kini tak dilirik\n- **Situasi** teriak: mengganggu di tempat ibadah, wajib di stadion\n\n> **Pelajarannya** Satu tindakan, banyak putusan.\n\n_ Satu orang bersepeda: ada yang mencibir, ada yang bersorak."
+        },
+        {
+          "label": "Entri & bedah",
+          "tag": "Bedah 02 dari 03",
+          "tagEn": "Labelling theory",
+          "heading": "Yang menilai, yang menentukan.",
+          "body": "Howard Becker: bukan tindakannya yang menyimpang dengan sendirinya, melainkan reaksi orang yang menempelkan label. Dan yang lekas diberi label biasanya yang paling sedikit didengar.\n\n> **Analoginya** Dua orang terlambat, dua macam julukan.\n\n_ Papan labelnya kosong: yang menempelkan yang mengisinya."
+        },
+        {
+          "label": "Entri & bedah",
+          "tag": "Bedah 03 dari 03",
+          "tagEn": "Function of deviance",
+          "heading": "Normal, bahkan berguna.",
+          "body": "Durkheim: tidak ada masyarakat tanpa penyimpangan.\n\n- **Batas** hukuman bersama mengingatkan semua orang pada aturannya\n- **Solidaritas** yang tersinggung berkumpul, kelompoknya mengencang\n- **Perubahan** semua aturan baru bermula dari yang pertama menolak\n\n> **Pelajarannya** Komunitas orang suci pun punya skandal.\n\n_ Gang paling rapi, satu pot miring, skandal besar."
+        },
+        {
+          "label": "Satu kasus",
+          "tag": "Kasus · sejarah sosiologi",
+          "tagEn": "Little Rock Nine",
+          "heading": "Yang taat hukum, dibilang melanggar.",
+          "body": "Sembilan siswa kulit hitam diterima di Central High School, Little Rock, setelah putusan mahkamah federal. Elizabeth Eckford datang sesuai hukum — dan justru kerumunan di depan gerbang yang memperlakukannya sebagai “penyimpang”.\n\n> **Kenapanya penting** Menyimpang dari siapa? Nilai siapa yang dijaga?\n\n! 1957 · September · Arkansas\n\n_ Kasus ini tidak kami ilustrasikan — bukan adegan untuk digambar ulang. Sumber: OpenStax, Introduction to Sociology 2e, bab 9 (CC BY)."
+        },
+        {
+          "label": "Tiga istilah serumpun",
+          "heading": "Tiga istilah turunannya.",
+          "body": "Begitu kita bertanya siapa yang menetapkan, muncul tiga istilah yang menjelaskan apa yang terjadi setelahnya.\n\n01. **Norma & sanksi** | folkways · mores · laws | Sanksinya berjenjang: dari cibiran tetangga sampai hukuman yang tertulis dalam undang-undang.\n02. **Stigma** | Goffman, 1963 | Atribut yang membuat orang dinilai lebih dulu, sebelum aksinya dilihat sama sekali.\n03. **Penyimpangan kedua** | secondary deviance | Setelah label menempel lama, orang bisa hidup di dalam label itu — dan itu yang lalu dilihat orang.\n\n_ Tiga istilah yang membuka pertanyaan berikutnya."
+        },
+        {
+          "label": "Selesai",
+          "heading": "Tahu istilahnya, berani bertanya.",
+          "body": "01. **Giddens, Ditterich & Macionis** | Introduction to Sociology | Definisi menyimpang; norma & sanksi — slide 02, 07.\n02. **Henslin** | Essentials of Sociology | Relativitas & fungsi penyimpangan — slide 03, 05.\n03. **Becker** | Outsiders (1963) | Reaksi dan label, bukan perbuatannya — slide 04.\n04. **Goffman** | Stigma (1963) | Atribut yang mendiskreditkan — slide 07.\n05. **Durkheim** | The Rules of Sociological Method (1895) | Penyimpangan itu normal; komunitas orang suci — slide 05.\n06. **OpenStax** | Introduction to Sociology 2e, bab 9 (CC BY) | Kasus Little Rock; folkways, mores, laws — slide 06.\n\n> **Ikuti @sosiografis** Istilah berikutnya? Usulkan lewat Surat Pembaca."
+        }
+      ],
+      "references": [
+        {
+          "text": "**Giddens, Ditterich & Macionis.** Introduction to Sociology. Definisi menyimpang; norma & sanksi — slide 02, 07.",
+          "url": ""
+        },
+        {
+          "text": "**Henslin, James M.** Essentials of Sociology. Relativitas & fungsi penyimpangan — slide 03, 05.",
+          "url": ""
+        },
+        {
+          "text": "**Becker, Howard** (1963). Outsiders. Reaksi dan label, bukan perbuatannya — slide 04.",
+          "url": ""
+        },
+        {
+          "text": "**Goffman, Erving** (1963). Stigma. Atribut yang mendiskreditkan — slide 07.",
+          "url": ""
+        },
+        {
+          "text": "**Durkheim, Émile** (1895). The Rules of Sociological Method. Penyimpangan itu normal; komunitas orang suci — slide 05.",
+          "url": ""
+        },
+        {
+          "text": "**OpenStax** (2017). Introduction to Sociology 2e, bab 9 (CC BY). Kasus Little Rock; folkways, mores, laws — slide 06.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "KamusSaku",
+        "PerilakuMenyimpang",
+        "Deviance",
+        "Norma",
+        "LittleRockNine"
+      ]
+    },
+    {
       "slug": "tujuan-sosiologi",
       "type": "slides",
       "rubric": "pelajaran",
@@ -11,7 +111,7 @@
       "kicker": "Lanjutan Edisi 001 — membaca masyarakat, lalu tahu untuk apa bacaan itu dipakai.",
       "summary": "Membaca masyarakat — lalu tahu untuk apa bacaan itu dipakai.",
       "status": "published",
-      "featured": true,
+      "featured": false,
       "cover": {
         "image": "img/tujuan-sosiologi.webp",
         "alt": "Ilustrasi halftone: empat orang dari berbagai latar bercakap di angkringan, lampu merah menyala di antara mereka.",
@@ -381,7 +481,7 @@
       "kicker": "istilah Pierre Bourdieu",
       "summary": "Selera bukan sekadar selera — ia jejak lingkungan yang mengendap jadi kebiasaan.",
       "status": "draft",
-      "featured": true,
+      "featured": false,
       "cover": {
         "image": "img/kerumunan.webp",
         "alt": "Ilustrasi halftone: kerumunan orang dari berbagai latar sedang berjalan dan berkumpul di ruang kota.",

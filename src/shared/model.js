@@ -216,6 +216,7 @@ export function normalizeEdition(raw = {}) {
           body: s?.body ?? '',
           label: s?.label ?? '',
           marginalia: s?.marginalia ?? '',
+          pronounce: s?.pronounce ?? '',
           tag: s?.tag ?? '',
           tagEn: s?.tagEn ?? '',
           pairs: Array.isArray(s?.pairs)
@@ -262,6 +263,7 @@ export function cleanEdition(raw) {
       const slide = { heading: s.heading.trim(), body: s.body.trim() };
       if (s.label) slide.label = s.label.trim();
       if (s.marginalia) slide.marginalia = s.marginalia.trim();
+      if (s.pronounce) slide.pronounce = s.pronounce.trim();
       if (s.tag) slide.tag = s.tag.trim();
       if (s.tagEn) slide.tagEn = s.tagEn.trim();
       const pairs = (s.pairs ?? [])

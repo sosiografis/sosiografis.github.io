@@ -100,6 +100,9 @@ function contentKicker(ed, slide, i, ctx) {
 }
 
 const ITEM_RE = /^(\d{1,2})[.)]\s+\*\*(.+?)\*\*\s*(?:\|\s*([^|]+?)\s*\|\s*)?(.*)$/;
+const TERM_RE = /^[-–—]\s+\*\*(.+?)\*\*\s+(.*)$/;
+const NOTE_RE = /^!\s+([\s\S]*)$/;
+const FOOTNOTE_RE = /^_\s+([\s\S]*)$/;
 const BAND_RE = /^>\s*([\s\S]*)$/;
 const BAND_LABEL_RE = /^\*\*(.+?)\*\*\s*([\s\S]*)$/;
 
@@ -107,6 +110,9 @@ const BAND_LABEL_RE = /^\*\*(.+?)\*\*\s*([\s\S]*)$/;
  * Isi slide menjadi blok HTML:
  * - paragraf biasa — baris kosong memisahkan paragraf;
  * - daftar bernomor — setiap baris "01. **LABEL** teks";
+ * - baris istilah — setiap baris "- **LABEL** teks" (label mono di kiri);
+ * - catatan redaksi merah — paragraf diawali "! ";
+ * - catatan kaki miring — paragraf diawali "_ ";
  * - kotak penutup — paragraf yang diawali "> ", boleh berlabel "**LABEL**".
  */
 export function slideBlocks(value) {
@@ -131,6 +137,28 @@ export function slideBlocks(value) {
           )
           .join('')}</ol>`,
       );
+      continue;
+    }
+    const terms = block
+      .split('\n')
+      .map((line) => TERM_RE.exec(line.trim()))
+      .filter(Boolean);
+    if (terms.length && terms.length === lines.length) {
+      out.push(
+        `<ul class="slide__terms">${terms
+          .map((m) => `<li class="slide__term"><span class="slide__term-label">${inline(m[1])}</span><span class="slide__term-text">${inline(m[2])}</span></li>`)
+          .join('')}</ul>`,
+      );
+      continue;
+    }
+    const note = NOTE_RE.exec(block);
+    if (note) {
+      out.push(`<p class="slide__note">${inline(note[1].trim()).replace(/\n/g, '<br>')}</p>`);
+      continue;
+    }
+    const footnote = FOOTNOTE_RE.exec(block);
+    if (footnote) {
+      out.push(`<p class="slide__footnote">${inline(footnote[1].trim()).replace(/\n/g, '<br>')}</p>`);
       continue;
     }
     const band = BAND_RE.exec(block);
@@ -220,6 +248,7 @@ export function contentSlide(ed, slide, i, ctx, { headingTag = 'h2' } = {}) {
       ${contentKicker(ed, slide, i, ctx)}
       ${slideTag(slide)}
       <${Tag} class="slide__heading">${inline(slide.heading)}</${Tag}>
+      ${slide.pronounce ? `<p class="slide__pronounce">${inline(slide.pronounce)}</p>` : ''}
       ${marginalia}
       ${slideBlocks(slide.body)}
       ${slide.pairs?.length ? slidePairs(slide.pairs) : ''}
