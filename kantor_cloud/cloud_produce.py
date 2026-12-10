@@ -105,10 +105,11 @@ def main() -> int:
     editions = content.get("editions", [])
 
     # ---------------------------------------------------------- riset & naskah
-    if len(editions) > 5:
-        # Nomor 001–004 ditulis tangan; daftar yang lebih panjang berarti
-        # kemungkinan besar repo hasil clone lama — jangan sampai salah nomor.
-        log(f"Perhatian: content/editions.json memuat {len(editions)} edisi; periksa nomor & tanggal sebelum merge.")
+    published = sum(1 for ed in editions if ed.get("status", "published") == "published")
+    drafts = len(editions) - published
+    if drafts:
+        # Draf dashboard tidak ikut dihitung nomornya, tapi bagus dicatat.
+        log(f"content/editions.json: {published} terbit + {drafts} draf dashboard (draf tidak dihitung).")
 
     research = run_rina_research(topic, rubric_name(rid), LOG)
     draft = run_bima_writer(topic, rubric_name(rid), research, next_edition_number(editions), LOG, note=note)

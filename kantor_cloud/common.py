@@ -66,13 +66,19 @@ def _normalise_model(value: str) -> str:
 # Bisa diatur lewat repo variable GEMINI_MODEL — boleh berisi beberapa nama
 # dipisah koma, mis. "gemini-2.5-flash,gemini-2.0-flash".
 _MODEL_ENV = os.environ.get("GEMINI_MODEL") or ""
-GEMINI_MODELS = [_normalise_model(m) for m in _MODEL_ENV.split(",") if _normalise_model(m)] or [
-    # Terbukti menjawab untuk kunci di repo ini (lihat issue "Cek model Gemini").
+# Terbukti menjawab untuk kunci di repo ini (lihat issue "Cek model Gemini").
+_DEFAULT_MODELS = [
     "gemini-3.5-flash-lite",
     "gemini-flash-lite-latest",
     "gemini-3.8-flash",
     "gemini-3.7-flash",
 ]
+
+# Variable GEMINI_MODEL didahulukan, tetapi TIDAK menggantikan cadangan:
+# kalau nama di variable ternyata sudah tidak ada (404), rantai tetap berlanjut
+# ke daftar bawaan alih-alih menyerah ke naskah lokal.
+_env_models = [_normalise_model(m) for m in _MODEL_ENV.split(",") if _normalise_model(m)]
+GEMINI_MODELS = list(dict.fromkeys(_env_models + _DEFAULT_MODELS))
 GEMINI_MODEL = GEMINI_MODELS[0]  # nama utama (dipakai di log & pesan)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
