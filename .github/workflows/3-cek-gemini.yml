@@ -60,6 +60,15 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Simpan hasil sebagai lampiran (artefak)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hasil-cek-gemini
+          path: /tmp/hasil.txt
+          retention-days: 14
+          if-no-files-found: warn
+
       - name: Simpan hasil sebagai komentar issue
         if: always()
         env:
@@ -67,24 +76,33 @@ jobs:
           REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           JUDUL="Cek model Gemini (hasil otomatis)"
+
+          # Pencarian GitHub punya jeda indeks: setelah issue dibuat, --search
+          # belum tentu menemukannya. Jadi ambil daftar biasa lalu cocokkan judul.
           cari() {
-            gh issue list --repo "$REPO" --state all --search "in:title $JUDUL" --json number,title \
+            gh issue list --repo "$REPO" --state all --limit 200 --json number,title \
               | python3 -c "import json,sys;d=json.load(sys.stdin);print(next((i['number'] for i in d if i['title']==sys.argv[1]),''))" "$JUDUL"
           }
+
           NOMOR="$(cari)"
           if [ -z "$NOMOR" ]; then
-            gh issue create --repo "$REPO" --title "$JUDUL" \
-              --body "Issue ini diisi otomatis oleh workflow **3 · Cek model Gemini**. Jangan dihapus; hasil cek berikutnya menempel di sini."
-            NOMOR="$(cari)"
+            URL_ISSUE="$(gh issue create --repo "$REPO" --title "$JUDUL" \
+              --body "Issue ini diisi otomatis oleh workflow **3 · Cek model Gemini**. Jangan dihapus; hasil cek berikutnya menempel di sini." || true)"
+            NOMOR="$(printf '%s' "$URL_ISSUE" | sed -n 's#.*/issues/\([0-9]*\)$#\1#p')"
           fi
-          if [ -z "$NOMOR" ]; then echo "Tidak bisa menemukan/membuat issue hasil."; exit 0; fi
+
+          if [ -z "$NOMOR" ]; then
+            echo "Tidak bisa menemukan/membuat issue hasil; hasil tetap ada di ringkasan run."
+            exit 0
+          fi
+
           {
             echo "### Cek $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo ""
             echo '```'
-            cat /tmp/hasil.txt || echo "(tidak ada keluaran)"
+            cat /tmp/hasil.txt 2>/dev/null || echo "(tidak ada keluaran)"
             echo '```'
             echo ""
             echo "_Run: $RUN_URL_"
