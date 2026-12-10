@@ -62,6 +62,8 @@ def check_yaml() -> None:
         job = next(iter(data["jobs"].values()))
         cond = json.dumps(job.get("if", ""))
         check("github.actor == github.repository_owner" in cond, f"Guard pemilik akun: {name}")
+        # repo organisasi: pemilik repo bukan actor, jadi butuh daftar izin
+        check("vars.KANTOR_OWNERS" in cond, f"Daftar izin redaksi (KANTOR_OWNERS): {name}")
 
 
 def copy_repo(dest: Path) -> None:
