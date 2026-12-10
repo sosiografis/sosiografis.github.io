@@ -92,7 +92,7 @@ def main() -> int:
     working = []
     for model in candidates:
         ok, detail = probe(key, model)
-        print(f"[{'SIAP ' if ok else 'GAGAL'}] {model} — {detail}")
+        print(f"[{'SIAP' if ok else 'GAGAL'}] {model} — {detail}")
         if ok:
             working.append(model)
 
