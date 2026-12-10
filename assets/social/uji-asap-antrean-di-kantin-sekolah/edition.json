@@ -1,0 +1,96 @@
+{
+  "edition_number": 5,
+  "topic": "Uji asap: antrean di kantin sekolah",
+  "edition": {
+    "edition_code": "Edisi 005",
+    "rubric": "Bedah Gejala",
+    "slug": "uji-asap-antrean-di-kantin-sekolah",
+    "date": "2026-12-10",
+    "title": "Uji Asap: Antrean Di Kantin Sekolah.",
+    "eyebrow": "Bedah Gejala · Uji asap: antrean di kantin sekolah",
+    "subtitle": "Satu bacaan ringkas tentang Uji asap: antrean di kantin sekolah — dari kebiasaan sehari-hari ke konsepnya.",
+    "cover_caption": "Gbr. 1 — Uji asap: antrean di kantin sekolah: pola yang kita jalani bersama.",
+    "cover_image_prompt": "editorial vintage newspaper halftone illustration about Uji asap: antrean di kantin sekolah, one red focal object, no text",
+    "slides": [
+      {
+        "kicker": "Fenomena harian",
+        "heading": "Mulai dari yang kita lakukan tiap hari.",
+        "body": "Topik **Uji asap: antrean di kantin sekolah** sering kita jalani tanpa nama. Sosiologi memberi nama pada pola itu, supaya kita bisa membicarakannya tanpa saling menyalahkan.\n\nCoba ingat satu kebiasaan kecil di rumah atau di jalan — di situlah pola mulai terlihat.",
+        "callout": "Yang terasa pribadi sering ternyata pola bersama."
+      },
+      {
+        "kicker": "Konsep",
+        "heading": "Satu istilah, satu analogi.",
+        "body": "Catatan riset: [CEK SUMBER] Ringkasan referensi belum tersedia.\n\nAnalogi: seperti antre di warung. Tidak ada papan aturannya, tapi semua tahu siapa yang lebih dulu. Aturan tak tertulis itulah yang dibaca sosiologi.",
+        "callout": "Norma bekerja paling kuat saat tak terlihat."
+      },
+      {
+        "kicker": "Dua sudut pandang",
+        "heading": "Tidak ada satu cerita.",
+        "body": "Sudut pertama melihat pola ini sebagai hasil kebiasaan bersama. Sudut kedua melihatnya sebagai akibat struktur: siapa punya waktu, uang, dan ruang untuk memilih.\n\nDua-duanya perlu, dan keduanya bisa kita uji dengan data.",
+        "callout": "Berimbang bukan berarti tanpa pendirian."
+      },
+      {
+        "kicker": "Latihan",
+        "heading": "Bawa pulang satu pertanyaan.",
+        "body": "Sebelum menilai, tanyakan dulu: siapa yang diuntungkan oleh aturan ini, dan siapa yang menanggung bebannya?\n\nPertanyaan itu lebih berguna daripada vonis.",
+        "callout": "Pertanyaan bagus bertahan lebih lama dari jawaban cepat."
+      }
+    ],
+    "caption_ig": "Uji Asap: Antrean Di Kantin Sekolah.\n\nBedah Gejala edisi baru: Uji asap: antrean di kantin sekolah.\n\nRingan di permukaan, dalam di substansi. Geser sampai habis, lalu simpan.\n\n#BedahGejala #Sosiografi #Sosiologi",
+    "tiktok_script": "Pernah nggak, kamu merasa sesuatu itu wajar banget, tapi orang lain menganggapnya aneh? Itu karena Uji asap: antrean di kantin sekolah bukan soal benar-salah pribadi, tapi soal kesepakatan bersama. Sosiologi membantunya jadi jelas. Simak edisi lengkapnya di sosiografis.",
+    "x_thread": [
+      "1/N Uji Asap: Antrean Di Kantin Sekolah. — satu ide, satu edisi. Utas singkat:",
+      "2/N Uji asap: antrean di kantin sekolah terasa pribadi, tapi polanya bersama. Sosiologi memberi nama pada pola itu.",
+      "3/N Berimbang: ada sisi kebiasaan, ada sisi struktur. Dua-duanya bisa diuji.",
+      "4/N Edisi lengkap (gratis, tanpa iklan): https://sosiografis.github.io"
+    ],
+    "references": [
+      "[CEK SUMBER] Literatur belum terverifikasi."
+    ]
+  },
+  "research": {
+    "topic": "Uji asap: antrean di kantin sekolah",
+    "rubric": "Bedah Gejala",
+    "academic_refs": [],
+    "wiki_summary": "",
+    "warnings": []
+  },
+  "design": {
+    "slide_files": [
+      "slide_01.png",
+      "slide_02.png",
+      "slide_03.png",
+      "slide_04.png",
+      "slide_05.png",
+      "slide_06.png"
+    ],
+    "cover_file": "uji-asap-antrean-di-kantin-sekolah.png"
+  },
+  "video": {
+    "has_audio": true,
+    "has_video": true,
+    "audio_file": "narasi_tiktok.mp3",
+    "video_file": "tiktok_60s.mp4",
+    "status_note": "narasi siap"
+  },
+  "qa": {
+    "score": 90,
+    "passed": true,
+    "warnings": [
+      "Ada penanda [CEK SUMBER] — periksa manual sebelum terbit."
+    ]
+  },
+  "logs": [
+    "Topik: Uji asap: antrean di kantin sekolah · rubrik: Bedah Gejala",
+    "Rina: 0 literatur dari OpenAlex.",
+    "Bima: Gemini gagal (503 Server Error: Service Unavailable for url: https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent); memakai naskah lokal.",
+    "Pak Hadi: skor QA 90 (lolos).",
+    "Slug: uji-asap-antrean-di-kantin-sekolah · Edisi 005 · No. 06",
+    "Sari: ilustrasi FLUX.1 diterima.",
+    "Sari: 6 slide PNG 1080×1350 dirender.",
+    "Dika: narasi id-ID-ArdiNeural + subtitle siap.",
+    "Dika: video tersusun"
+  ],
+  "generated_at": "2026-12-10T15:35:32Z"
+}

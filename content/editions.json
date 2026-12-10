@@ -1,6 +1,60 @@
 {
   "editions": [
     {
+      "slug": "uji-asap-antrean-di-kantin-sekolah",
+      "type": "slides",
+      "rubric": "bedah-gejala",
+      "edition": "005",
+      "number": "06",
+      "date": "2026-12-10",
+      "title": "Uji Asap: Antrean Di Kantin Sekolah.",
+      "kicker": "Bedah Gejala · Uji asap: antrean di kantin sekolah",
+      "summary": "Satu bacaan ringkas tentang Uji asap: antrean di kantin sekolah — dari kebiasaan sehari-hari ke konsepnya.",
+      "status": "published",
+      "featured": true,
+      "cover": {
+        "image": "img/uji-asap-antrean-di-kantin-sekolah.png",
+        "alt": "Uji asap: antrean di kantin sekolah: pola yang kita jalani bersama.",
+        "caption": "Uji asap: antrean di kantin sekolah: pola yang kita jalani bersama.",
+        "wide": true
+      },
+      "slides": [
+        {
+          "label": "Fenomena harian",
+          "heading": "Mulai dari yang kita lakukan tiap hari.",
+          "body": "Topik **Uji asap: antrean di kantin sekolah** sering kita jalani tanpa nama. Sosiologi memberi nama pada pola itu, supaya kita bisa membicarakannya tanpa saling menyalahkan.\n\nCoba ingat satu kebiasaan kecil di rumah atau di jalan — di situlah pola mulai terlihat.\n\n> **Catatan** Yang terasa pribadi sering ternyata pola bersama."
+        },
+        {
+          "label": "Konsep",
+          "heading": "Satu istilah, satu analogi.",
+          "body": "Catatan riset: [CEK SUMBER] Ringkasan referensi belum tersedia.\n\nAnalogi: seperti antre di warung. Tidak ada papan aturannya, tapi semua tahu siapa yang lebih dulu. Aturan tak tertulis itulah yang dibaca sosiologi.\n\n> **Catatan** Norma bekerja paling kuat saat tak terlihat."
+        },
+        {
+          "label": "Dua sudut pandang",
+          "heading": "Tidak ada satu cerita.",
+          "body": "Sudut pertama melihat pola ini sebagai hasil kebiasaan bersama. Sudut kedua melihatnya sebagai akibat struktur: siapa punya waktu, uang, dan ruang untuk memilih.\n\nDua-duanya perlu, dan keduanya bisa kita uji dengan data.\n\n> **Catatan** Berimbang bukan berarti tanpa pendirian."
+        },
+        {
+          "label": "Latihan",
+          "heading": "Bawa pulang satu pertanyaan.",
+          "body": "Sebelum menilai, tanyakan dulu: siapa yang diuntungkan oleh aturan ini, dan siapa yang menanggung bebannya?\n\nPertanyaan itu lebih berguna daripada vonis.\n\n> **Catatan** Pertanyaan bagus bertahan lebih lama dari jawaban cepat."
+        }
+      ],
+      "references": [
+        {
+          "text": "[CEK SUMBER] Literatur belum terverifikasi.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "BedahGejala",
+        "Sosiografi",
+        "Asap",
+        "Antrean",
+        "Kantin"
+      ]
+    },
+    {
       "slug": "asal-usul-sosiologi",
       "type": "slides",
       "rubric": "pelajaran",
@@ -11,7 +65,7 @@
       "kicker": "Dari gejolak Eropa abad ke-19 ke lensa yang kita pakai hari ini.",
       "summary": "Tiga gelombang perubahan, enam perintis, dan empat konsep inti yang lahir dari sana.",
       "status": "published",
-      "featured": true,
+      "featured": false,
       "cover": {
         "image": "img/asal-usul-sosiologi.webp",
         "alt": "Ilustrasi halftone jalan kota industri abad ke-19: cerobong asap, kerumunan pekerja, seorang lelaki bertopi membaca koran, dan satu perempuan berselendang merah.",
