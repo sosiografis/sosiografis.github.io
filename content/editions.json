@@ -1,6 +1,123 @@
 {
   "editions": [
     {
+      "slug": "asal-usul-sosiologi",
+      "type": "slides",
+      "rubric": "pelajaran",
+      "edition": "004",
+      "number": "02",
+      "date": "2026-12-11",
+      "title": "Asal usul sosiologi.",
+      "kicker": "Dari gejolak Eropa abad ke-19 ke lensa yang kita pakai hari ini.",
+      "summary": "Tiga gelombang perubahan, enam perintis, dan empat konsep inti yang lahir dari sana.",
+      "status": "published",
+      "featured": true,
+      "cover": {
+        "image": "img/asal-usul-sosiologi.webp",
+        "alt": "Ilustrasi halftone jalan kota industri abad ke-19: cerobong asap, kerumunan pekerja, seorang lelaki bertopi membaca koran, dan satu perempuan berselendang merah.",
+        "caption": "Kota industri: tempat tatanan lama runtuh dan pertanyaan sosiologi lahir.",
+        "wide": true
+      },
+      "slides": [
+        {
+          "label": "Mula pelajaran",
+          "tag": "Gelombang 1–3",
+          "tagEn": "Social upheaval",
+          "heading": "Lahir dari guncangan.",
+          "body": "Sosiologi tidak lahir di ruang kuliah yang tenang. Ia lahir saat tatanan lama runtuh dan orang butuh cara baru memahami masyarakat — objektif, ilmiah, bukan sekadar khotbah.\n\n- **Revolusi industri** mesin uap dan pabrik menarik penduduk desa ke kota. Ikatan Gemeinschaft putus, diganti Gesellschaft: jam kerja panjang, upah murah, kelas kapitalis baru.\n- **Revolusi politik** Revolusi Prancis 1789 meruntuhkan monarki absolut dan feodal. Kebebasan baru muncul, tapi juga kekacauan — yang memicu pencarian dasar keteraturan.\n- **Metode ilmiah** keberhasilan fisika, kimia, dan biologi mendorong pemikir menerapkan cara kerja ilmu alam pada masalah sosial.\n\n> **Pertanyaannya** Bagaimana masyarakat bisa teratur, dan apa yang membuatnya berubah?"
+        },
+        {
+          "label": "Perintis",
+          "tag": "Perintis 01 dari 06",
+          "tagEn": "Auguste Comte · 1798–1857",
+          "heading": "Yang memberi nama.",
+          "body": "Comte mencetuskan istilah *sociology* — mulanya ia menyebutnya *social physics*. Ia mengusulkan **positivisme**: penerapan metode ilmiah untuk menemukan hukum-hukum sosial.\n\nDua bagian sosiologi menurutnya:\n\n- **Social statics** penyelidikan atas keteraturan masyarakat\n- **Social dynamics** studi tentang perubahan sosial\n\n> **Hukum tiga tahap** teologis → metafisik → positivistik."
+        },
+        {
+          "label": "Perintis",
+          "tag": "Perintis 02 dan 03 dari 06",
+          "tagEn": "Spencer · Marx",
+          "heading": "Dua arah dari satu zaman.",
+          "body": "**Herbert Spencer** (1820–1903), pendiri kedua, menolak reformasi sosial Comte. Lewat **Social Darwinism** ia melihat masyarakat berevolusi sendiri dari bentuk rendah ke tinggi — *survival of the fittest* — dan pemerintah sebaiknya tidak mencampuri proses itu.\n\n**Karl Marx** (1818–1883) membaca zaman yang sama sebagai **pertentangan kelas**: pemilik modal (*bourgeoisie*) berhadapan dengan pekerja yang dieksploitasi (*proletariat*). Dari sini lahir **teori konflik**.\n\n> **Bedanya** Spencer percaya evolusi; Marx menuntut perubahan."
+        },
+        {
+          "label": "Perintis",
+          "tag": "Perintis 04 dari 06",
+          "tagEn": "Émile Durkheim · 1858–1917",
+          "heading": "Sosiologi jadi disiplin.",
+          "body": "Durkheim memantapkan sosiologi sebagai disiplin akademis mandiri. Subjeknya: **fakta sosial** (*social facts*) — kekuatan struktural di luar individu yang bersifat memaksa.\n\nStudi klasiknya tentang bunuh diri membuktikan hal paling personal pun dipengaruhi arus sosial: **integrasi** dan **anomie**.\n\n> **Buktinya** Angka bunuh diri berbeda antarkelompok, stabil dari tahun ke tahun."
+        },
+        {
+          "label": "Perintis",
+          "tag": "Perintis 05 dari 06",
+          "tagEn": "Max Weber · 1864–1920",
+          "heading": "Bukan cuma ekonomi.",
+          "body": "Weber menolak anggapan bahwa ekonomi satu-satunya penggerak perubahan. Ia menunjukkan gagasan dan nilai agama — Etika Protestan, Calvinisme — ikut mendorong lahirnya semangat kapitalisme modern.\n\nMetodenya **Verstehen**: memahami makna subjektif tindakan sosial, bukan hanya mengukur dari luar. Ia juga melacak **rasionalisasi** dan birokratisasi masyarakat modern.\n\n> **Lawannya** Marx membaca ide sebagai akibat ekonomi; Weber melihat ide bisa jadi sebab."
+        },
+        {
+          "label": "Perintis",
+          "tag": "Perintis 06 dari 06",
+          "tagEn": "Neglected founders",
+          "heading": "Yang sempat dilupakan.",
+          "body": "Dua nama sering absen dari daftar pendiri, padahal kerjanya empiris dan reformis:\n\n- **Harriet Martineau** penerjemah karya Comte; meneliti institusi sosial dan gender di Amerika Serikat.\n- **W.E.B. Du Bois** sosiolog Afrika-Amerika pertama; meneliti hubungan rasial dan “garis warna” (*color line*).\n\n! Historiografi dominan sempat menyingkirkan mereka — bukan karena kurang kerja, tapi karena siapa yang menulis sejarah.\n\n> **Pelajaran** Siapa yang dianggap “pendiri” juga soal kekuasaan."
+        },
+        {
+          "label": "Konsep inti",
+          "tag": "Konsep inti 1–3",
+          "tagEn": "Imagination · Order · Construction",
+          "heading": "Yang diwariskan ke kita.",
+          "body": "Dari kelahiran itu mengalir konsep-konsep yang masih dipakai hari ini:\n\n- **Imajinasi sosiologis** C. Wright Mills: menghubungkan biografi individu (*biography*) dengan alur sejarah (*history*). Masalah pribadi era industri ternyata isu publik.\n- **Keteraturan vs perubahan** mengapa masyarakat bertahan, dan apa yang mendorongnya berubah — dualisme inti sampai sekarang.\n- **Konstruksi sosial** memisahkan yang biologis dari realitas yang dibangun dan disepakati bersama dalam ruang dan waktu tertentu.\n\n> **Agensi vs struktur** kebebasan bertindak berhadapan dengan tekanan struktur."
+        },
+        {
+          "label": "Tiga lensa",
+          "tag": "Tiga perspektif",
+          "tagEn": "Functionalism · Conflict · Interactionism",
+          "heading": "Tiga lensa yang lahir dari sana.",
+          "body": "Pengalaman para pendiri mengkristal menjadi tiga cara membaca masyarakat:\n\n01. **Fungsionalisme** | Comte, Spencer, Durkheim | Masyarakat sebagai sistem utuh; bagian-bagiannya bekerja bersama menciptakan keseimbangan.\n02. **Teori konflik** | Marx | Masyarakat sebagai arena perebutan kekuasaan dan sumber daya antarkelompok yang terstratifikasi.\n03. **Interaksionisme simbolik** | Weber, Mead, Cooley | Masyarakat terbentuk dari interaksi mikro dan pemaknaan simbolis sehari-hari.\n\n> **Berikutnya** Empat konsep inti sosiologi, satu per edisi."
+        }
+      ],
+      "references": [
+        {
+          "text": "**Comte, Auguste** (1830–1842). Cours de philosophie positive. Positivisme; social statics dan social dynamics — slide 02.",
+          "url": ""
+        },
+        {
+          "text": "**Spencer, Herbert** (1876–1896). The Principles of Sociology. Evolusi sosial dan survival of the fittest — slide 03.",
+          "url": ""
+        },
+        {
+          "text": "**Marx, Karl & Engels, Friedrich** (1848). Manifesto Komunis; **Marx** (1867). Das Kapital. Pertentangan kelas bourgeoisie–proletariat — slide 03, 08.",
+          "url": ""
+        },
+        {
+          "text": "**Durkheim, Émile** (1895). The Rules of Sociological Method; (1897). Le Suicide. Fakta sosial, integrasi, anomie — slide 04.",
+          "url": ""
+        },
+        {
+          "text": "**Weber, Max** (1905). The Protestant Ethic and the Spirit of Capitalism. Verstehen, rasionalisasi, birokrasi — slide 05, 08.",
+          "url": ""
+        },
+        {
+          "text": "**Martineau, Harriet** (1838). How to Observe Morals and Manners. Institusi sosial dan gender — slide 06.",
+          "url": ""
+        },
+        {
+          "text": "**Du Bois, W. E. B.** (1903). The Souls of Black Folk. Garis warna dan hubungan rasial — slide 06.",
+          "url": ""
+        },
+        {
+          "text": "**Mills, C. Wright** (1959). The Sociological Imagination. Biografi dan sejarah — slide 07.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "Pelajaran",
+        "PengantarSosiologi",
+        "AsalUsulSosiologi",
+        "TeoriSosiologi"
+      ]
+    },
+    {
       "slug": "perilaku-menyimpang",
       "type": "slides",
       "rubric": "kamus-saku",
@@ -11,7 +128,7 @@
       "kicker": "Siapa yang menilai?",
       "summary": "Satu istilah, satu analogi — bedah sampai ke akarnya: istilah yang paling sering dipakai untuk menghakimi.",
       "status": "published",
-      "featured": true,
+      "featured": false,
       "cover": {
         "image": "img/perilaku-menyimpang.webp",
         "alt": "Ilustrasi halftone kerumunan di jalan kampung: pedagang, pelajar, ibu bersepeda, dan orang tua berdiri berdekatan.",
