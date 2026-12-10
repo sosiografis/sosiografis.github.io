@@ -23,7 +23,7 @@ concurrency:
 jobs:
   terbitkan:
     if: >
-      github.actor == github.repository_owner && (
+      (github.actor == github.repository_owner || contains(format(',{0},', vars.KANTOR_OWNERS), format(',{0},', github.actor))) && (
         github.event_name == 'workflow_dispatch' ||
         (github.event.pull_request.merged == true &&
          startsWith(github.event.pull_request.head.ref, 'draft/'))

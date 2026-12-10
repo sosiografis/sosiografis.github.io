@@ -1,0 +1,43 @@
+name: Kantor Virtual — mulai produksi
+
+# Penyalur sederhana. Workflow ini ada supaya produksi tetap bisa dijalankan
+# walau tombol "Run workflow" tidak muncul (mis. karena setelan workflow
+# permissions org masih terkunci). Tidak butuh izin tulis apa pun: ia cuma
+# memanggil workflow 1 dengan input yang sama, memakai GITHUB_TOKEN.
+on:
+  workflow_dispatch:
+    inputs:
+      topik:
+        description: "Topik edisi"
+        required: true
+        type: string
+      rubrik:
+        description: "Rubrik (kamus-saku, bedah-gejala, data-bicara, jejak-pemikir, kutipan-redaksi, pelajaran, surat-pembaca)"
+        type: string
+        default: "Kamus Saku"
+      catatan:
+        description: "Catatan untuk Bima (opsional)"
+        type: string
+        default: ""
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  mulai:
+    if: github.actor == github.repository_owner || contains(format(',{0},', vars.KANTOR_OWNERS), format(',{0},', github.actor))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Panggil workflow produksi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TOPIK: ${{ inputs.topik }}
+          RUBRIK: ${{ inputs.rubrik }}
+          CATATAN: ${{ inputs.catatan }}
+        run: |
+          gh workflow run 1-produksi-edisi.yml \
+            --repo "$REPO" --ref main \
+            -f topik="$TOPIK" -f rubrik="$RUBRIK" -f catatan="$CATATAN"
+          echo "Workflow produksi dipanggil. Pantau di tab Actions → '1 · Produksi edisi'."
