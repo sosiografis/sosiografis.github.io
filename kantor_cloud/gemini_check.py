@@ -76,7 +76,9 @@ def probe(key: str, model: str) -> tuple[bool, str]:
 def main() -> int:
     key = (os.environ.get("GEMINI_API_KEY") or "").strip()
     if not key:
-        print("GEMINI_API_KEY belum diisi di environment.")
+        print("GEMINI_API_KEY kosong atau belum terpasang.")
+        print("Di GitHub: Settings → Secrets and variables → Actions → Secrets → New repository secret")
+        print("  Name: GEMINI_API_KEY   Value: kunci dari https://aistudio.google.com/apikey")
         return 2
 
     candidates = sys.argv[1:] or GEMINI_MODELS

@@ -17,6 +17,7 @@ on:
 
 permissions:
   contents: read
+  issues: write
 
 jobs:
   cek:
@@ -37,7 +38,8 @@ jobs:
       - name: Pasang dependensi
         run: python -m pip install --quiet -r kantor_cloud/requirements.txt
 
-      - name: Uji kunci & model
+      - name: Uji kunci & model (tidak menggagalkan job)
+        continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
@@ -54,6 +56,37 @@ jobs:
             echo "### Hasil cek model Gemini"
             echo ""
             echo '```'
-            grep -E '^\[(SIAP|GAGAL)\]|^Isi repo variable|^  [a-z0-9.,-]+$|^Model yang tersedia|^  - |^Kandidat:' /tmp/hasil.txt || true
+            grep -E '^\[(SIAP|GAGAL)\]|^Isi repo variable|^  [a-z0-9.,-]+$|^Model yang tersedia|^  - |^Kandidat:|^GEMINI_API_KEY' /tmp/hasil.txt || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Simpan hasil sebagai komentar issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          JUDUL="Cek model Gemini (hasil otomatis)"
+          cari() {
+            gh issue list --repo "$REPO" --state all --search "in:title $JUDUL" --json number,title \
+              | python3 -c "import json,sys;d=json.load(sys.stdin);print(next((i['number'] for i in d if i['title']==sys.argv[1]),''))" "$JUDUL"
+          }
+          NOMOR="$(cari)"
+          if [ -z "$NOMOR" ]; then
+            gh issue create --repo "$REPO" --title "$JUDUL" \
+              --body "Issue ini diisi otomatis oleh workflow **3 · Cek model Gemini**. Jangan dihapus; hasil cek berikutnya menempel di sini."
+            NOMOR="$(cari)"
+          fi
+          if [ -z "$NOMOR" ]; then echo "Tidak bisa menemukan/membuat issue hasil."; exit 0; fi
+          {
+            echo "### Cek $(date -u '+%Y-%m-%d %H:%M UTC')"
+            echo ""
+            echo '```'
+            cat /tmp/hasil.txt || echo "(tidak ada keluaran)"
+            echo '```'
+            echo ""
+            echo "_Run: $RUN_URL_"
+          } > /tmp/komentar.md
+          gh issue comment "$NOMOR" --repo "$REPO" --body-file /tmp/komentar.md
