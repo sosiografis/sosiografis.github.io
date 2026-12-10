@@ -39,6 +39,8 @@ notifikasi Telegram dikirim — jalankan ulang workflow *2 · Terbit otomatis*.
 | `cloud_produce.py` | orkestrator Pintu 1 (menulis `content/editions.json`, `assets/social/<slug>/`, `.pr_body_tmp.md`) |
 | `cloud_publish.py` | orkestrator Pintu 2 (polling Pages, distribusi, notifikasi) |
 | `intent.py` | menerjemahkan dispatch / issue / komentar `@revisi` jadi variabel kerja |
+| `sheets_webhook.gs` | kode Apps Script penerima log Sheets (dipasang manual, sekali) |
+| `sheets_test.py` | uji koneksi webhook Sheets tanpa menunggu edisi baru |
 | `local.py` | jalur lokal: produksi + (opsional) PR draft lewat `gh` |
 | `dry_run.py` | uji kering §8.3: jalankan seluruh rantai di salinan sementara lalu periksa hasilnya |
 | `../.github/workflows/0-mulai-produksi.yml` | pemicu tipis (workflow_dispatch → workflow 1) untuk org yang mengunci tombol Run workflow |
@@ -69,6 +71,32 @@ python kantor_cloud/dry_run.py "Kerumunan di halte bus kota"
 
 Tanpa kunci API, seluruh rantai tetap berjalan (mode lokal): naskah darurat
 bertanda `[CEK SUMBER]`, ilustrasi siluet halftone, dan video dilewati.
+
+## Log ke Google Sheets (opsional)
+
+Distribusi menulis satu baris log per edisi (tanggal, slug, judul, rubrik, skor
+QA, status distribusi, URL). Bila secret `GOOGLE_SHEETS_WEBHOOK` belum diisi,
+langkah ini dilewati tanpa mengganggu kanal lain.
+
+Memasangnya sekali saja:
+
+1. Buka <https://sheets.new>, beri nama *Sosiografis — Log Edisi*. Di baris 1
+   isi header: `tanggal | slug | judul | rubrik | skor_qa | distribusi | url`.
+2. **Extensions → Apps Script**, tempel isi `kantor_cloud/sheets_webhook.gs`,
+   ganti `SHARED_TOKEN` dengan kata sandi acak Anda.
+3. **Deploy → New deployment → Web app**; *Execute as* = **Me**,
+   *Who has access* = **Anyone**. Setujui izin (Advanced → Go to … (unsafe) —
+   normal untuk skrip pribadi).
+4. Salin **Web app URL** (`…/exec`).
+5. GitHub → **Settings → Secrets and variables → Actions**:
+   `GOOGLE_SHEETS_WEBHOOK` = URL tadi, `GOOGLE_SHEETS_TOKEN` = kata sandi tadi.
+6. Uji tanpa menunggu edisi baru:
+
+```bash
+export GOOGLE_SHEETS_WEBHOOK='https://script.google.com/macros/s/…/exec'
+export GOOGLE_SHEETS_TOKEN='kata-sandi-tadi'
+python kantor_cloud/sheets_test.py
+```
 
 ## Keamanan
 

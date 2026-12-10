@@ -623,11 +623,30 @@ def send_telegram(text: str, log, photo: Path | None = None) -> None:
 
 
 def notify_sheets(payload: dict, log) -> None:
+    """Kirim satu baris log ke Google Sheets lewat Apps Script web app.
+
+    Web app Apps Script selalu membalas 302 ke googleusercontent, jadi status
+    akhir yang dinilai adalah status setelah pengalihan. Token opsional:
+    kalau `GOOGLE_SHEETS_TOKEN` diisi, harus sama dengan SHARED_TOKEN di skrip.
+    """
     hook = os.environ.get("GOOGLE_SHEETS_WEBHOOK")
     if not hook:
+        log.append("Google Sheets: GOOGLE_SHEETS_WEBHOOK belum diatur, log dilewati.")
         return
+    token = os.environ.get("GOOGLE_SHEETS_TOKEN") or ""
+    body = {**payload, "token": token}
     try:
-        requests.post(hook, json=payload, timeout=45).raise_for_status()
-        log.append("Google Sheets: baris log dikirim.")
+        resp = requests.post(hook, json=body, timeout=45, allow_redirects=True)
+        if resp.status_code >= 400:
+            log.append(f"Google Sheets: HTTP {resp.status_code} — periksa deployment web app.")
+            return
+        try:
+            data = resp.json()
+        except ValueError:
+            data = {}
+        if data.get("ok") is False:
+            log.append(f"Google Sheets ditolak: {data.get('error', 'tanpa alasan')}")
+        else:
+            log.append("Google Sheets: baris log dikirim.")
     except requests.RequestException as err:
         log.append(f"Google Sheets gagal: {err}")
