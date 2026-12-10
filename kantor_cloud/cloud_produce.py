@@ -105,6 +105,11 @@ def main() -> int:
     editions = content.get("editions", [])
 
     # ---------------------------------------------------------- riset & naskah
+    if len(editions) > 5:
+        # Nomor 001–004 ditulis tangan; daftar yang lebih panjang berarti
+        # kemungkinan besar repo hasil clone lama — jangan sampai salah nomor.
+        log(f"Perhatian: content/editions.json memuat {len(editions)} edisi; periksa nomor & tanggal sebelum merge.")
+
     research = run_rina_research(topic, rubric_name(rid), LOG)
     draft = run_bima_writer(topic, rubric_name(rid), research, next_edition_number(editions), LOG, note=note)
     qa = run_pak_hadi_qa(draft, LOG)
