@@ -158,8 +158,14 @@ def repo_path(*parts: str) -> Path:
 
 
 def next_edition_number(editions: list[dict]) -> int:
+    """Hanya edisi `published` yang dihitung.
+
+    15 draf lama di dashboard admin masih tersimpan di content/editions.json
+    dengan nomor yang tidak berurutan; menghitungnya membuat edisi baru
+    melompat ke nomor 005 padahal baru edisi ke-5.
+    """
     biggest = 0
-    for ed in editions:
+    for ed in (e for e in editions if e.get("status", "published") == "published"):
         try:
             biggest = max(biggest, int(str(ed.get("edition", "0")).strip()))
         except (TypeError, ValueError):
@@ -171,7 +177,7 @@ def next_rubric_number(editions: list[dict], rid: str) -> int:
     """Nomor `number` dihitung per rubrik — sama seperti dashboard redaksi."""
     numbers = []
     for ed in editions:
-        if ed.get("rubric") != rid:
+        if ed.get("rubric") != rid or ed.get("status", "published") != "published":
             continue
         try:
             numbers.append(int(str(ed.get("number", "0")).strip()))
