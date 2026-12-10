@@ -40,6 +40,7 @@ notifikasi Telegram dikirim — jalankan ulang workflow *2 · Terbit otomatis*.
 | `cloud_publish.py` | orkestrator Pintu 2 (polling Pages, distribusi, notifikasi) |
 | `intent.py` | menerjemahkan dispatch / issue / komentar `@revisi` jadi variabel kerja |
 | `../.github/workflows/3-cek-gemini.yml` | tombol cek model Gemini dari tab Actions |
+| `issue_report.py` | menempel hasil cek ke issue lewat REST API (dipakai workflow 3) |
 | `gemini_check.py` | uji kunci Gemini + daftar model yang benar-benar bisa dipakai |
 | `sheets_webhook.gs` | kode Apps Script penerima log Sheets (dipasang manual, sekali) |
 | `sheets_test.py` | uji koneksi webhook Sheets tanpa menunggu edisi baru |
@@ -90,9 +91,13 @@ Cari nama yang benar untuk kunci Anda — **tanpa terminal**, lewat GitHub:
 
 > **Actions → *3 · Cek model Gemini* → Run workflow**
 
-Biarkan kolom kandidat kosong. Hasilnya tampil di halaman run: daftar model
-yang tersedia, status `[SIAP]`/`[GAGAL]` per kandidat, dan baris siap-tempel
-`GEMINI_MODEL=…`. Tidak ada yang ditulis ke repo.
+Biarkan kolom kandidat kosong. Hasilnya ditempel sebagai komentar di issue
+**"Cek model Gemini (hasil otomatis)"** (juga tersimpan sebagai artefak
+`hasil-cek-gemini`): daftar model yang tersedia, status `[SIAP]`/`[GAGAL]` per
+kandidat, dan baris siap-tempel untuk variable `GEMINI_MODEL`.
+
+Kalau ingin menunjuk issue lain, set repo variable `KANTOR_HASIL_ISSUE` berisi
+nomor issue. Tidak ada yang ditulis ke isi repo.
 
 Kalau lebih nyaman di komputer sendiri:
 

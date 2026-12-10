@@ -5,8 +5,9 @@ name: 3 · Cek model Gemini
 # daftar model lalu menguji satu permintaan kecil per kandidat.
 #
 # Pakai: tab Actions → "3 · Cek model Gemini" → Run workflow.
-# Hasilnya muncul di ringkasan run (dan di log). Salin baris "GEMINI_MODEL=…"
-# ke Settings → Secrets and variables → Actions → Variables.
+# Hasilnya: ringkasan run, artefak `hasil-cek-gemini`, dan komentar di issue
+# laporan. Salin baris "Isi repo variable GEMINI_MODEL …" ke
+# Settings → Secrets and variables → Actions → Variables.
 on:
   workflow_dispatch:
     inputs:
@@ -69,42 +70,12 @@ jobs:
           retention-days: 14
           if-no-files-found: warn
 
-      - name: Simpan hasil sebagai komentar issue
+      - name: Simpan hasil ke issue
         if: always()
         env:
-          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          ISSUE_NOMOR: ${{ vars.KANTOR_HASIL_ISSUE }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -uo pipefail
-          JUDUL="Cek model Gemini (hasil otomatis)"
-
-          # Pencarian GitHub punya jeda indeks: setelah issue dibuat, --search
-          # belum tentu menemukannya. Jadi ambil daftar biasa lalu cocokkan judul.
-          cari() {
-            gh issue list --repo "$REPO" --state all --limit 200 --json number,title \
-              | python3 -c "import json,sys;d=json.load(sys.stdin);print(next((i['number'] for i in d if i['title']==sys.argv[1]),''))" "$JUDUL"
-          }
-
-          NOMOR="$(cari)"
-          if [ -z "$NOMOR" ]; then
-            URL_ISSUE="$(gh issue create --repo "$REPO" --title "$JUDUL" \
-              --body "Issue ini diisi otomatis oleh workflow **3 · Cek model Gemini**. Jangan dihapus; hasil cek berikutnya menempel di sini." || true)"
-            NOMOR="$(printf '%s' "$URL_ISSUE" | sed -n 's#.*/issues/\([0-9]*\)$#\1#p')"
-          fi
-
-          if [ -z "$NOMOR" ]; then
-            echo "Tidak bisa menemukan/membuat issue hasil; hasil tetap ada di ringkasan run."
-            exit 0
-          fi
-
-          {
-            echo "### Cek $(date -u '+%Y-%m-%d %H:%M UTC')"
-            echo ""
-            echo '```'
-            cat /tmp/hasil.txt 2>/dev/null || echo "(tidak ada keluaran)"
-            echo '```'
-            echo ""
-            echo "_Run: $RUN_URL_"
-          } > /tmp/komentar.md
-          gh issue comment "$NOMOR" --repo "$REPO" --body-file /tmp/komentar.md
+          JUDUL_ISSUE: Cek model Gemini (hasil otomatis)
+        run: python kantor_cloud/issue_report.py
