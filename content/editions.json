@@ -1,6 +1,69 @@
 {
   "editions": [
     {
+      "slug": "gotong-royong-di-kampung-kota",
+      "type": "slides",
+      "rubric": "bedah-gejala",
+      "edition": "005",
+      "number": "01",
+      "date": "2026-12-10",
+      "title": "Mitos gotong royong di kampung kota.",
+      "kicker": "Bedah Gejala · Solidaritas Kota",
+      "summary": "Kenapa kerja bakti di kota beda rasa dengan di desa?",
+      "status": "published",
+      "featured": true,
+      "cover": {
+        "image": "img/gotong-royong-di-kampung-kota.png",
+        "alt": "Warga kampung kota kerja bakti membersihkan saluran air.",
+        "caption": "Warga kampung kota kerja bakti membersihkan saluran air.",
+        "wide": true
+      },
+      "slides": [
+        {
+          "label": "Kondisi Awal",
+          "heading": "Kerja bakti hari minggu.",
+          "body": "Pernahkah kamu diminta iuran atau kerja bakti dadakan di gang kos atau kampung kota? Di atas kertas, ini wujud gotong royong warisan leluhur kita yang sah dan murni.\n\n> **Catatan** Warisan leluhur atau beban baru?"
+        },
+        {
+          "label": "Dua Sisi Mata Uang",
+          "heading": "Tradisi asli atau buatan?",
+          "body": "Sebagian ahli bilang gotong royong adalah nilai murni warisan leluhur (Simarmata dkk., 2020). Tapi ada juga riset yang menyebutnya tradisi rekaan negara untuk mengikat warga (Kobayashi, 2004). Di kota, batas keduanya makin buram.\n\n> **Catatan** Asli dari dulu atau diatur?"
+        },
+        {
+          "label": "Realitas Lapangan",
+          "heading": "Beban warga urban sibuk.",
+          "body": "Bagi warga kampung kota yang kerja dari pagi sampai malam, gotong royong sering berubah wujud. Bukan lagi relawan sukarela, tapi kewajiban sosial yang kadang melelahkan di tengah himpitan hidup.\n\n> **Catatan** Antara peduli dan kelelahan."
+        },
+        {
+          "label": "Sudut Pandang Lain",
+          "heading": "Modal sosial penyelamat.",
+          "body": "Di sisi lain, tanpa gotong royong informal ini, hidup di perkotaan yang keras jadi makin berat. Gotong royong jadi jaring pengaman saat tetangga terkena musibah mendadak.\n\n> **Catatan** Jaring pengaman warga kota."
+        },
+        {
+          "label": "Kesimpulan Sosiologis",
+          "heading": "Bentuknya berubah seiring zaman.",
+          "body": "Gotong royong di kota bukan lagi soal cangkul dan lumpur semata, melainkan cara bertahan hidup. Keduanya benar: bisa jadi beban, tapi juga penyelamat.\n\n> **Catatan** Adaptasi solidaritas modern."
+        }
+      ],
+      "references": [
+        {
+          "text": "Nicholas Simarmata dkk. (2020). Gotong Royong in Indonesian History. DigitalPress — Slide ke-2",
+          "url": ""
+        },
+        {
+          "text": "Kazuo Kobayashi (2004). Some Aspects of Institutionalized Gotong Royong. Southeast Asian Studies — Slide ke-2",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "BedahGejala",
+        "Sosiografi",
+        "Gotong",
+        "Royong",
+        "Kampung"
+      ]
+    },
+    {
       "slug": "asal-usul-sosiologi",
       "type": "slides",
       "rubric": "pelajaran",
@@ -11,7 +74,7 @@
       "kicker": "Dari gejolak Eropa abad ke-19 ke lensa yang kita pakai hari ini.",
       "summary": "Tiga gelombang perubahan, enam perintis, dan empat konsep inti yang lahir dari sana.",
       "status": "published",
-      "featured": true,
+      "featured": false,
       "cover": {
         "image": "img/asal-usul-sosiologi.webp",
         "alt": "Ilustrasi halftone jalan kota industri abad ke-19: cerobong asap, kerumunan pekerja, seorang lelaki bertopi membaca koran, dan satu perempuan berselendang merah.",
