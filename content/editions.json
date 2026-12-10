@@ -1,6 +1,72 @@
 {
   "editions": [
     {
+      "slug": "gotong-royong-di-kampung-kota",
+      "type": "slides",
+      "rubric": "bedah-gejala",
+      "edition": "005",
+      "number": "06",
+      "date": "2026-12-10",
+      "title": "Gotong Royong Di Kampung Kota.",
+      "kicker": "Bedah Gejala · Gotong royong di kampung kota",
+      "summary": "Satu bacaan ringkas tentang Gotong royong di kampung kota — dari kebiasaan sehari-hari ke konsepnya.",
+      "status": "published",
+      "featured": true,
+      "cover": {
+        "image": "img/gotong-royong-di-kampung-kota.png",
+        "alt": "Gotong royong di kampung kota: pola yang kita jalani bersama.",
+        "caption": "Gotong royong di kampung kota: pola yang kita jalani bersama.",
+        "wide": true
+      },
+      "slides": [
+        {
+          "label": "Fenomena harian",
+          "heading": "Mulai dari yang kita lakukan tiap hari.",
+          "body": "Topik **Gotong royong di kampung kota** sering kita jalani tanpa nama. Sosiologi memberi nama pada pola itu, supaya kita bisa membicarakannya tanpa saling menyalahkan.\n\nCoba ingat satu kebiasaan kecil di rumah atau di jalan — di situlah pola mulai terlihat.\n\n> **Catatan** Yang terasa pribadi sering ternyata pola bersama."
+        },
+        {
+          "label": "Konsep",
+          "heading": "Satu istilah, satu analogi.",
+          "body": "Catatan riset: Kota Pematangsiantar: Motto dari kota ini adalah &quot;sapangambei manoktok hitei&quot; yang berasal dari bahasa Batak Simalungun yang memiliki arti &quot;saling bergotong-royong demi mencapai\n\nAnalogi: seperti antre di warung. Tidak ada papan aturannya, tapi semua tahu siapa yang lebih dulu. Aturan tak tertulis itulah yang dibaca sosiologi.\n\n> **Catatan** Norma bekerja paling kuat saat tak terlihat."
+        },
+        {
+          "label": "Dua sudut pandang",
+          "heading": "Tidak ada satu cerita.",
+          "body": "Sudut pertama melihat pola ini sebagai hasil kebiasaan bersama. Sudut kedua melihatnya sebagai akibat struktur: siapa punya waktu, uang, dan ruang untuk memilih.\n\nDua-duanya perlu, dan keduanya bisa kita uji dengan data.\n\n> **Catatan** Berimbang bukan berarti tanpa pendirian."
+        },
+        {
+          "label": "Latihan",
+          "heading": "Bawa pulang satu pertanyaan.",
+          "body": "Sebelum menilai, tanyakan dulu: siapa yang diuntungkan oleh aturan ini, dan siapa yang menanggung bebannya?\n\nPertanyaan itu lebih berguna daripada vonis.\n\n> **Catatan** Pertanyaan bagus bertahan lebih lama dari jawaban cepat."
+        }
+      ],
+      "references": [
+        {
+          "text": "Nicholas Simarmata, Kwartarini Wahyu Yuniarti, Bagus Riyono (2020). Gotong Royong in Indonesian History. doi:10.29037/digitalpress.45341",
+          "url": ""
+        },
+        {
+          "text": "Kazuo Kobayashi (2004). Some Aspects of Institutionalized Gotong Royong. doi:10.5512/sea.2004.26",
+          "url": ""
+        },
+        {
+          "text": "Suci N. Kaplale, Feky Manuputty, Simona Christina Henderika Litaay (2022). INTERAKSI WANITA BERCADAR DI KAMPUNG KISAR - KOTA AMBON. doi:10.30598/komunitasvol5issue1page35-44",
+          "url": ""
+        },
+        {
+          "text": "Fransiskus Seda, Maria Dominika Niron (2022). WUAT WA'I: MODEL GOTONG-ROYONG MASYARAKAT MANGGARAI DALAM PEMBIAYAAN PENDIDIKAN DI PERGURUAN TINGGI. doi:10.24832/jpnk.v7i1.1864",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "BedahGejala",
+        "Sosiografi",
+        "Gotong",
+        "Royong",
+        "Kampung"
+      ]
+    },
+    {
       "slug": "asal-usul-sosiologi",
       "type": "slides",
       "rubric": "pelajaran",
@@ -11,7 +77,7 @@
       "kicker": "Dari gejolak Eropa abad ke-19 ke lensa yang kita pakai hari ini.",
       "summary": "Tiga gelombang perubahan, enam perintis, dan empat konsep inti yang lahir dari sana.",
       "status": "published",
-      "featured": true,
+      "featured": false,
       "cover": {
         "image": "img/asal-usul-sosiologi.webp",
         "alt": "Ilustrasi halftone jalan kota industri abad ke-19: cerobong asap, kerumunan pekerja, seorang lelaki bertopi membaca koran, dan satu perempuan berselendang merah.",
