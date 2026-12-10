@@ -39,8 +39,24 @@ notifikasi Telegram dikirim — jalankan ulang workflow *2 · Terbit otomatis*.
 | `cloud_produce.py` | orkestrator Pintu 1 (menulis `content/editions.json`, `assets/social/<slug>/`, `.pr_body_tmp.md`) |
 | `cloud_publish.py` | orkestrator Pintu 2 (polling Pages, distribusi, notifikasi) |
 | `intent.py` | menerjemahkan dispatch / issue / komentar `@revisi` jadi variabel kerja |
+| `local.py` | jalur lokal: produksi + (opsional) PR draft lewat `gh` |
 | `dry_run.py` | uji kering §8.3: jalankan seluruh rantai di salinan sementara lalu periksa hasilnya |
 | `../.github/workflows/0-mulai-produksi.yml` | pemicu tipis (workflow_dispatch → workflow 1) untuk org yang mengunci tombol Run workflow |
+
+## Jalur lokal (cadangan, tanpa Actions)
+
+Kalau izin Actions organisasi belum terbuka, produksi bisa dijalankan dari
+komputer sendiri:
+
+```bash
+python kantor_cloud/local.py "Uang rokok dan solidaritas warung" --rubrik "Bedah Gejala"
+# tinjau assets/social/<slug>/slide_*.png dan .pr_body_tmp.md
+python kantor_cloud/local.py "Uang rokok dan solidaritas warung" --rubrik "Bedah Gejala" --ship
+```
+
+Tanpa `--ship` tidak ada yang di-commit. Dengan `--ship`, skrip membuat cabang
+`draft/<slug>`, commit, push, dan membuka PR draft lewat `gh` — jalur yang sama
+dengan Pintu 1, hanya pemicunya tangan Anda, bukan runner GitHub.
 
 ## Uji lokal
 
