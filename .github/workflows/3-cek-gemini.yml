@@ -54,6 +54,6 @@ jobs:
             echo "### Hasil cek model Gemini"
             echo ""
             echo '```'
-            grep -E '^\[(SIAP|GAGAL)\]|^GEMINI_MODEL=|^Model yang tersedia|^  - |^Kandidat:' /tmp/hasil.txt || true
+            grep -E '^\[(SIAP|GAGAL)\]|^Isi repo variable|^  [a-z0-9.,-]+$|^Model yang tersedia|^  - |^Kandidat:' /tmp/hasil.txt || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
