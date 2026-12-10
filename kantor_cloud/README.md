@@ -1,0 +1,62 @@
+# Kantor Virtual Sosiografis
+
+Enam "karyawan" otomatis yang memproduksi dan menerbitkan satu edisi Sosiografis
+tanpa biaya (GitHub Actions + free tier). Rujukan lengkap: `SPEC-TEKNIS-KANTOR-VIRTUAL-SOSIOGRAFIS.md`.
+
+```
+Pintu 1 — .github/workflows/1-produksi-edisi.yml
+  Rina (riset) → Bima (nulis) → Pak Hadi (QA) → Sari (render slide) → Dika (video) → PR draft
+Pintu 2 — .github/workflows/2-terbit-otomatis.yml
+  tunggu GitHub Pages → Buffer (IG carousel, utas X, TikTok) → Telegram + Google Sheets
+```
+
+## Cara memakai
+
+1. **Lewat tombol:** Actions → *1 · Produksi edisi* → Run workflow → isi topik & rubrik.
+2. **Lewat issue:** buat issue, beri label `ide-konten`. Judul = topik;
+   baris pertama badan = nama rubrik (mis. `Bedah Gejala`), sisanya catatan.
+3. **Revisi:** komentari `@revisi tambah rujukan BPS` pada PR draf. Workflow
+   memakai ulang cabang `draft/<slug>`, memperbarui naskah + slide + badan PR.
+
+Setelah PR di-merge (label `draft/<slug>`), Pintu 2 menunggu
+`https://sosiografis.github.io/assets/social/<slug>/slide_01.png` balas 200,
+baru mengirim ke Buffer. Kalau Pages belum siap, distribusi ditunda dan
+notifikasi Telegram dikirim — jalankan ulang workflow *2 · Terbit otomatis*.
+
+## Berkas
+
+| Berkas | Isi |
+| --- | --- |
+| `common.py` | palet & tipografi situs, rubrik resmi, helper slug/nomor/JSON |
+| `agents.py` | Rina (OpenAlex + Wikipedia), Bima (Gemini), Pak Hadi (QA), Sari (FLUX.1), Dika (edge-tts), Tari (Buffer) |
+| `render.py` | mesin visual: halftone, kerangka slide, PNG 1080×1350, sampul 1400×437, MP4, HTML fallback |
+| `cloud_produce.py` | orkestrator Pintu 1 (menulis `content/editions.json`, `assets/social/<slug>/`, `.pr_body_tmp.md`) |
+| `cloud_publish.py` | orkestrator Pintu 2 (polling Pages, distribusi, notifikasi) |
+| `intent.py` | menerjemahkan dispatch / issue / komentar `@revisi` jadi variabel kerja |
+| `dry_run.py` | uji kering §8.3: jalankan seluruh rantai di salinan sementara lalu periksa hasilnya |
+
+## Uji lokal
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+pip install -r kantor_cloud/requirements.txt
+sudo apt-get install -y ffmpeg fonts-dejavu-core fonts-urw-base35
+python kantor_cloud/dry_run.py "Kerumunan di halte bus kota"
+```
+
+Tanpa kunci API, seluruh rantai tetap berjalan (mode lokal): naskah darurat
+bertanda `[CEK SUMBER]`, ilustrasi siluet halftone, dan video dilewati.
+
+## Keamanan
+
+Repo publik, jadi setiap job memasang guard `github.actor == github.repository_owner`
+plus syarat bentuk event (label `ide-konten`, komentar diawali `@revisi`, merge dari
+cabang `draft/*`). Seluruh input dari issue/komentar masuk lewat `env:` dan
+`GITHUB_OUTPUT`, tidak pernah dinterpolasi ke shell.
+
+## Yang tidak disentuh
+
+`index.html`, `arsip/`, `pelajaran/`, `tentang/`, `surat-pembaca/`, `css/site.css`,
+`js/site.js`, `fonts/*` tetap buatan tangan. Kantor Virtual hanya menambah data
+(`content/editions.json`) dan aset (`assets/img/<slug>.png`, `assets/social/<slug>/`),
+lalu menyerahkan sisanya ke `node build.js` (feed, sitemap, halaman arsip).
