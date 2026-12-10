@@ -1,0 +1,170 @@
+name: 1 · Produksi edisi (Pintu 1)
+
+# Kantor Virtual Sosiografis — Bagian 3 & 8 spesifikasi.
+# Tiga pintu masuk, semuanya hanya untuk pemilik akun:
+#   1. Tombol "Run workflow"  (workflow_dispatch)
+#   2. Issue berlabel `ide-konten`
+#   3. Komentar `@revisi …` pada Pull Request draft
+on:
+  workflow_dispatch:
+    inputs:
+      topik:
+        description: "Topik edisi (boleh kosong bila memakai ide dari issue/PR)"
+        type: string
+        default: ""
+      rubrik:
+        description: "Rubrik (kamus-saku, bedah-gejala, data-bicara, jejak-pemikir, kutipan-redaksi, pelajaran, surat-pembaca)"
+        type: string
+        default: "Kamus Saku"
+      catatan:
+        description: "Catatan tambahan untuk Bima (opsional)"
+        type: string
+        default: ""
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: produksi-${{ github.event.issue.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  produksi:
+    # Guard keamanan: repo publik, jadi hanya PEMILIK akun yang boleh memicu.
+    if: >
+      github.actor == github.repository_owner && (
+        github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'issues' && github.event.label.name == 'ide-konten') ||
+        (github.event_name == 'issue_comment' && github.event.issue.pull_request != null &&
+         startsWith(github.event.comment.body, '@revisi') && github.event.issue.state == 'open')
+      )
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+
+      - name: Pasang ffmpeg & font
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-urw-base35 fonts-dejavu-core
+
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pasang dependensi
+        run: |
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --quiet -r kantor_cloud/requirements.txt
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Tentukan topik, rubrik, dan cabang
+        id: intent
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_TOPIK: ${{ inputs.topik }}
+          INPUT_RUBRIK: ${{ inputs.rubrik }}
+          INPUT_CATATAN: ${{ inputs.catatan }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          PR_NUMBER: ${{ github.event.issue.number }}
+          PR_BRANCH: ${{ github.event.issue.head.ref }}
+          PR_TITLE: ${{ github.event.issue.title }}
+        run: python kantor_cloud/intent.py
+
+      - name: Pakai cabang draf yang sudah ada (mode revisi)
+        if: steps.intent.outputs.existing_slug != ''
+        env:
+          BRANCH: ${{ steps.intent.outputs.branch }}
+        run: |
+          git fetch --depth=2 origin "$BRANCH"
+          git checkout -B "$BRANCH" "origin/$BRANCH"
+
+      - name: Rina, Bima, Pak Hadi, Sari, Dika
+        if: steps.intent.outputs.skip != '1'
+        id: produce
+        env:
+          TOPIC: ${{ steps.intent.outputs.topic }}
+          RUBRIC: ${{ steps.intent.outputs.rubric }}
+          NOTE: ${{ steps.intent.outputs.note }}
+          EXISTING_SLUG: ${{ steps.intent.outputs.existing_slug }}
+          BRANCH: ${{ steps.intent.outputs.branch }}
+          REPO: ${{ github.repository }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+          TIKTOK_VOICE: ${{ vars.TIKTOK_VOICE }}
+          SITE_BASE_URL: ${{ vars.SITE_BASE_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python kantor_cloud/cloud_produce.py
+
+      - name: Buang artefak sementara
+        if: always()
+        run: |
+          rm -rf _site
+          find . -name '__pycache__' -type d -prune -exec rm -rf {} +
+          find . -name '.tmp' -type d -prune -exec rm -rf {} +
+
+      - name: Buka / perbarui Pull Request draft
+        if: steps.intent.outputs.skip != '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.intent.outputs.branch }}
+          TITLE: ${{ steps.produce.outputs.edition }}
+          SLUG: ${{ steps.produce.outputs.slug }}
+          JUDUL: ${{ steps.produce.outputs.title }}
+          PR_NUMBER: ${{ steps.intent.outputs.pr_number }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BRANCH" ]; then exit 0; fi
+          git config user.name "Kantor Virtual Sosiografis"
+          git config user.email "kantor@sosiografis.github.io"
+          # Identitas untuk push memakai token bawaan GitHub Actions.
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan untuk di-commit."
+          else
+            git commit -m "Draf ${TITLE:-Edisi baru}: ${JUDUL:-$SLUG}"
+            git push origin "HEAD:refs/heads/$BRANCH" ||
+              git push --force-with-lease origin "HEAD:refs/heads/$BRANCH"
+          fi
+          if [ -n "$PR_NUMBER" ]; then
+            gh pr edit "$PR_NUMBER" --body-file .pr_body_tmp.md
+            gh pr ready "$PR_NUMBER" --undo 2>/dev/null || true
+          else
+            gh pr create --draft --base main --head "$BRANCH" \
+              --title "Draf ${TITLE:-Edisi baru} · ${JUDUL:-$SLUG}" \
+              --body-file .pr_body_tmp.md
+          fi
+          rm -f .pr_body_tmp.md
+
+      - name: Ringkasan
+        if: always()
+        env:
+          SLUG: ${{ steps.produce.outputs.slug }}
+          SCORE: ${{ steps.produce.outputs.score }}
+        run: |
+          {
+            echo "### Kantor Virtual — laporan produksi"
+            echo ""
+            echo "- Slug: \`${SLUG:-(-)}\`"
+            echo "- Skor QA Pak Hadi: **${SCORE:-(-)}**"
+          } >> "$GITHUB_STEP_SUMMARY"
