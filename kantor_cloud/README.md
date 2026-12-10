@@ -12,9 +12,15 @@ Pintu 2 — .github/workflows/2-terbit-otomatis.yml
 
 ## Cara memakai
 
-1. **Lewat tombol:** Actions → *1 · Produksi edisi* → Run workflow → isi topik & rubrik.
-2. **Lewat issue:** buat issue, beri label `ide-konten`. Judul = topik;
-   baris pertama badan = nama rubrik (mis. `Bedah Gejala`), sisanya catatan.
+Tiga pintu, pilih yang paling nyaman:
+
+1. **Lewat issue (cara paling andal):** buat issue baru, beri label `ide-konten`.
+   Judul = topik; baris pertama badan = nama rubrik (mis. `Bedah Gejala`),
+   sisanya catatan untuk Bima. Cara ini tidak bergantung pada tombol
+   "Run workflow" yang bisa disembunyikan oleh setelan org.
+2. **Lewat tombol:** Actions → *Kantor Virtual — mulai produksi* → Run workflow.
+   Workflow tipis ini memanggil *1 · Produksi edisi*; dipakai kalau tombol
+   "Run workflow" pada workflow 1 sendiri tidak muncul.
 3. **Revisi:** komentari `@revisi tambah rujukan BPS` pada PR draf. Workflow
    memakai ulang cabang `draft/<slug>`, memperbarui naskah + slide + badan PR.
 
@@ -34,6 +40,7 @@ notifikasi Telegram dikirim — jalankan ulang workflow *2 · Terbit otomatis*.
 | `cloud_publish.py` | orkestrator Pintu 2 (polling Pages, distribusi, notifikasi) |
 | `intent.py` | menerjemahkan dispatch / issue / komentar `@revisi` jadi variabel kerja |
 | `dry_run.py` | uji kering §8.3: jalankan seluruh rantai di salinan sementara lalu periksa hasilnya |
+| `../.github/workflows/0-mulai-produksi.yml` | pemicu tipis (workflow_dispatch → workflow 1) untuk org yang mengunci tombol Run workflow |
 
 ## Uji lokal
 
