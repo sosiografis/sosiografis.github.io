@@ -36,9 +36,13 @@ concurrency:
 
 jobs:
   produksi:
-    # Guard keamanan: repo publik, jadi hanya PEMILIK akun yang boleh memicu.
+    # Guard keamanan: repo publik, jadi hanya pemilik/redaksi terdaftar yang boleh memicu.
+    # Repo ini milik ORGANISASI, sehingga `github.actor` tidak pernah sama dengan
+    # `github.repository_owner`; karena itu ada daftar izin lewat repo variable
+    # `KANTOR_OWNERS` (mis. "syaifuddinsholehts"). Kosong = hanya aktor yang
+    # kebetulan bernama sama dengan pemilik repo.
     if: >
-      github.actor == github.repository_owner && (
+      (github.actor == github.repository_owner || contains(format(',{0},', vars.KANTOR_OWNERS), format(',{0},', github.actor))) && (
         github.event_name == 'workflow_dispatch' ||
         (github.event_name == 'issues' && github.event.label.name == 'ide-konten') ||
         (github.event_name == 'issue_comment' && github.event.issue.pull_request != null &&

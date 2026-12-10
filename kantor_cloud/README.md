@@ -56,10 +56,20 @@ bertanda `[CEK SUMBER]`, ilustrasi siluet halftone, dan video dilewati.
 
 ## Keamanan
 
-Repo publik, jadi setiap job memasang guard `github.actor == github.repository_owner`
-plus syarat bentuk event (label `ide-konten`, komentar diawali `@revisi`, merge dari
-cabang `draft/*`). Seluruh input dari issue/komentar masuk lewat `env:` dan
-`GITHUB_OUTPUT`, tidak pernah dinterpolasi ke shell.
+Repo ini milik **organisasi** `sosiografis`, jadi `github.actor` tidak pernah sama
+dengan `github.repository_owner`. Guard-nya:
+
+```
+github.actor == github.repository_owner
+  || contains(format(',{0},', vars.KANTOR_OWNERS), format(',{0},', github.actor))
+```
+
+`KANTOR_OWNERS` adalah repo **variable** berisi daftar username yang boleh memicu,
+dipisah koma (mis. `syaifuddinsholehts,teman-redaksi`). Kosongkan untuk mengunci
+total. Setiap job juga mensyaratkan bentuk event yang sah (label `ide-konten`,
+komentar diawali `@revisi`, merge dari cabang `draft/*`). Seluruh input dari
+issue/komentar masuk lewat `env:` dan `GITHUB_OUTPUT`, tidak pernah dinterpolasi
+ke shell.
 
 ## Yang tidak disentuh
 
