@@ -47,8 +47,11 @@ Selain paragraf biasa, isi slide bisa memuat tiga blok khusus:
 | `01. **Sosiologi dasar** \| Basic (Pure) Sociology \| Riset dan uji teori.` | Poin bernomor dengan istilah asli: miring abu di bawah label. |
 | `> **Punya pertanyaan?** Kirim lewat Surat Pembaca.` | Kotak tinta penutup, label mono merah di atas teks Fraunces. |
 | `> C. Wright Mills, *The Sociological Imagination* (1959).` | Kotak tinta tanpa label, untuk kutipan atau sumber. |
+| `- **Tempat** sepatu di rumah: biasa di London, janggal di Tokyo` (satu blok, satu baris per istilah) | Baris istilah: label mono merah di kiri, teks di kanan. |
+| `! Catatan redaksi: istilah netral, bukan vonis moral.` | Catatan merah satu baris — peringatan atau penegasan redaksi. |
+| `_ Gbr. 2 — Yang datang terlambat: tak keliru, hanya jadi perhatian.` | Catatan kaki miring (mono abu) — sumber, keterangan gambar, atau catatan kecil. |
 
-Field tambahan per slide (opsional): `label` (kicker “01 · Label”, mengganti “Rubrik · No.”), `tag` + `tagEn` (baris label tujuan, mis. “Tujuan 01 dari 04” dan “Cultural sensitivity”), `marginalia` (catatan miring di atas judul), dan `pairs` (kartu pendamping `{ label, title, text }` — dua kartu tampil berdampingan dengan tanda +, tiga kartu atau lebih menjadi kisi dua kolom). Sampul bisa memakai `cover.wide: true` untuk gambar panorama (rasio 16:5, bukan 3:2).
+Field tambahan per slide (opsional): `label` (kicker “01 · Label”, mengganti “Rubrik · No.”), `pronounce` (baris cara baca di bawah judul, mis. “pe·ri·la·ku me·nyim·pang / nomina”), `tag` + `tagEn` (baris label tujuan, mis. “Tujuan 01 dari 04” dan “Cultural sensitivity”), `marginalia` (catatan miring di atas judul), dan `pairs` (kartu pendamping `{ label, title, text }` — dua kartu tampil berdampingan dengan tanda +, tiga kartu atau lebih menjadi kisi dua kolom). Sampul bisa memakai `cover.wide: true` untuk gambar panorama (rasio 16:5, bukan 3:2).
 
 ### Edisi dari rubrik Pelajaran
 

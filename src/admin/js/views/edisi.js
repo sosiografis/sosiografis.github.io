@@ -255,6 +255,12 @@ export function editionEditorView({ slug, navigate }) {
               hint: 'Opsional. Satu catatan miring di atas judul, mis. “imajinasi sosiologis”.',
             },
             {
+              key: 'pronounce',
+              label: 'Cara baca',
+              type: 'text',
+              hint: 'Opsional. Baris mono di bawah judul untuk entri kamus, mis. “pe·ri·la·ku / nomina”.',
+            },
+            {
               key: 'tag',
               label: 'Label tujuan',
               type: 'text',
@@ -272,7 +278,7 @@ export function editionEditorView({ slug, navigate }) {
               type: 'textarea',
               rows: 6,
               wide: true,
-              hint: 'Paragraf dipisah baris kosong. Daftar bernomor: “01. **LABEL** teks”, istilah asli: “01. **LABEL** | istilah | teks”. Kotak tinta: “> **LABEL** teks” (satu kata tebal di awal jadi labelnya). **tebal** dan *miring* didukung.',
+              hint: 'Paragraf dipisah baris kosong. Daftar bernomor: “01. **LABEL** teks”. Baris istilah: “- **LABEL** teks”. Catatan merah: “! teks”. Catatan kaki: “_ teks”. Kotak tinta: “> **LABEL** teks”. **tebal** dan *miring* didukung.',
             },
             {
               key: 'pairs',
