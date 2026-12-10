@@ -54,8 +54,24 @@ RUBRICS = [
 ]
 RUBRIC_NAMES = dict(RUBRICS)
 
-# Model Gemini bawaan; bisa ditimpa lewat repo variable GEMINI_MODEL.
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL") or "gemini-3.8-flash"
+def _normalise_model(value: str) -> str:
+    """`models/gemini-x`, `gemini-x:generateContent`, spasi, atau kosong → id polos."""
+    name = str(value or "").strip().strip("'\"")
+    if name.startswith("models/"):
+        name = name[len("models/") :]
+    return name.split(":")[0].strip()
+
+
+# Model Gemini: urutan percobaan bila satu nama tidak tersedia (503/404).
+# Bisa diatur lewat repo variable GEMINI_MODEL — boleh berisi beberapa nama
+# dipisah koma, mis. "gemini-2.5-flash,gemini-2.0-flash".
+_MODEL_ENV = os.environ.get("GEMINI_MODEL") or ""
+GEMINI_MODELS = [_normalise_model(m) for m in _MODEL_ENV.split(",") if _normalise_model(m)] or [
+    "gemini-2.5-flash",
+    "gemini-2.0-flash",
+    "gemini-flash-latest",
+]
+GEMINI_MODEL = GEMINI_MODELS[0]  # nama utama (dipakai di log & pesan)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
