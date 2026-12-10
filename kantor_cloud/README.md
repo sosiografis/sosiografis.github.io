@@ -136,6 +136,22 @@ export GOOGLE_SHEETS_TOKEN='kata-sandi-tadi'
 python kantor_cloud/sheets_test.py
 ```
 
+## Kalau produksi memakai naskah lokal
+
+Log badan PR menyebut penyebabnya. Yang paling sering:
+
+| Log | Arti | Tindakan |
+| --- | --- | --- |
+| `naskah dari Gemini (…)` | normal | — |
+| `model "x" tidak ada … dilewati` | nama di variable salah | jalankan *3 · Cek model Gemini*, pakai nama dari daftar `[SIAP]` |
+| `semua model Gemini pada daftar gagal` | kunci ditolak/kuota habis | lihat status 403/429 pada komentar issue hasil cek |
+| `tanpa GEMINI_API_KEY` | secret belum ada | Settings → Secrets → `GEMINI_API_KEY` |
+| `[CEK SUMBER]` di naskah | rujukan belum terverifikasi | periksa manual sebelum merge |
+
+Variable `GEMINI_MODEL` **didahulukan** tetapi tidak menggantikan cadangan bawaan
+(`gemini-3.5-flash-lite` → `gemini-flash-lite-latest` → `gemini-3.8-flash` →
+`gemini-3.7-flash`), jadi satu nama yang sudah mati tidak mematikan produksi.
+
 ## Keamanan
 
 Repo ini milik **organisasi** `sosiografis`, jadi `github.actor` tidak pernah sama
