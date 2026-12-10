@@ -62,7 +62,9 @@ def check_yaml() -> None:
         job = next(iter(data["jobs"].values()))
         cond = json.dumps(job.get("if", ""))
         check("github.actor == github.repository_owner" in cond, f"Guard pemilik akun: {name}")
-        # repo organisasi: pemilik repo bukan actor, jadi butuh daftar izin
+        # repo organisasi: pemilik repo bukan actor, jadi butuh daftar izin.
+        # Ada dua jalur: daftar bawaan di dalam kode + repo variable KANTOR_OWNERS.
+        check("fromJSON(" in cond, f"Daftar izin bawaan: {name}")
         check("vars.KANTOR_OWNERS" in cond, f"Daftar izin redaksi (KANTOR_OWNERS): {name}")
 
 
