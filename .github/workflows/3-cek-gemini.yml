@@ -1,0 +1,59 @@
+name: 3 · Cek model Gemini
+
+# Alat bantu: mencari nama model Gemini yang benar-benar hidup untuk
+# GEMINI_API_KEY yang tersimpan di repo. Tidak menulis apa pun — hanya membaca
+# daftar model lalu menguji satu permintaan kecil per kandidat.
+#
+# Pakai: tab Actions → "3 · Cek model Gemini" → Run workflow.
+# Hasilnya muncul di ringkasan run (dan di log). Salin baris "GEMINI_MODEL=…"
+# ke Settings → Secrets and variables → Actions → Variables.
+on:
+  workflow_dispatch:
+    inputs:
+      kandidat:
+        description: "Nama model untuk diuji, dipisah koma (kosongkan untuk daftar bawaan)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  cek:
+    if: >
+      github.actor == github.repository_owner
+      || contains(fromJSON('["syaifuddinsholehts"]'), github.actor)
+      || contains(format(',{0},', vars.KANTOR_OWNERS), format(',{0},', github.actor))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil kode
+        uses: actions/checkout@v5
+
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pasang dependensi
+        run: python -m pip install --quiet -r kantor_cloud/requirements.txt
+
+      - name: Uji kunci & model
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          KANDIDAT: ${{ inputs.kandidat }}
+        run: |
+          set -o pipefail
+          ARGS=""
+          if [ -n "$KANDIDAT" ]; then
+            ARGS="$(printf '%s' "$KANDIDAT" | tr ',' ' ')"
+          fi
+          python kantor_cloud/gemini_check.py $ARGS 2>&1 | tee /tmp/hasil.txt
+          # Ringkasan singkat di halaman run, tanpa membocorkan kunci.
+          {
+            echo "### Hasil cek model Gemini"
+            echo ""
+            echo '```'
+            grep -E '^\[(SIAP|GAGAL)\]|^GEMINI_MODEL=|^Model yang tersedia|^  - |^Kandidat:' /tmp/hasil.txt || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

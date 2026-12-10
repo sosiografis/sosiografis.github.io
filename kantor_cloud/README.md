@@ -39,6 +39,7 @@ notifikasi Telegram dikirim — jalankan ulang workflow *2 · Terbit otomatis*.
 | `cloud_produce.py` | orkestrator Pintu 1 (menulis `content/editions.json`, `assets/social/<slug>/`, `.pr_body_tmp.md`) |
 | `cloud_publish.py` | orkestrator Pintu 2 (polling Pages, distribusi, notifikasi) |
 | `intent.py` | menerjemahkan dispatch / issue / komentar `@revisi` jadi variabel kerja |
+| `../.github/workflows/3-cek-gemini.yml` | tombol cek model Gemini dari tab Actions |
 | `gemini_check.py` | uji kunci Gemini + daftar model yang benar-benar bisa dipakai |
 | `sheets_webhook.gs` | kode Apps Script penerima log Sheets (dipasang manual, sekali) |
 | `sheets_test.py` | uji koneksi webhook Sheets tanpa menunggu edisi baru |
@@ -85,7 +86,15 @@ tidak bergantung pada satu nama:
   dipisah koma, mis. `gemini-2.5-flash,gemini-2.0-flash`. Awalan `models/`
   dan akhiran `:generateContent` otomatis dibuang.
 
-Cari nama yang benar untuk kunci Anda:
+Cari nama yang benar untuk kunci Anda — **tanpa terminal**, lewat GitHub:
+
+> **Actions → *3 · Cek model Gemini* → Run workflow**
+
+Biarkan kolom kandidat kosong. Hasilnya tampil di halaman run: daftar model
+yang tersedia, status `[SIAP]`/`[GAGAL]` per kandidat, dan baris siap-tempel
+`GEMINI_MODEL=…`. Tidak ada yang ditulis ke repo.
+
+Kalau lebih nyaman di komputer sendiri:
 
 ```bash
 export GEMINI_API_KEY='...'
