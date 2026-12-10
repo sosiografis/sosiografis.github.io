@@ -67,9 +67,11 @@ def _normalise_model(value: str) -> str:
 # dipisah koma, mis. "gemini-2.5-flash,gemini-2.0-flash".
 _MODEL_ENV = os.environ.get("GEMINI_MODEL") or ""
 GEMINI_MODELS = [_normalise_model(m) for m in _MODEL_ENV.split(",") if _normalise_model(m)] or [
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
-    "gemini-flash-latest",
+    # Terbukti menjawab untuk kunci di repo ini (lihat issue "Cek model Gemini").
+    "gemini-3.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
 ]
 GEMINI_MODEL = GEMINI_MODELS[0]  # nama utama (dipakai di log & pesan)
 
