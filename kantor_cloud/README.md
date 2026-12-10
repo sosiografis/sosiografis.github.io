@@ -39,6 +39,7 @@ notifikasi Telegram dikirim — jalankan ulang workflow *2 · Terbit otomatis*.
 | `cloud_produce.py` | orkestrator Pintu 1 (menulis `content/editions.json`, `assets/social/<slug>/`, `.pr_body_tmp.md`) |
 | `cloud_publish.py` | orkestrator Pintu 2 (polling Pages, distribusi, notifikasi) |
 | `intent.py` | menerjemahkan dispatch / issue / komentar `@revisi` jadi variabel kerja |
+| `gemini_check.py` | uji kunci Gemini + daftar model yang benar-benar bisa dipakai |
 | `sheets_webhook.gs` | kode Apps Script penerima log Sheets (dipasang manual, sekali) |
 | `sheets_test.py` | uji koneksi webhook Sheets tanpa menunggu edisi baru |
 | `local.py` | jalur lokal: produksi + (opsional) PR draft lewat `gh` |
@@ -71,6 +72,29 @@ python kantor_cloud/dry_run.py "Kerumunan di halte bus kota"
 
 Tanpa kunci API, seluruh rantai tetap berjalan (mode lokal): naskah darurat
 bertanda `[CEK SUMBER]`, ilustrasi siluet halftone, dan video dilewati.
+
+## Memilih model Gemini
+
+Nama model bisa berubah/tidak tersedia untuk sebuah kunci API. Kantor Virtual
+tidak bergantung pada satu nama:
+
+- `GEMINI_MODELS` dicoba **berurutan**; yang balas 404 dilewati (dan diingat
+  untuk sisa run), yang balas 429/503 dicoba model berikutnya.
+- Bawaan: `gemini-2.5-flash` → `gemini-2.0-flash` → `gemini-flash-latest`.
+- Repo **variable** `GEMINI_MODEL` boleh berisi satu atau beberapa nama
+  dipisah koma, mis. `gemini-2.5-flash,gemini-2.0-flash`. Awalan `models/`
+  dan akhiran `:generateContent` otomatis dibuang.
+
+Cari nama yang benar untuk kunci Anda:
+
+```bash
+export GEMINI_API_KEY='...'
+python kantor_cloud/gemini_check.py
+```
+
+Skrip itu mencetak daftar model yang tersedia, menguji tiap kandidat, dan
+memberi baris siap-tempel untuk `GEMINI_MODEL`. Kode status yang dilaporkan:
+`404` nama salah, `429` kuota, `503` sibuk, `403` kunci ditolak.
 
 ## Log ke Google Sheets (opsional)
 

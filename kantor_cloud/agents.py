@@ -21,6 +21,7 @@ import requests
 
 from common import (
     GEMINI_MODEL,
+    GEMINI_MODELS,
     HANDLE,
     SITE_URL,
     today_iso,
@@ -35,6 +36,9 @@ from common import (
 )
 
 UA = f"SosiografisCloudBot/1.0 ({SITE_URL})"
+
+# Model yang sudah terbukti tidak ada untuk kunci ini (404) — tidak dicoba lagi.
+_DEAD_MODELS: set[str] = set()
 
 
 # ------------------------------------------------------------------ 1. Rina
@@ -144,25 +148,46 @@ def run_bima_writer(
     key = os.environ.get("GEMINI_API_KEY")
     prompt = _writer_brief(topic, rubric, research, feedback, note)
     if key:
-        try:
-            payload = {
-                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "systemInstruction": {"parts": [{"text": WRITER_PROMPT}]},
-                "generationConfig": {"temperature": 0.65, "responseMimeType": "application/json"},
-            }
-            resp = requests.post(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent",
-                headers={"x-goog-api-key": key, "Content-Type": "application/json"},
-                json=payload,
-                timeout=120,
-            )
-            resp.raise_for_status()
-            text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
-            draft = json.loads(_extract_json(text))
-            log.append(f"Bima: naskah dari Gemini ({GEMINI_MODEL}).")
-            return _normalise_draft(draft, topic, rubric, research, edition_number)
-        except (requests.RequestException, KeyError, ValueError) as err:
-            log.append(f"Bima: Gemini gagal ({err}); memakai naskah lokal.")
+        payload = {
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "systemInstruction": {"parts": [{"text": WRITER_PROMPT}]},
+            "generationConfig": {"temperature": 0.65, "responseMimeType": "application/json"},
+        }
+        # Coba berurutan: nama model bisa salah, 503 karena sibuk, 429 kuota.
+        # Model yang tidak tersedia (404) dilewati untuk sisa run ini.
+        for model in GEMINI_MODELS:
+            if model in _DEAD_MODELS:
+                continue
+            try:
+                resp = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                    headers={"x-goog-api-key": key, "Content-Type": "application/json"},
+                    json=payload,
+                    timeout=120,
+                )
+            except requests.RequestException as err:
+                log.append(f"Bima: {model} tidak terjangkau ({err}).")
+                continue
+            if resp.status_code == 404:
+                _DEAD_MODELS.add(model)
+                log.append(f"Bima: model “{model}” tidak ada untuk kunci ini — dilewati.")
+                continue
+            if resp.status_code in (429, 503):
+                log.append(f"Bima: {model} sibuk (HTTP {resp.status_code}), mencoba model berikutnya.")
+                continue
+            try:
+                resp.raise_for_status()
+                text = resp.json()["candidates"][0]["content"]["parts"][0]["text"]
+                draft = json.loads(_extract_json(text))
+                log.append(f"Bima: naskah dari Gemini ({model}).")
+                return _normalise_draft(draft, topic, rubric, research, edition_number)
+            except (requests.RequestException, KeyError, IndexError, ValueError) as err:
+                log.append(f"Bima: balasan {model} tidak bisa dipakai ({err}).")
+                continue
+        log.append(
+            "Bima: semua model Gemini pada daftar gagal — memakai naskah lokal. "
+            f"Daftar yang dicoba: {', '.join(GEMINI_MODELS)}."
+        )
     else:
         log.append("Bima: tanpa GEMINI_API_KEY, menulis naskah lokal dari riset.")
     return _local_draft(topic, rubric, research, edition_number)
