@@ -1,0 +1,129 @@
+{
+  "edition_number": 5,
+  "topic": "Gotong royong di kampung kota",
+  "edition": {
+    "edition_code": "Edisi 005",
+    "rubric": "Bedah Gejala",
+    "slug": "gotong-royong-di-kampung-kota",
+    "date": "2026-12-10",
+    "title": "Gotong Royong Di Kampung Kota.",
+    "eyebrow": "Bedah Gejala · Gotong royong di kampung kota",
+    "subtitle": "Satu bacaan ringkas tentang Gotong royong di kampung kota — dari kebiasaan sehari-hari ke konsepnya.",
+    "cover_caption": "Gbr. 1 — Gotong royong di kampung kota: pola yang kita jalani bersama.",
+    "cover_image_prompt": "editorial vintage newspaper halftone illustration about Gotong royong di kampung kota, one red focal object, no text",
+    "slides": [
+      {
+        "kicker": "Fenomena harian",
+        "heading": "Mulai dari yang kita lakukan tiap hari.",
+        "body": "Topik **Gotong royong di kampung kota** sering kita jalani tanpa nama. Sosiologi memberi nama pada pola itu, supaya kita bisa membicarakannya tanpa saling menyalahkan.\n\nCoba ingat satu kebiasaan kecil di rumah atau di jalan — di situlah pola mulai terlihat.",
+        "callout": "Yang terasa pribadi sering ternyata pola bersama."
+      },
+      {
+        "kicker": "Konsep",
+        "heading": "Satu istilah, satu analogi.",
+        "body": "Catatan riset: Kota Pematangsiantar: Motto dari kota ini adalah &quot;sapangambei manoktok hitei&quot; yang berasal dari bahasa Batak Simalungun yang memiliki arti &quot;saling bergotong-royong demi mencapai\n\nAnalogi: seperti antre di warung. Tidak ada papan aturannya, tapi semua tahu siapa yang lebih dulu. Aturan tak tertulis itulah yang dibaca sosiologi.",
+        "callout": "Norma bekerja paling kuat saat tak terlihat."
+      },
+      {
+        "kicker": "Dua sudut pandang",
+        "heading": "Tidak ada satu cerita.",
+        "body": "Sudut pertama melihat pola ini sebagai hasil kebiasaan bersama. Sudut kedua melihatnya sebagai akibat struktur: siapa punya waktu, uang, dan ruang untuk memilih.\n\nDua-duanya perlu, dan keduanya bisa kita uji dengan data.",
+        "callout": "Berimbang bukan berarti tanpa pendirian."
+      },
+      {
+        "kicker": "Latihan",
+        "heading": "Bawa pulang satu pertanyaan.",
+        "body": "Sebelum menilai, tanyakan dulu: siapa yang diuntungkan oleh aturan ini, dan siapa yang menanggung bebannya?\n\nPertanyaan itu lebih berguna daripada vonis.",
+        "callout": "Pertanyaan bagus bertahan lebih lama dari jawaban cepat."
+      }
+    ],
+    "caption_ig": "Gotong Royong Di Kampung Kota.\n\nBedah Gejala edisi baru: Gotong royong di kampung kota.\n\nRingan di permukaan, dalam di substansi. Geser sampai habis, lalu simpan.\n\n#BedahGejala #Sosiografi #Sosiologi",
+    "tiktok_script": "Pernah nggak, kamu merasa sesuatu itu wajar banget, tapi orang lain menganggapnya aneh? Itu karena Gotong royong di kampung kota bukan soal benar-salah pribadi, tapi soal kesepakatan bersama. Sosiologi membantunya jadi jelas. Simak edisi lengkapnya di sosiografis.",
+    "x_thread": [
+      "1/N Gotong Royong Di Kampung Kota. — satu ide, satu edisi. Utas singkat:",
+      "2/N Gotong royong di kampung kota terasa pribadi, tapi polanya bersama. Sosiologi memberi nama pada pola itu.",
+      "3/N Berimbang: ada sisi kebiasaan, ada sisi struktur. Dua-duanya bisa diuji.",
+      "4/N Edisi lengkap (gratis, tanpa iklan): https://sosiografis.github.io"
+    ],
+    "references": [
+      "Nicholas Simarmata, Kwartarini Wahyu Yuniarti, Bagus Riyono (2020). Gotong Royong in Indonesian History. doi:10.29037/digitalpress.45341",
+      "Kazuo Kobayashi (2004). Some Aspects of Institutionalized Gotong Royong. doi:10.5512/sea.2004.26",
+      "Suci N. Kaplale, Feky Manuputty, Simona Christina Henderika Litaay (2022). INTERAKSI WANITA BERCADAR DI KAMPUNG KISAR - KOTA AMBON. doi:10.30598/komunitasvol5issue1page35-44",
+      "Fransiskus Seda, Maria Dominika Niron (2022). WUAT WA'I: MODEL GOTONG-ROYONG MASYARAKAT MANGGARAI DALAM PEMBIAYAAN PENDIDIKAN DI PERGURUAN TINGGI. doi:10.24832/jpnk.v7i1.1864"
+    ]
+  },
+  "research": {
+    "topic": "Gotong royong di kampung kota",
+    "rubric": "Bedah Gejala",
+    "academic_refs": [
+      {
+        "title": "Gotong Royong in Indonesian History",
+        "year": "2020",
+        "authors": "Nicholas Simarmata, Kwartarini Wahyu Yuniarti, Bagus Riyono",
+        "doi": "10.29037/digitalpress.45341",
+        "snippet": "Gotong Royong, as an Indonesian national identity, is not a new concept because it is a long-standing Indonesian cultural value. As an Indonesian ancestor legacy, in the form of immaterial asset, Gotong Royong has been indicated to have been deeply rooted in the Indonesian society’s life. Therefore, there is a need to study and explore the meaning and history of Gotong Royong. This study employs library research, whi"
+      },
+      {
+        "title": "Some Aspects of Institutionalized Gotong Royong",
+        "year": "2004",
+        "authors": "Kazuo Kobayashi",
+        "doi": "10.5512/sea.2004.26",
+        "snippet": "Gotong Royong, a representative mutual aid organization, was recognized as an tradition in Indonesia, but today we have discovered that Gotong Royong is merely “a fabricated tradition.” Gotong Royong was quoted frequently by former President Soekarno during the 1950's and 60's as a justification for “guided democracy.” Moreover, Gotong Royong was not only touted as a political slogan, but was also institutionalized t"
+      },
+      {
+        "title": "INTERAKSI WANITA BERCADAR DI KAMPUNG KISAR - KOTA AMBON",
+        "year": "2022",
+        "authors": "Suci N. Kaplale, Feky Manuputty, Simona Christina Henderika Litaay",
+        "doi": "10.30598/komunitasvol5issue1page35-44",
+        "snippet": "Penelitian ini berfokus pada interaksi wanita bercadar dengan masyarakat di Lorong Muhajirin Kampung Kisar, Kebun Cengkih, Negeri Batu Merah, Kecamatan Sirimau, Kota Ambon. Adapun tujuan penelitian ini adalah untuk mengetahui bagaimana hubungan wanita bercadar dengan masyarakat di Kampung Kisar Kebun Cengkih. Penelitian ini merupakan penelitian yang bersifat kualitatif, untuk mencari data-data yang ada di lapangan ma"
+      },
+      {
+        "title": "WUAT WA'I: MODEL GOTONG-ROYONG MASYARAKAT MANGGARAI DALAM PEMBIAYAAN PENDIDIKAN DI PERGURUAN TINGGI",
+        "year": "2022",
+        "authors": "Fransiskus Seda, Maria Dominika Niron",
+        "doi": "10.24832/jpnk.v7i1.1864",
+        "snippet": "Kekurangan biaya adalah salah satu penyebab utama rendahnya partisipasi masyarakat dalam melanjutkan studi pada tingkat pendidikan tinggi. Masyarakat Manggarai mengenal salah satu bentuk kearifan lokal dalam mengatasi persoalan pembiayaan pendidikan. Wuat Wa'i adalah satu bentuk gotong royong dalam mendapatkan pembiayaan pendidikan. Penelitian ini bertujuan untuk mendeskripsikan Wuat Wa'i sebagai bentuk gotong royong"
+      }
+    ],
+    "wiki_summary": "Kota Pematangsiantar: Motto dari kota ini adalah &quot;sapangambei manoktok hitei&quot; yang berasal dari bahasa Batak Simalungun yang memiliki arti &quot;saling bergotong-royong demi mencapai",
+    "warnings": []
+  },
+  "design": {
+    "slide_files": [
+      "slide_01.png",
+      "slide_02.png",
+      "slide_03.png",
+      "slide_04.png",
+      "slide_05.png",
+      "slide_06.png"
+    ],
+    "cover_file": "gotong-royong-di-kampung-kota.png"
+  },
+  "video": {
+    "has_audio": true,
+    "has_video": true,
+    "audio_file": "narasi_tiktok.mp3",
+    "video_file": "tiktok_60s.mp4",
+    "status_note": "narasi siap"
+  },
+  "qa": {
+    "score": 100,
+    "passed": true,
+    "warnings": []
+  },
+  "logs": [
+    "Topik: Gotong royong di kampung kota · rubrik: Bedah Gejala",
+    "Perhatian: content/editions.json memuat 19 edisi; periksa nomor & tanggal sebelum merge.",
+    "Rina: 4 literatur dari OpenAlex.",
+    "Rina: ringkasan Wikipedia dari “Kota Pematangsiantar”.",
+    "Bima: model “gemini-2.5-flash” tidak ada untuk kunci ini — dilewati.",
+    "Bima: semua model Gemini pada daftar gagal — memakai naskah lokal. Daftar yang dicoba: gemini-2.5-flash.",
+    "Pak Hadi: skor QA 100 (lolos).",
+    "Slug: gotong-royong-di-kampung-kota · Edisi 005 · No. 01",
+    "Sari: ilustrasi FLUX.1 diterima.",
+    "Sari: 6 slide PNG 1080×1350 dirender.",
+    "Dika: narasi id-ID-ArdiNeural + subtitle siap.",
+    "Dika: video tersusun"
+  ],
+  "generated_at": "2026-12-10T23:03:45Z"
+}
