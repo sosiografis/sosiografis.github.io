@@ -306,11 +306,6 @@ async function main() {
   await copyDir(path.join(ROOT, 'src/styles'), path.join(OUT, 'css'));
   await copyDir(path.join(ROOT, 'src/scripts'), path.join(OUT, 'js'));
   await copyDir(path.join(ROOT, 'assets/img'), path.join(OUT, 'img'));
-  // Aset Kantor Virtual (slide sosial + video) ikut terbit agar Buffer & Pages
-  // bisa mengambilnya dari URL publik. Bila folder belum ada, lewati saja.
-  if (await exists(path.join(ROOT, 'assets/social'))) {
-    await copyDir(path.join(ROOT, 'assets/social'), path.join(OUT, 'assets/social'));
-  }
   await copyDir(path.join(ROOT, 'assets/fonts'), path.join(OUT, 'fonts'));
   await copyDir(path.join(ROOT, 'assets/logo'), path.join(OUT, 'logo'));
   await copyDir(path.join(ROOT, 'src/shared'), path.join(OUT, 'shared'));

@@ -1,5 +1,0 @@
-# Kantor Virtual Sosiografis — dependensi Job 1 (produksi) & Job 2 (terbit).
-# Dipasang di runner ubuntu-latest lewat `pip install -r kantor_cloud/requirements.txt`.
-Pillow>=10.0.0
-requests>=2.31.0
-edge-tts>=7.3.1
