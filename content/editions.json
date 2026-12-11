@@ -1,6 +1,120 @@
 {
   "editions": [
     {
+      "slug": "hoaks-dan-kerusuhan",
+      "type": "slides",
+      "rubric": "bedah-gejala",
+      "edition": "005",
+      "number": "01",
+      "date": "2026-12-11",
+      "title": "Hoaks, kerumunan, dan tanggung jawab.",
+      "kicker": "Dari hoaks Kendari ke kerusuhan Tanah Papua.",
+      "summary": "Satu angka yang salah menyebar lebih cepat daripada bantahannya — dan sosiologi menjelaskan mengapa massa bergerak.",
+      "status": "published",
+      "featured": true,
+      "cover": {
+        "image": "img/hoaks-dan-kerusuhan.webp",
+        "alt": "Ilustrasi halftone gerbang kampus yang rusak dengan kerumunan membawa spanduk kosong; seorang pemuda memegang megafon merah dan ponsel menyala diangkat di sisi lain.",
+        "caption": "Gerbang yang sama, dua versi cerita — satu di antaranya tidak pernah diperiksa.",
+        "wide": true
+      },
+      "slides": [
+        {
+          "label": "Kasus",
+          "tag": "Kendari → Tanah Papua",
+          "tagEn": "Disinformation cascade",
+          "heading": "Satu angka bohong, satu gelombang.",
+          "body": "Kerusuhan di Kendari, 1–2 Desember 2026, dimulai dari bentrokan di Jalan Haluoleo: asrama mahasiswa Papua di kawasan Universitas Halu Oleo diserang, seorang mahasiswa meninggal, delapan lainnya dirawat.\n\nLalu sebuah angka menyebar: disebut korban meninggal 18 orang. Pemerintah membantah. Bantahan bergerak lebih lambat daripada angka itu.\n\n> **Titik balik** Hoaks tidak menciptakan ketegangan — ia memberinya bentuk dan alamat."
+        },
+        {
+          "label": "Eskalasi",
+          "tag": "2–8 Desember 2026",
+          "tagEn": "Contagion",
+          "heading": "Dari satu kota ke lima provinsi.",
+          "body": "Dalam enam hari: **39 aksi di 65 titik**, tersebar di **15 kabupaten/kota** dan **lima provinsi** di Tanah Papua — Sorong, Manokwari, Jayapura, Jayawijaya, Pegunungan Bintang, Yahukimo, Mimika, Nabire, Wamena, Nduga.\n\n- **Korban** 62 orang meninggal, 39 di antaranya di Wamena; 69 luka (54 warga sipil, 2 TNI, 13 Polri).\n- **Pengungsian** 11.111 orang: Wamena 8.722, Nabire 1.170, Oksibil 771, Kenyam 448."
+        },
+        {
+          "label": "Teori 01",
+          "tag": "Smelser · Blumer",
+          "tagEn": "Structural strain",
+          "heading": "Kerusuhan butuh tanah kering.",
+          "body": "Neil Smelser dan Herbert Blumer menolak anggapan bahwa massa tiba-tiba marah tanpa sebab. Sebelum percikan, sudah ada **ketegangan struktural** (*structural strain*): prasangka rasial, ketimpangan, dan luka lama yang belum selesai.\n\nHoaks lalu bekerja sebagai **kepercayaan umum** (*generalized belief*) dan rumor — pengunci kekecewaan yang berserakan menjadi satu cerita yang mudah dipercaya. Insiden rasial menjadi **faktor pencetus** (*precipitating event*).\n\n> **Urutannya** Ketegangan lebih dulu, lalu kepercayaan umum, pencetus, baru mobilisasi."
+        },
+        {
+          "label": "Teori 02",
+          "tag": "In-group & out-group",
+          "tagEn": "Scapegoating",
+          "heading": "Kita dan mereka, dalam satu layar.",
+          "body": "Isu identitas membakar lebih cepat karena menyentuh batas **kelompok dalam** (*in-group*) dan **kelompok luar** (*out-group*). Ketika kabar bohong menyebut “orang kita” diserang, solidaritas internal berubah menjadi agresi ke luar.\n\n- **Kambing hitam** kelompok luar ditunjuk sebagai sumber semua kesulitan (*scapegoating*).\n- **Persepsi** selektif: hanya kabar yang menguatkan kemarahan yang dibaca (*selective perception*).\n- **Verifikasi** ditunda karena terasa seperti pengkhianatan pada kelompok sendiri."
+        },
+        {
+          "label": "Teori 03",
+          "tag": "Durkheim · Simmel",
+          "tagEn": "Social currents",
+          "heading": "Arus yang menyapu individu.",
+          "body": "Émile Durkheim menyebut **arus sosial** (*social currents*): gelombang amarah kolektif yang memiliki daya paksa, menyapu orang yang bahkan tidak menyusun rencananya.\n\nGeorg Simmel menambahkan sisi lainnya — dalam kerumunan, **tanggung jawab pribadi melemah** (*loss of individual responsibility*). Orang melakukan hal yang tak akan ia lakukan sendirian, karena beban moralnya seolah dibagi rata.\n\n_ Dua teori ini menjelaskan mengapa orang biasa bisa ikut merusak tanpa merasa bersalah."
+        },
+        {
+          "label": "Percepatan",
+          "tag": "Kecepatan vs verifikasi",
+          "tagEn": "Instant communication",
+          "heading": "Berita sampai sebelum bantahan ditulis.",
+          "body": "Di masa lalu, desas-desus butuh berhari-hari untuk menyeberang pulau. Kini satu tangkapan layar sampai ke jutaan orang sebelum ada yang sempat bertanya: benar atau tidak?\n\nYang terjadi bukan sekadar penyebaran informasi, tetapi **transmisi emosi**. Setiap pembagian ulang menambahkan kemarahan, dan kemarahan itulah yang memobilisasi orang ke jalan.\n\n> **Asimetri** bantahan selalu kalah cepat dari tuduhan."
+        },
+        {
+          "label": "Respons",
+          "tag": "Hukum & pemulihan",
+          "tagEn": "State response",
+          "heading": "Bukan hanya penegakan hukum.",
+          "body": "Hingga 7 Desember 2026, Polri menangani **78 laporan** dan menetapkan **17 tersangka**. Delapan tersangka baru di Kendari setelah 30 saksi diperiksa; **delapan penyebar hoaks** juga ditetapkan sebagai tersangka.\n\nMenko Polkam Dudung Abdurachman mengunjungi Kendari untuk menjamin keamanan mahasiswa Papua dan memastikan perkuliahan serta rekonsiliasi berjalan. Pemerintah berkomitmen merekonstruksi asrama, mengirim tim kesehatan dan *trauma healing*, serta menyalurkan logistik pengungsi.\n\n> **Pelajaran** Menangkap penyebar hoaks tidak menyembuhkan ketegangan yang membuat hoaks dipercaya."
+        },
+        {
+          "label": "Penutup",
+          "tag": "Yang bisa dibawa pulang",
+          "tagEn": "Moral panic",
+          "heading": "Hoaks tidak bekerja sendirian.",
+          "body": "Kasus ini menunjukkan hoaks bukan penyebab tunggal, melainkan **pemicu** yang bertemu dengan ketegangan struktural, batas kelompok, pengkambinghitaman, persepsi selektif, komunikasi instan, dan arus sosial.\n\nKarena itu respons yang memadai bukan hanya hukum: keamanan, perlindungan kelompok rentan, rekonsiliasi, *trauma healing*, dan rekonstruksi wilayah ikut menentukan. *Community policing* dan literasi media bekerja pada hulu — tempat hoaks seharusnya berhenti.\n\n_ Sebelum membagikan, tanyakan satu hal: ini memperjelas, atau mempercepat kemarahan?"
+        }
+      ],
+      "references": [
+        {
+          "text": "**Blumer, Herbert** (1939). *Collective Behavior*. Elemen perilaku kolektif, rumor, dan kerumunan — slide 04.",
+          "url": ""
+        },
+        {
+          "text": "**Smelser, Neil J.** (1962). *Theory of Collective Behavior*. Ketegangan struktural, kepercayaan umum, dan faktor pencetus — slide 04.",
+          "url": ""
+        },
+        {
+          "text": "**Durkheim, Émile** (1897). *Le Suicide*. Arus sosial (*social currents*) sebagai kekuatan kolektif — slide 06.",
+          "url": ""
+        },
+        {
+          "text": "**Simmel, Georg** (1908). *Soziologie*. Pelemahan tanggung jawab individu dalam massa — slide 06.",
+          "url": ""
+        },
+        {
+          "text": "**Cohen, Stanley** (1972). *Folk Devils and Moral Panics*. Rumor, kepanikan moral, dan pembentukan kambing hitam — slide 05, 09.",
+          "url": ""
+        },
+        {
+          "text": "**Kepolisian RI** (4 Desember 2026). Data korban dan pengungsian kerusuhan Tanah Papua — slide 03.",
+          "url": ""
+        },
+        {
+          "text": "**Polri** (7 Desember 2026). Laporan penanganan hukum: 78 laporan polisi dan 17 tersangka — slide 08.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "BedahGejala",
+        "Disinformasi",
+        "PerilakuKolektif",
+        "Hoaks",
+        "KonflikSosial"
+      ]
+    },
+    {
       "slug": "asal-usul-sosiologi",
       "type": "slides",
       "rubric": "pelajaran",
@@ -11,7 +125,7 @@
       "kicker": "Dari gejolak Eropa abad ke-19 ke lensa yang kita pakai hari ini.",
       "summary": "Tiga gelombang perubahan, enam perintis, dan empat konsep inti yang lahir dari sana.",
       "status": "published",
-      "featured": true,
+      "featured": false,
       "cover": {
         "image": "img/asal-usul-sosiologi.webp",
         "alt": "Ilustrasi halftone jalan kota industri abad ke-19: cerobong asap, kerumunan pekerja, seorang lelaki bertopi membaca koran, dan satu perempuan berselendang merah.",
