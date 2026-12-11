@@ -287,17 +287,19 @@ mark {
 .section {
   max-width: var(--container);
   margin: 0 auto;
-  padding: clamp(3rem, 7vw, 6rem) var(--gutter);
+  padding: clamp(3.25rem, 7.5vw, 6.5rem) var(--gutter);
 }
-/* Setiap bagian dibuka garis ganda (di dalam grid/flex, garis tetap selebar wadah). */
+/* Setiap bagian dibuka satu garis rambut selebar wadah.
+   Garis ganda tetap dipakai di kop dan kepala halaman sebagai tanda merek;
+   di antara bagian isi, garis rambut + ruang lega membuat halaman terasa lapang. */
 .section::before {
   content: '';
   display: block;
   grid-column: 1 / -1;
   flex-basis: 100%;
-  height: var(--rule-h);
-  margin-bottom: clamp(2rem, 5vw, 4rem);
-  background: var(--double-rule);
+  height: 1px;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  background: var(--rule-2);
 }
 /* Kepala halaman sudah ditutup garis ganda. */
 .page-head + .section::before {
@@ -745,31 +747,27 @@ mark {
 
 /* ---------- Rubrik ---------- */
 
+/* Kisi rubrik tanpa kotak: tiap rubrik dibuka garis rambut sendiri,
+   sehingga halaman terbaca sebagai indeks jurnal, bukan tabel. */
 .rubric-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 4vw, 3.5rem);
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 2px solid var(--ink);
-  border-left: 2px solid var(--ink);
 }
 .rubric {
-  border-right: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
+  border-top: 1px solid var(--rule-2);
 }
 .rubric__link {
   display: grid;
   grid-template-rows: auto auto 1fr auto;
-  gap: 0.9rem;
+  gap: 0.75rem;
   height: 100%;
-  padding: 1.5rem;
+  padding: 1.6rem 0 1.5rem;
   color: var(--ink);
   text-decoration: none;
-  transition: background 0.2s var(--ease);
-}
-.rubric__link:hover {
-  background: var(--paper-hi);
 }
 /* Rubrik terakhir menutup baris — tidak ada sel kosong di kisi. */
 @media (min-width: 34.001rem) {
@@ -781,8 +779,8 @@ mark {
     grid-template-rows: auto auto;
     grid-template-areas: 'mark name count' 'mark desc count';
     align-items: center;
-    column-gap: 1.5rem;
-    row-gap: 0.4rem;
+    column-gap: 1.75rem;
+    row-gap: 0.35rem;
   }
   .rubric-grid > :last-child .monogram {
     grid-area: mark;
@@ -801,28 +799,42 @@ mark {
   }
 }
 .rubric__name {
-  font: 900 1.5rem/1.1 var(--font-display);
+  font: 900 1.4rem/1.15 var(--font-display);
   letter-spacing: -0.015em;
+  transition: color 0.2s var(--ease);
 }
 .rubric__desc {
   font-size: 0.95rem;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--ink-2);
+  text-wrap: pretty;
 }
 .rubric__count {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  min-height: 1.75rem;
   font: 700 0.75rem/1 var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink);
+}
+/* Rubrik yang belum terbit: tetap terbaca, tetapi turun satu nada —
+   judul jadi abu tinta, monogram meredup, label "segera hadir" paling samar. */
+.rubric:not(.rubric--has) .monogram {
+  opacity: 0.5;
+}
+.rubric:not(.rubric--has) .rubric__name {
+  color: var(--ink-2);
 }
 .rubric__count--soon {
   color: var(--ink-3);
 }
 .rubric__count .icon {
   transition: transform 0.2s var(--ease);
+}
+.rubric__link:hover .rubric__name {
+  color: var(--red);
 }
 .rubric__link:hover .rubric__count .icon {
   transform: translateX(0.3rem);
@@ -894,8 +906,8 @@ mark {
 /* Grafik — Karbon untuk data, Stempel untuk satu titik fokus. */
 .chart {
   margin: 0;
-  padding: 1.5rem 1.5rem 1.25rem;
-  border: 2px solid var(--ink);
+  padding: 1.6rem 1.6rem 1.35rem;
+  border: 1px solid var(--rule-2);
   background: var(--paper-hi);
 }
 .chart__title {
@@ -1040,8 +1052,9 @@ mark {
 }
 .quote-band::before {
   max-width: calc(var(--container) - 2 * var(--gutter));
-  margin: 0 auto clamp(2rem, 5vw, 4rem);
-  background: var(--double-rule-paper);
+  height: 1px;
+  margin: 0 auto clamp(2.5rem, 6vw, 4.5rem);
+  background: rgba(244, 238, 225, 0.28);
 }
 /* Bidang halftone di sudut kanan bawah — latar kutipan. */
 .quote-band::after {
@@ -1147,8 +1160,8 @@ mark {
   color: var(--ink-2);
 }
 .letter__answer {
-  padding-left: 1.5rem;
-  border-left: 2px solid var(--ink);
+  padding-left: 1.75rem;
+  border-left: 1px solid var(--rule-2);
 }
 .letter__answer-label {
   margin: 0 0 1rem;
@@ -1175,14 +1188,14 @@ mark {
 /* ---------- Daftar arsip (beranda) ---------- */
 
 .rows {
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--rule-2);
 }
 .row {
   display: grid;
   grid-template-columns: 11.5rem minmax(0, 1fr) auto 1.5rem;
   align-items: center;
   gap: 1.5rem;
-  padding: 1.15rem 0;
+  padding: 1.35rem 0;
   border-bottom: 1px solid var(--rule);
   color: var(--ink);
   text-decoration: none;
@@ -1230,9 +1243,9 @@ mark {
 .page-head::after {
   content: '';
   display: block;
-  height: var(--rule-h);
-  margin-top: clamp(2rem, 4vw, 3.5rem);
-  background: var(--double-rule);
+  height: 1px;
+  margin-top: clamp(2.25rem, 4.5vw, 3.75rem);
+  background: var(--rule-2);
 }
 .page-head--split {
   display: grid;
@@ -1356,7 +1369,7 @@ mark {
 
 .cards {
   display: grid;
-  border-top: 2px solid var(--ink);
+  border-top: 1px solid var(--rule-2);
 }
 .card {
   position: relative;
@@ -1364,10 +1377,10 @@ mark {
 }
 .card__link {
   display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr) 1.5rem;
+  grid-template-columns: 9.5rem minmax(0, 1fr) 1.5rem;
   align-items: center;
-  gap: 1.5rem;
-  padding: 1.25rem 0;
+  gap: clamp(1rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 2.6vw, 1.85rem) 0;
   color: var(--ink);
   text-decoration: none;
 }
@@ -1376,7 +1389,7 @@ mark {
   place-items: center;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  border: 2px solid var(--ink);
+  border: 1px solid var(--rule-2);
   background: var(--paper-lo);
 }
 /* Gambar sampul panorama: kartu memakai rasio yang lebih lebar. */
@@ -1411,8 +1424,8 @@ mark {
   color: var(--ink-3);
 }
 .card__title {
-  font: 900 clamp(1.25rem, 2.4vw, 1.75rem)/1.12 var(--font-display);
-  letter-spacing: -0.015em;
+  font: 900 clamp(1.3rem, 2.5vw, 1.85rem)/1.12 var(--font-display);
+  letter-spacing: -0.018em;
 }
 .card__summary {
   max-width: 66ch;
@@ -1434,6 +1447,9 @@ mark {
   text-decoration: underline;
   text-decoration-thickness: 0.06em;
   text-underline-offset: 0.14em;
+}
+.card__link:hover .card__thumb {
+  border-color: var(--ink);
 }
 .card__link:hover .card__arrow {
   transform: translateX(0.35rem);
@@ -1986,8 +2002,8 @@ mark {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  margin-top: 1.75rem;
+  gap: 1.15rem;
+  margin-top: 2.25rem;
   padding: 0 var(--gutter);
 }
 .deck__btn {
@@ -1996,13 +2012,15 @@ mark {
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--rule-2);
+  border-radius: 50%;
   background: transparent;
   font-size: 1.1rem;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 .deck__btn:hover:not([disabled]) {
+  border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
 }
@@ -2029,27 +2047,31 @@ mark {
   transition: background 0.2s;
 }
 .deck__toggle:hover {
-  background: var(--clipping);
+  border-color: var(--red);
+  color: var(--red);
 }
 .deck__dots {
   display: flex;
   justify-content: center;
-  gap: 0.55rem;
-  margin-top: 1.1rem;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
 }
+/* Titik jadi garis pendek: satu baris tenang di bawah kartu slide. */
 .deck__dot {
-  width: 0.5rem;
-  height: 0.5rem;
+  width: 1.25rem;
+  height: 2px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
   background: var(--rule-2);
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  transition: background 0.2s, width 0.2s var(--ease);
+}
+.deck__dot:hover {
+  background: var(--ink-3);
 }
 .deck__dot.is-active {
+  width: 2.25rem;
   background: var(--red);
-  transform: scale(1.35);
 }
 
 /* Mode daftar: semua slide terlihat sekaligus. */
@@ -2351,17 +2373,15 @@ mark {
 }
 .value-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(1.5rem, 4vw, 3rem);
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 2px solid var(--ink);
-  border-left: 2px solid var(--ink);
 }
 .value {
-  padding: 1.5rem;
-  border-right: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--rule-2);
 }
 .value__num {
   display: block;
@@ -2424,8 +2444,8 @@ mark {
   display: grid;
   align-content: start;
   gap: 0.6rem;
-  padding: 1.5rem;
-  border: 2px solid var(--ink);
+  padding: 1.6rem 1.7rem;
+  border: 1px solid var(--rule-2);
   background: var(--paper-hi);
 }
 .channel__role {
@@ -2467,8 +2487,8 @@ mark {
 .letter-form {
   position: sticky;
   top: 1.5rem;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border: 2px solid var(--ink);
+  padding: clamp(1.4rem, 3vw, 2.1rem);
+  border: 1px solid var(--rule-2);
   background: var(--paper-hi);
 }
 .letter-form__title {
@@ -2606,7 +2626,7 @@ mark {
 }
 .footer__col ul {
   display: grid;
-  gap: 0.6rem;
+  gap: 0.15rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2620,8 +2640,9 @@ mark {
   text-decoration: none;
 }
 .footer__col a:hover {
-  background: var(--clipping);
-  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
 .footer__more {
   display: none;
@@ -3276,13 +3297,34 @@ mark {
     gap: 0.5rem;
     padding: 1rem 0.85rem;
   }
+  /* Ponsel: nama + jumlah edisi saja. Deskripsi yang terpotong "…"
+     terbaca seperti tulisan gagal muat; keterangan lengkap ada di halaman rubrik. */
   .rubric__desc {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    font-size: 0.8125rem;
-    line-height: 1.45;
+    display: none;
+  }
+  /* Rubrik terakhir melebar penuh supaya barisnya tidak menyisakan sel kosong:
+     monogram di kiri, nama dan jumlah edisi bertumpuk di kanannya. */
+  .rubric-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+  .rubric-grid > :last-child .rubric__link {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: 'mark name' 'mark count';
+    align-content: center;
+    column-gap: 1.1rem;
+    row-gap: 0.2rem;
+  }
+  .rubric-grid > :last-child .monogram {
+    grid-area: mark;
+  }
+  .rubric-grid > :last-child .rubric__name {
+    grid-area: name;
+    align-self: end;
+  }
+  .rubric-grid > :last-child .rubric__count {
+    grid-area: count;
+    align-self: start;
   }
   .rubric__name {
     font-size: 1.15rem;
