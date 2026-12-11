@@ -1759,9 +1759,13 @@ mark {
 }
 .slide__term-label {
   font: 700 0.6875rem/1.35 var(--font-mono);
-  letter-spacing: 0.14em;
+  /* Huruf mono 0.14em membuat label panjang (mis. "KETEGANGAN") melewati
+     kolom 6.5rem dan menabrak teksnya. Spasi dirapatkan + boleh turun baris. */
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--red);
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 .slide__term-text {
   font-size: 0.9375rem;
@@ -2203,8 +2207,13 @@ mark {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  margin-top: 0.4rem;
-  border-bottom: 1px solid currentColor;
+  /* Target sentuh minimal 40 px: tautan ini kecil secara visual, jadi tinggi
+     kotaknya dinaikkan dan garis bawah dipindah ke teks (text-decoration). */
+  min-height: 2.5rem;
+  margin-top: 0.3rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
   font: 700 0.75rem/1.2 var(--font-mono);
   letter-spacing: 0.05em;
   text-transform: uppercase;
