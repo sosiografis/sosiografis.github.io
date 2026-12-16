@@ -1,6 +1,120 @@
 {
   "editions": [
     {
+      "slug": "konsep-dasar-sosiologi",
+      "type": "slides",
+      "rubric": "pelajaran",
+      "edition": "006",
+      "number": "03",
+      "date": "2026-12-16",
+      "title": "Konsep-konsep dasar.",
+      "kicker": "Kerangka untuk membaca dinamika kelompok dan struktur masyarakat.",
+      "summary": "Enam konsep dasar yang dipakai sosiologi membaca masyarakat — dari imajinasi sosiologis sampai stratifikasi.",
+      "status": "published",
+      "featured": true,
+      "cover": {
+        "image": "img/konsep-dasar-sosiologi.webp",
+        "alt": "Ilustrasi halftone piramida kelas sosial, sekolah, pabrik, dan keluarga yang dihubungkan garis tipis; seorang tokoh kecil berdiri di bawah dengan satu belah ketupat merah.",
+        "caption": "Struktur, lembaga, dan generasi sebelum kita — semuanya ikut menulis perilaku kita hari ini.",
+        "wide": true
+      },
+      "slides": [
+        {
+          "label": "Mula pelajaran",
+          "tag": "Enam konsep dasar",
+          "tagEn": "Six basic concepts",
+          "heading": "Kerangka sebelum membaca.",
+          "body": "Dalam studi sosiologi yang lebih luas, konsep-konsep dasar berfungsi sebagai kerangka pemikiran mendasar untuk memahami bagaimana dinamika kelompok manusia dan struktur masyarakat membentuk pengalaman, gagasan, serta perilaku individu.\n\nEnam konsep berikut dijelaskan satu per satu — lengkap dengan istilah aslinya dan tokoh yang merumuskannya.\n\n> **Pertanyaannya** Dari mana kamu membaca kejadian sehari-hari — dari kebiasaanmu sendiri, atau dari posisimu di masyarakat?"
+        },
+        {
+          "label": "Perspektif sosiologis",
+          "tag": "Biografi × sejarah",
+          "tagEn": "Mills, 1959",
+          "heading": "Lihat konteksnya dulu.",
+          "body": "Perspektif sosiologis menekankan pentingnya memahami perilaku manusia dengan memosisikannya di dalam konteks sosial yang lebih luas.\n\n- **Imajinasi sosiologis** Kemampuan memahami hubungan antara biografi pribadi individu (*biography*) dengan kondisi dan alur sejarah masyarakat yang lebih luas (*history*) — dirumuskan C. Wright Mills.\n- **Lokasi sosial** Sosiolog meneliti sudut kehidupan yang ditempati manusia berdasarkan posisi mereka dalam masyarakat: pekerjaan, pendapatan, pendidikan, gender, ras-etnis, dan usia.\n- **Arah sekaligus batas** Lokasi sosial memberikan arahan serta membatasi apa yang dicapai dan bagaimana seseorang berinteraksi dengan orang lain.\n\n> **Yang dibedah** Masalah pribadi sering menyentuh sejarah masyarakat — di situlah sosiologi mulai bicara."
+        },
+        {
+          "label": "Struktur & interaksi",
+          "tag": "Makro × mikro",
+          "tagEn": "Macro · Micro",
+          "heading": "Dua tingkat membaca.",
+          "body": "Sosiologi menganalisis kehidupan bermasyarakat melalui dua tingkat utama.\n\n- **Struktur sosial** Kerangka kerja masyarakat yang telah ada sebelum individu lahir: kebudayaan, kelas sosial, status sosial, peran, kelompok, dan institusi sosial. Ia mengatur hubungan antarkelompok dan membatasi perilaku manusia.\n- **Interaksi sosial** Tindakan dan komunikasi yang saling memengaruhi antarindividu — baik tatap muka langsung maupun komunikasi jarak jauh.\n\n01. **Makrososiologi** | Fungsionalisme & teori konflik | Fitur berskala besar: struktur kelas dan institusi sosial.\n02. **Mikrososiologi** | Interaksionisme simbolik | Pola interaksi tatap muka tingkat kecil dalam kehidupan sehari-hari.\n\n> **Skala baca** Struktur menjelaskan mengapa aturannya ada; interaksi menjelaskan bagaimana aturan itu dijalankan."
+        },
+        {
+          "label": "Konstruksi sosial",
+          "tag": "Berger & Luckmann",
+          "tagEn": "Taken for granted",
+          "heading": "Yang wajar itu dibangun.",
+          "body": "Gagasan atau praktik yang disepakati oleh kelompok masyarakat dan dipertahankan dari waktu ke waktu karena keberadaannya dianggap sebagai hal yang wajar (*taken for granted*).\n\n01. **Habitualization** Tindakan manusia yang diulang secara konsisten berkembang menjadi kebiasaan.\n02. **Tipifikasi timbal balik** Kebiasaan yang diakui bersama berkembang menjadi institusi sosial.\n03. **Realitas objektif** Institusi mengkristal menjadi realitas objektif yang dialami individu sebagai fakta eksternal yang bersifat memaksa.\n\n> **Berger & Luckmann** Realitas sosial dibangun manusia — lalu dialami manusia seolah ia sudah ada sejak awal."
+        },
+        {
+          "label": "Kebudayaan",
+          "tag": "Alat untuk hidup",
+          "tagEn": "Culture · Socialization",
+          "heading": "Kotak alat, lalu diturunkan.",
+          "body": "Kebudayaan dan sosialisasi adalah dua sisi yang sama: yang diwariskan, dan cara menerimanya.\n\n- **Kebudayaan** Kombinasi bahasa, nilai, norma, kepercayaan, serta objek material yang dimiliki bersama oleh suatu kelompok dan diteruskan dari generasi ke generasi — \"desain untuk hidup\" atau *tool kit* praktik sosial.\n- **Sosialisasi** Proses seumur hidup di mana individu mempelajari karakteristik kelompoknya, termasuk norma, nilai, dan peran sosial.\n- **Reproduksi sosial** Melalui sosialisasi, masyarakat mempertahankan keberlanjutan nilai, norma, dan struktur sosialnya melintasi pergantian generasi.\n\n> **Siklusnya** Yang diwariskan hari ini adalah hasil pilihan kemarin."
+        },
+        {
+          "label": "Fakta sosial",
+          "tag": "Durkheim",
+          "tagEn": "External & coercive",
+          "heading": "Di luar diri, memaksa.",
+          "body": "Émile Durkheim menegaskan bahwa subjek utama sosiologi adalah fakta sosial: pola bertindak, berpikir, dan merasa yang berada di luar individu (*external*) dan memiliki kekuatan memaksa (*coercive*).\n\n01. **Solidaritas mekanik** Masyarakat tradisional/agraris — anggota kelompok dipersatukan oleh kesamaan tugas, pengalaman, dan nilai bersama.\n02. **Solidaritas organik** Masyarakat modern/industri — ikatan sosial terbentuk akibat saling ketergantungan antarindividu yang menjalankan peran spesifik dalam pembagian kerja.\n\n> **Ketertiban** Dua bentuk ikatan yang menjaga masyarakat tetap utuh — bergantung pada cara ia membagi kerjanya."
+        },
+        {
+          "label": "Stratifikasi",
+          "tag": "Tiga dimensi",
+          "tagEn": "Marx & Weber",
+          "heading": "Siapa dapat apa.",
+          "body": "Stratifikasi sosial adalah sistem pemeringkatan atau pembagian kelompok-kelompok manusia ke dalam hierarki berdasarkan akses relatif mereka terhadap tiga hal:\n\n- **Properti** Kekayaan — kepemilikan alat produksi dan sumber daya.\n- **Kekuasaan** *Power* — kemampuan menentukan keputusan yang mengikat orang lain.\n- **Prestise** Status sosial dan penghargaan yang melekat pada posisi seseorang.\n\n01. **Karl Marx** Masyarakat kapitalis terbagi dua kelas utama: borjuis (pemilik modal) dan proletariat (pekerja) — ditentukan hubungan terhadap alat produksi.\n02. **Max Weber** Kelas dipandang multidimensi: kombinasi posisi di pasar properti, kekuasaan politik, dan status sosial.\n\n> **Dua bacaan** Marx melihat satu garis pertentangan; Weber melihat banyak lapis sekaligus."
+        },
+        {
+          "label": "Selesai",
+          "tag": "Rangkuman",
+          "tagEn": "Six concepts",
+          "heading": "Enam konsep, satu lensa.",
+          "body": "Enam konsep tadi, diringkas satu layar:\n\n- **Perspektif & imajinasi** Biografi pribadi dibaca bersama sejarah masyarakat.\n- **Struktur & interaksi** Makro untuk kerangkanya, mikro untuk kesehariannya.\n- **Konstruksi sosial** Yang wajar ternyata hasil perjanjian yang diulang.\n- **Kebudayaan & sosialisasi** Kotak alat yang diturunkan lintas generasi.\n- **Fakta sosial** Di luar diri, memaksa — solidaritas mekanik dan organik.\n- **Stratifikasi** Properti, kekuasaan, prestise: Marx satu garis, Weber banyak lapis.\n\n> **Latihannya** Temukan lokasi sosialmu sendiri di enam konsep ini."
+        }
+      ],
+      "references": [
+        {
+          "text": "**Mills, C. Wright** (1959). *The Sociological Imagination*. Biografi × sejarah dan lokasi sosial — slide 02.",
+          "url": ""
+        },
+        {
+          "text": "**OpenStax** (2024). *Introduction to Sociology 3e* (CC BY 4.0). Lokasi sosial, tingkat makro–mikro, dan stratifikasi — slide 02, 03, 07.",
+          "url": "https://openstax.org/details/books/introduction-sociology-3e"
+        },
+        {
+          "text": "**Berger, Peter L. & Luckmann, Thomas** (1966). *The Social Construction of Reality*. Habitualization, tipifikasi, dan realitas objektif — slide 04.",
+          "url": ""
+        },
+        {
+          "text": "**Durkheim, Émile** (1895). *The Rules of Sociological Method*. Fakta sosial: external dan coercive — slide 06.",
+          "url": ""
+        },
+        {
+          "text": "**Durkheim, Émile** (1893). *The Division of Labour in Society*. Solidaritas mekanik dan organik — slide 06.",
+          "url": ""
+        },
+        {
+          "text": "**Marx, Karl** (1867). *Das Kapital*. Borjuis dan proletariat: kelas lewat alat produksi — slide 07.",
+          "url": ""
+        },
+        {
+          "text": "**Weber, Max** (1922). *Economy and Society*. Kelas multidimensi: properti, kekuasaan, prestise — slide 07.",
+          "url": ""
+        }
+      ],
+      "tags": [
+        "Pelajaran",
+        "KonsepDasar",
+        "ImajinasiSosiologis",
+        "StrukturSosial",
+        "StratifikasiSosial"
+      ]
+    },
+    {
       "slug": "hoaks-dan-kerusuhan",
       "type": "slides",
       "rubric": "bedah-gejala",
@@ -11,7 +125,7 @@
       "kicker": "Kabar bohong tidak pernah sendirian.",
       "summary": "Enam syarat perilaku kolektif, dari Kendari ke Tanah Papua.",
       "status": "published",
-      "featured": true,
+      "featured": false,
       "cover": {
         "image": "img/hoaks-dan-kerusuhan.webp",
         "alt": "Ilustrasi halftone gerbang kampus yang rusak dengan kerumunan membawa spanduk kosong; seorang pemuda memegang megafon merah dan ponsel menyala diangkat di sisi lain.",
